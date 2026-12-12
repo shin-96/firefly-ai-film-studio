@@ -123,6 +123,7 @@ export default function App() {
     [status, setStatus] = useState(""),
     [scene, setScene] = useState(""),
     [showInspector, setShowInspector] = useState(true),
+    [detailsDialog, setDetailsDialog] = useState(false),
     [showTimeline, setShowTimeline] = useState(false),
     [boardFocus, setBoardFocus] = useState(false),
     [busy, setBusy] = useState(false),
@@ -226,7 +227,7 @@ export default function App() {
         if (e.shiftKey) useStudio.getState().redo();
         else useStudio.getState().undo();
       }
-      if (e.key === "Escape") {
+      if (e.key === "Escape" && !document.querySelector('[role="dialog"]')) {
         setPreview(null);
         setSidebar(false);
         setBoardFocus(false);
@@ -732,6 +733,7 @@ export default function App() {
                 </div>
                 <div className="board-scroll">
                   <Storyboard
+                    onDetails={()=>{if(boardFocus||window.matchMedia("(max-width: 800px)").matches)setDetailsDialog(true);else setShowInspector(true);}}
                     key={p.id}
                     batch={{ run, cameras: cameras.shots, models }}
                     view={view}
@@ -1013,6 +1015,7 @@ export default function App() {
                     <p>
                       {cost?.actual ?? 0} / {p.budget} credits
                     </p>
+                    {cost && <p>{t("Ước tính phần đã biết (1 ảnh + 1 video mỗi phân cảnh)","Known estimate (1 image + 1 video per shot)")} · {cost.known_estimate} credits</p>}
                     <div className="budget-bar">
                       <i
                         style={{
@@ -1088,6 +1091,7 @@ export default function App() {
               </div>
             )}
           </main>
+          {detailsDialog && <Modal open={detailsDialog} onOpenChange={setDetailsDialog} title={t("Chỉnh sửa phân cảnh","Edit shot")}><div className="inspector-dialog"><Inspector generationKind="video" models={models} cameras={cameras} run={run} importMedia={importMedia}/></div></Modal>}
           {hasInspector && (
             <Inspector
               generationKind={workspace === "images" ? "image" : "video"}

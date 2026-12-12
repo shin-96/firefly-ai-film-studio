@@ -106,10 +106,12 @@ function ShotCard({
   shot,
   index,
   onMenu,
+  onDetails,
 }: {
   shot: Shot;
   index: number;
   onMenu: (s: Shot) => void;
+  onDetails?: () => void;
 }) {
   const cameraLabel = useCameraLabel();
   const {
@@ -172,7 +174,7 @@ function ShotCard({
           <h3>{shot.title}</h3>
           <button
             aria-label={t("Chi tiết phân cảnh", "Shot details")}
-            onClick={() => select(shot.id)}
+            onClick={(e) => {e.stopPropagation();select(shot.id);onDetails?.();}}
           >
             <ArrowUpRight size={14} />
           </button>
@@ -197,11 +199,13 @@ export function Storyboard({
   status,
   scene,
   batch,
+  onDetails,
 }: {
   view: string;
   search: string;
   status: string;
   scene: string;
+  onDetails?: () => void;
   batch?: { run: Runner; cameras: string[]; models: Model[] };
 }) {
   const cameraLabel = useCameraLabel();
@@ -257,6 +261,8 @@ export function Storyboard({
     ) {
       edit((p) => {
         p.shots = p.shots.filter((x) => x.id !== s.id);
+        p.shots.forEach((shot,i)=>{shot.order=i;});
+        for (const record of [...p.assets,...p.timeline]) if(record.shot_id===s.id)record.shot_id=null;
       });
       setMenu(null);
     }
@@ -309,6 +315,7 @@ export function Storyboard({
                   key={s.id}
                   shot={s}
                   index={p.shots.indexOf(s)}
+                  onDetails={onDetails}
                   onMenu={setMenu}
                 />
               ))}

@@ -164,6 +164,10 @@ test("the compact layout keeps navigation and storyboard usable", async ({
       "../../../.runtime/studio-mobile.png",
     ),
   });
+  await page.locator(".shot-card").first().getByRole("button",{name:"Chi tiết phân cảnh"}).click();
+  const details=page.getByRole("dialog");
+  await expect(details.locator(".title-input")).toBeVisible();
+  await details.getByRole("button",{name:"Đóng",exact:true}).click();
   await page.getByRole("button", { name: "Menu", exact: true }).click();
   await page.getByRole("button", { name: "Nhân vật", exact: true }).click();
   await expect(

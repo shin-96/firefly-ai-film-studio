@@ -52,8 +52,9 @@ export function Inspector({
     );
   const patch = (value: Parameters<typeof editShot>[1]) =>
     editShot(shot.id, value);
+  const latestVisual = p.assets.filter(a=>shot.asset_ids.includes(a.id) && ["image","video"].includes(a.media_type)).at(-1);
   const approve = () => {
-    if (!shot.asset_ids.length) {
+    if (!latestVisual) {
       window.alert(
         t(
           "Nhập kết quả thật trước khi duyệt.",
@@ -67,7 +68,7 @@ export function Inspector({
       s.status = "approved";
       s.needs_review = false;
       for (const a of p.assets)
-        if (s.asset_ids.includes(a.id)) a.approved = true;
+        if (a.id===latestVisual.id) a.approved = true;
     });
   };
   return (
@@ -143,7 +144,7 @@ export function Inspector({
                   onChange={(e) => patch({ status: e.target.value })}
                 >
                   {Object.entries(statusLabels).map(([key, label]) => (
-                    <option key={key} value={key}>
+                    <option key={key} value={key} disabled={["approved","completed","image_approved"].includes(key) && !p.assets.some(a=>shot.asset_ids.includes(a.id)&&a.approved&&(key==="image_approved"?a.media_type==="image":["image","video"].includes(a.media_type)))}>
                       {t(...label)}
                     </option>
                   ))}
@@ -447,7 +448,7 @@ export function Inspector({
         )}
       </div>
       <div className="inspector-footer">
-        <Button onClick={approve}>
+        <Button onClick={approve} disabled={!latestVisual} title={latestVisual?.name || t("Nhập ảnh hoặc video trước khi duyệt","Import an image or video before approval")}>
           <Check size={14} />
           {t("Duyệt kết quả", "Approve result")}
         </Button>
