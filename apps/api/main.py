@@ -18,12 +18,30 @@ from sqlalchemy.exc import IntegrityError
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 from starlette.staticfiles import StaticFiles
 
-from backend import exports, imports, media, references, storage, storyboard
+from backend import (
+    handoffs,
+    exports,
+    imports,
+    inbox,
+    local_director,
+    media,
+    optimizer,
+    references,
+    storage,
+    storyboard,
+)
 from backend.core.config import ORIGINS, ROOT, TOKEN, managed_path
 from backend.database import Session, Setting, TaskRecord, Version, get_setting, put_setting
-from backend.projects import create_project, list_projects, read_project, recover_tasks, save_project
+from backend.projects import (
+    create_project,
+    list_projects,
+    read_project,
+    recover_tasks,
+    save_project,
+    upgrade_model_choices,
+)
 from backend.prompt_engine import LENSES, MOVEMENTS, SHOT_TYPES, compile_prompt, continuity
-from backend.providers import ManualProvider, estimate, project_cost, registry
+from backend.providers import ManualProvider, generation_estimate, project_cost, registry
 from backend.sample import sample_project
 from backend.schemas import Clip, Model, Project, SaveRequest, Shot, uid
 
@@ -84,6 +102,10 @@ def bootstrap(request: Request):
 
 
 auth = [Depends(authenticated)]
+app.include_router(handoffs.router, dependencies=auth)
+app.include_router(inbox.router, dependencies=auth)
+app.include_router(local_director.router, dependencies=auth)
+app.include_router(optimizer.router, dependencies=auth)
 app.include_router(storyboard.router, dependencies=auth)
 app.include_router(references.router, dependencies=auth)
 
@@ -97,7 +119,21 @@ def projects():
 def new_project(project: Project, template_id: str | None = None):
     if template_id:
         source = Project.model_validate(read_project(template_id)["project"])
-        for field in ("genre", "visual_style", "language", "aspect_ratio", "resolution", "fps", "target_duration", "budget", "reserve_percent", "characters", "environments", "props"):
+        for field in (
+            "genre",
+            "visual_style",
+            "language",
+            "aspect_ratio",
+            "resolution",
+            "fps",
+            "target_duration",
+            "budget",
+            "reserve_percent",
+            "prompt_blocks",
+            "characters",
+            "environments",
+            "props",
+        ):
             setattr(project, field, getattr(source, field))
         for record in [*project.characters, *project.environments, *project.props]:
             record.master_asset_id = None
@@ -122,7 +158,7 @@ def update_project(project_id: str, payload: SaveRequest):
     old_assets = {a["id"]: a for a in old["assets"]}
     for asset in payload.project.assets:
         if asset.id not in old_assets or any(
-            getattr(asset, k) != old_assets[asset.id][k] for k in ["path", "sha256", "size", "media_type"]
+            getattr(asset, k) != old_assets[asset.id][k] for k in ["path", "sha256", "size", "media_type", "metadata"]
         ):
             raise ValueError("Chỉ nhập tài sản qua thư viện")
     payload.project.actual_credits = old["actual_credits"]
@@ -168,7 +204,7 @@ def restore_version(project_id: str, version_id: str):
         if not version or version.project_id != project_id:
             raise HTTPException(404, "Không tìm thấy phiên bản")
         current = read_project(project_id)
-        p = Project.model_validate(version.document)
+        p = Project.model_validate(upgrade_model_choices(version.document))
         old = Project.model_validate(current["project"])
         approved = {a.id: a for a in old.assets if a.approved}
         p.assets = [approved.get(a.id, a) for a in p.assets]
@@ -252,6 +288,7 @@ def costs(project_id: str):
 
 
 class QueueRequest(BaseModel):
+    previous_task_id: str | None = Field(default=None, max_length=100)
     shot_ids: list[str] = Field(max_length=5000)
     kind: str = Field(default="video", pattern="^(image|video)$")
 
@@ -268,9 +305,22 @@ def enqueue(project_id: str, request: QueueRequest):
         for task in db.scalars(select(TaskRecord).where(TaskRecord.project_id == project_id)):
             if task.status not in {"completed", "cancelled", "failed"}:
                 known_pending += task.payload.get("estimated_credits") or 0
-        spendable = project_cost(p)["spendable"] - known_pending
+        spendable = max(0,p.budget*(1-p.reserve_percent/100)-p.actual_credits) - known_pending
+        previous = None
+        if request.previous_task_id:
+            previous = db.get(TaskRecord, request.previous_task_id)
+            if (
+                not previous
+                or previous.project_id != project_id
+                or previous.payload.get("kind") != request.kind
+                or request.shot_ids != [previous.shot_id]
+                or previous.payload.get("provider") != "firefly-manual"
+                or previous.status not in {"completed", "failed", "cancelled"}
+            ):
+                raise HTTPException(409, "Chỉ tạo lượt tiếp theo sau khi lượt trước đã kết thúc.")
+        by_shot = {s.id: s for s in p.shots}
         for shot_id in dict.fromkeys(request.shot_ids):
-            shot = next((s for s in p.shots if s.id == shot_id), None)
+            shot = by_shot.get(shot_id)
             if not shot:
                 raise ValueError("Unknown shot")
             prompts = compile_prompt(p, shot)
@@ -280,13 +330,15 @@ def enqueue(project_id: str, request: QueueRequest):
             key = hashlib.sha256(
                 f"{project_id}:{shot_id}:{request.kind}:{model_id}:{prompt}".encode()
             ).hexdigest()
+            if previous:
+                key = hashlib.sha256(f"next-take:{previous.id}".encode()).hexdigest()
             existing = db.scalar(select(TaskRecord).where(TaskRecord.key == key))
             if existing:
                 result.append(existing.id)
                 continue
             model = by_id.get(model_id)
-            cost = estimate(model, shot.duration)["credits"] if model else None
-            if cost is not None and cost > spendable:
+            cost = generation_estimate(model, shot.duration)["credits"] if model else None
+            if cost is not None and cost > round(spendable, 6):
                 raise HTTPException(409, "Ước tính vượt ngân sách khả dụng sau khoản dự phòng.")
             if cost is not None:
                 spendable -= cost
@@ -304,11 +356,14 @@ def enqueue(project_id: str, request: QueueRequest):
                         "model_id": model_id,
                         "prompt": prompt,
                         "title": shot.title,
+                        "scene_id": shot.scene_id,
                         "estimated_credits": cost,
                         "warnings": errors,
                         "provider": "firefly-manual",
                         "progress": 0,
                         "attempts": 1,
+                        "version": previous.payload.get("version", 1) + 1 if previous else 1,
+                        "previous_task_id": request.previous_task_id,
                     },
                 )
             )
@@ -338,26 +393,53 @@ def tasks(project_id: str | None = None):
 
 @app.post("/api/tasks/{task_id}/actions/{action}", dependencies=auth)
 def task_action(task_id: str, action: str):
+    if action == "retry":
+        with Session() as db:
+            previous = db.get(TaskRecord, task_id)
+            if not previous:
+                raise HTTPException(404, "Tác vụ không tồn tại")
+            if previous.status != "failed" or previous.payload.get("provider") != "firefly-manual":
+                raise HTTPException(409, "Chỉ thử lại lượt đã xác nhận thất bại.")
+            project_id, shot_id, kind = previous.project_id, previous.shot_id, previous.payload["kind"]
+        result = enqueue(project_id, QueueRequest(shot_ids=[shot_id], kind=kind, previous_task_id=task_id))
+        with Session() as db:
+            next_task = db.get(TaskRecord, result["task_ids"][0])
+            return {"status": next_task.status, "task_id": next_task.id}
     with Session.begin() as db:
+        db.connection().exec_driver_sql("BEGIN IMMEDIATE")
         task = db.get(TaskRecord, task_id)
         if not task:
             raise HTTPException(404, "Tác vụ không tồn tại")
-        if action not in {"pause", "resume", "cancel", "retry"}:
+        if action not in {"pause", "resume", "cancel", "approve"}:
             raise ValueError("Unsupported task action")
         if task.payload.get("provider") != "firefly-manual":
             raise HTTPException(
                 409, "Tác vụ cục bộ không hỗ trợ điều khiển; chờ kết quả hoặc kiểm tra sau khởi động lại."
             )
-        if task.status == "completed":
-            raise HTTPException(409, "Tác vụ đã hoàn tất")
-        if task.status == "unknown" and action in {"resume", "retry"}:
-            raise HTTPException(409, "Phải đối chiếu kết quả trước khi thử lại")
-        task.status = {
-            "pause": "paused",
-            "resume": "waiting_for_provider",
-            "cancel": "cancelled",
-            "retry": "waiting_for_provider",
-        }[action]
+        allowed = {
+            "pause": {"waiting_for_provider", "waiting_for_approval"},
+            "resume": {"paused"},
+            "cancel": {
+                "waiting_for_provider",
+                "waiting_for_approval",
+                "paused",
+                "failed",
+                "unknown",
+                "running",
+            },
+            "approve": {"waiting_for_approval"},
+        }
+        if task.status not in allowed[action]:
+            raise HTTPException(409, "Thao tác không phù hợp với trạng thái tác vụ.")
+        if action == "pause":
+            task.payload = {**task.payload, "paused_from": task.status}
+            task.status = "paused"
+        elif action == "resume":
+            task.status = task.payload.get("paused_from", "waiting_for_approval")
+        elif action == "cancel":
+            task.status = "cancelled"
+        else:
+            task.status = "waiting_for_provider"
         return {"status": task.status}
 
 
@@ -373,13 +455,21 @@ def complete_task(task_id: str, request: CompleteRequest):
         task = db.get(TaskRecord, task_id)
         if not task:
             raise HTTPException(404, "Tác vụ không tồn tại")
-        if task.status in {"completed", "cancelled"}:
+        if task.status in {"completed", "cancelled", "failed"} or task.payload.get("provider") != "firefly-manual":
             raise HTTPException(409, "Tác vụ đã kết thúc")
         state = read_project(task.project_id)
         p = Project.model_validate(state["project"])
         asset = next((a for a in p.assets if a.id == request.asset_id), None)
-        if not asset or asset.shot_id != task.shot_id or asset.media_type != task.payload.get("kind"):
+        if handoffs.requires_predecessor(db, task):
+            raise HTTPException(409, "Hãy hoàn tất tác vụ phụ thuộc trước.")
+        if (
+            not asset
+            or asset.shot_id not in {None, task.shot_id}
+            or asset.media_type != task.payload.get("kind")
+        ):
             raise ValueError("Chọn tài sản đúng loại được nhập cho phân cảnh này")
+        if not storage.asset_path(asset.path).is_file():
+            raise ValueError("Thiếu tệp kết quả. Liên kết lại tệp trước khi ghi credit.")
         # Project save and task completion must share one SQLite transaction.
         from backend.database import ProjectRecord, now
 
@@ -388,6 +478,10 @@ def complete_task(task_id: str, request: CompleteRequest):
             raise HTTPException(409, "Dự án vừa thay đổi")
         p.actual_credits += request.actual_credits
         shot = next(s for s in p.shots if s.id == task.shot_id)
+        if asset.shot_id is None:
+            asset.shot_id = task.shot_id
+            if asset.id not in shot.asset_ids:
+                shot.asset_ids.append(asset.id)
         shot.status = "image_review" if asset.media_type == "image" else "video_review"
         db.add(Version(id=uid(), project_id=p.id, revision=row.revision, document=row.document))
         row.document, row.revision, row.updated_at = p.model_dump(mode="json"), row.revision + 1, now()
@@ -396,6 +490,7 @@ def complete_task(task_id: str, request: CompleteRequest):
             **task.payload,
             "asset_id": asset.id,
             "actual_credits": request.actual_credits,
+            "completed_at": now().isoformat(),
             "progress": 100,
         }
     return read_project(p.id)
@@ -457,28 +552,33 @@ def director_validate(request: DirectorRequest):
 @app.post("/api/projects/import", dependencies=auth)
 async def import_project(file: UploadFile):
     data = await upload_bytes(file)
-    if (file.filename or "").lower().endswith(".zip"):
-        with imports.safe_archive(data) as archive:
-            if "project.json" not in archive.namelist():
-                raise ValueError("Gói ZIP thiếu project.json")
-            p = Project.model_validate_json(archive.read("project.json"))
+    created_paths = []
+    try:
+        if (file.filename or "").lower().endswith(".zip"):
+            with imports.safe_archive(data) as archive:
+                if "project.json" not in archive.namelist():
+                    raise ValueError("Gói ZIP thiếu project.json")
+                p = Project.model_validate(upgrade_model_choices(json.loads(archive.read("project.json"))))
+                p.id = uid()
+                for i, asset in enumerate(p.assets):
+                    if asset.path not in archive.namelist():
+                        raise ValueError(f"Gói ZIP thiếu tài sản: {asset.name}")
+                    content = archive.read(asset.path)
+                    if len(content) != asset.size or hashlib.sha256(content).hexdigest() != asset.sha256:
+                        raise ValueError("Asset checksum or size mismatch")
+                    saved = media.ingest(content, asset.name, p.id, asset.shot_id, asset.category)
+                    created_paths.append(storage.asset_path(saved.path))
+                    p.assets[i] = asset.model_copy(update={"path":saved.path,"metadata":saved.metadata,"media_type":saved.media_type})
+        else:
+            p = Project.model_validate(upgrade_model_choices(json.loads(data)))
             p.id = uid()
-            for i, asset in enumerate(p.assets):
-                if asset.path not in archive.namelist():
-                    raise ValueError(f"Gói ZIP thiếu tài sản: {asset.name}")
-                content = archive.read(asset.path)
-                saved = media.ingest(content, asset.name, p.id, asset.shot_id, asset.category)
-                if saved.sha256 != asset.sha256:
-                    raise ValueError("Asset checksum mismatch")
-                p.assets[i] = asset.model_copy(
-                    update={"path": saved.path, "metadata": saved.metadata, "media_type": saved.media_type}
-                )
-    else:
-        p = Project.model_validate_json(data)
-        p.id = uid()
-        if p.assets:
-            raise ValueError("Dự án có media cần dùng gói ZIP để khôi phục")
-    return create_project(p)
+            if p.assets:
+                raise ValueError("Dự án có media cần dùng gói ZIP để khôi phục")
+        return create_project(p)
+    except Exception:
+        for path in created_paths:
+            path.unlink(missing_ok=True)
+        raise
 
 
 @app.post("/api/projects/{project_id}/assets", dependencies=auth)
@@ -486,27 +586,7 @@ async def import_asset(
     project_id: str, file: UploadFile, shot_id: str | None = Form(None), category: str = Form("reference")
 ):
     state = read_project(project_id)
-    p = Project.model_validate(state["project"])
-    if shot_id and not any(s.id == shot_id for s in p.shots):
-        raise ValueError("Unknown shot")
-    data = await upload_bytes(file)
-    digest = hashlib.sha256(data).hexdigest()
-    duplicate = next((a for a in p.assets if a.sha256 == digest and a.shot_id == shot_id), None)
-    if duplicate:
-        return {"asset": duplicate, "duplicate": True, **state}
-    asset = media.ingest(data, file.filename or "asset", project_id, shot_id, category)
-    p.assets.append(asset)
-    if shot_id:
-        shot = next(s for s in p.shots if s.id == shot_id)
-        shot.asset_ids.append(asset.id)
-        shot.status = (
-            "image_review"
-            if asset.media_type == "image"
-            else "video_review"
-            if asset.media_type == "video"
-            else shot.status
-        )
-    return {"asset": asset, "duplicate": False, **save_project(p, state["revision"])}
+    return media.attach(state, await upload_bytes(file), file.filename or "asset", shot_id, category)
 
 
 def find_asset(project_id, asset_id):
@@ -515,6 +595,13 @@ def find_asset(project_id, asset_id):
     if not asset:
         raise HTTPException(404, "Không tìm thấy tài sản")
     return asset
+
+
+@app.get("/api/projects/{project_id}/media-folder", dependencies=auth)
+def current_media_folder(project_id: str):
+    read_project(project_id)
+    volume = get_setting(f"project-volume:{project_id}", None)
+    return {"directory": get_setting(f"volume:{volume}", None) if volume else None}
 
 
 @app.post("/api/projects/{project_id}/media-folder", dependencies=auth)
@@ -553,8 +640,12 @@ def signature(value):
 def asset_url(project_id: str, asset_id: str):
     find_asset(project_id, asset_id)
     expiry = int(time.time()) + 3600
+    return {"url": signed_media_url(project_id, asset_id, expiry)}
+
+
+def signed_media_url(project_id, asset_id, expiry):
     value = f"{project_id}:{asset_id}:{expiry}"
-    return {"url": f"/api/media/{project_id}/{asset_id}?expires={expiry}&signature={signature(value)}"}
+    return f"/api/media/{project_id}/{asset_id}?expires={expiry}&signature={signature(value)}"
 
 
 @app.get("/api/media/{project_id}/{asset_id}")
@@ -599,6 +690,8 @@ def rough_cut(project_id: str):
     p.timeline = []
     cursor = 0
     for shot in p.shots:
+        if shot.needs_review or shot.status == "rejected":
+            continue
         asset = next(
             (
                 a
@@ -611,6 +704,8 @@ def rough_cut(project_id: str):
             duration = min(shot.duration, asset.metadata.get("duration") or shot.duration)
             p.timeline.append(Clip(asset_id=asset.id, shot_id=shot.id, start=cursor, duration=duration))
             cursor += duration
+    if not p.timeline:
+        raise ValueError("Chưa có media đã duyệt cho phân cảnh đủ điều kiện dựng.")
     return save_project(p, state["revision"])
 
 
@@ -763,18 +858,27 @@ def pair_extension(request: Request, payload: PairRequest):
 
 @app.delete("/api/extension/pair", dependencies=auth)
 def revoke_extension():
-    put_setting("extension", {})
+    with Session.begin() as db:
+        db.connection().exec_driver_sql("BEGIN IMMEDIATE")
+        for key in ("extension", "pairing"):
+            row = db.get(Setting, key)
+            if row:
+                db.delete(row)
     return {"revoked": True}
 
 
-@app.get("/api/extension/projects")
-def extension_projects(request: Request, authorization: str = Header(default="")):
+def paired_extension(request: Request, authorization: str = Header(default="")):
     config = get_setting("extension", {})
     received = hashlib.sha256(authorization.removeprefix("Bearer ").encode()).hexdigest()
     if request.headers.get("origin") != config.get("origin") or not hmac.compare_digest(
         received, config.get("token_hash", "")
     ):
         raise HTTPException(401, "Tiện ích chưa được ghép đôi")
+
+
+@app.get("/api/extension/projects", dependencies=[Depends(paired_extension)])
+@app.post("/api/extension/projects", dependencies=[Depends(paired_extension)])
+def extension_projects():
     return [
         {
             "id": p["id"],
@@ -794,6 +898,31 @@ def extension_projects(request: Request, authorization: str = Header(default="")
         for p in list_projects()
         if not p["archived"]
     ]
+
+
+@app.post(
+    "/api/extension/projects/{project_id}/shots/{shot_id}/references",
+    dependencies=[Depends(paired_extension)],
+)
+def extension_references(project_id: str, shot_id: str):
+    project = Project.model_validate(read_project(project_id)["project"])
+    shot = next((s for s in project.shots if s.id == shot_id), None)
+    if project.archived or not shot:
+        raise HTTPException(404, "Không tìm thấy phân cảnh.")
+    ids = [*compile_prompt(project, shot)["references"], shot.first_frame_id, shot.last_frame_id]
+    assets = {a.id: a for a in project.assets if a.media_type == "image"}
+    expiry = int(time.time()) + 600
+    return {
+        "references": [
+            {"name": assets[i].name, "url": signed_media_url(project_id, i, expiry)}
+            for i in dict.fromkeys(ids)
+            if i in assets
+        ],
+        "resolution": shot.resolution,
+        "aspect_ratio": project.aspect_ratio,
+        "duration": shot.duration,
+        "seed": shot.seed,
+    }
 
 
 @app.exception_handler(IntegrityError)

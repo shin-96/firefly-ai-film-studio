@@ -212,3 +212,57 @@ test("short windows use one scroll surface and an expandable storyboard", async 
   await expect(page.locator(".sidebar")).toBeVisible();
   await expect(page.locator(".inspector")).toBeVisible();
 });
+
+test("edits a filtered group, merges adjacent shots and compares the resulting prompt", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await page.getByRole("button", { name: "Cảnh 02", exact: true }).click();
+  await page.getByRole("button", { name: "Sửa nhiều phân cảnh" }).click();
+  const dialog = page.getByRole("dialog");
+  const boxes = dialog.locator(".batch-list input");
+  expect(await boxes.count()).toBeLessThan(60);
+  await boxes.nth(0).check();
+  await boxes.nth(1).check();
+  await dialog.getByLabel("Thao tác nhóm").selectOption("duration");
+  await dialog.getByLabel("Thời lượng (giây)").fill("4");
+  await dialog.getByRole("button", { name: "Áp dụng (2)" }).click();
+  await expect(dialog).toBeHidden();
+  await expect(page.locator(".shot-duration").first()).toHaveText("4.0s");
+  await page.getByRole("button", { name: "Sửa nhiều phân cảnh" }).click();
+  await boxes.nth(0).check();
+  await boxes.nth(1).check();
+  await dialog.getByLabel("Thao tác nhóm").selectOption("merge");
+  await page.screenshot({
+    path: path.resolve(
+      import.meta.dirname,
+      "../../../.runtime/storyboard-batch.png",
+    ),
+  });
+  page.once("dialog", (d) => d.accept());
+  await dialog.getByRole("button", { name: "Áp dụng (2)" }).click();
+  await expect(dialog).toBeHidden();
+  await expect(page.locator(".shot-duration").first()).toHaveText("8.0s");
+  await page
+    .locator(".inspector-tabs")
+    .getByRole("button", { name: "Prompt", exact: true })
+    .click();
+  await page.getByRole("button", { name: "So sánh phiên bản prompt" }).click();
+  await expect(dialog.locator(".prompt-diff ins").first()).toBeVisible();
+  await page.keyboard.press("Escape");
+  await page.reload();
+  await expect(page.locator(".shot-card")).toHaveCount(59);
+  await page.getByRole("button", { name: "Tạo ảnh", exact: true }).click();
+  const planner = page.locator(".model-planner");
+  await planner.getByLabel("Mô hình ảnh").selectOption("adobe-firefly-image");
+  await planner
+    .getByRole("button", { name: "So sánh mô hình phù hợp" })
+    .click();
+  await expect(planner).toContainText("Chưa có mô hình phù hợp");
+  await page
+    .getByRole("button", { name: "Thêm vào hàng đợi", exact: true })
+    .click();
+  await expect(page.locator(".task-row").first()).toContainText(
+    "adobe-firefly-image",
+  );
+});

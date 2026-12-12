@@ -39,6 +39,12 @@ async function request(path: string, body?: object) {
     ...(body ? { body: JSON.stringify(body) } : {}),
   });
   const result = await r.json();
+  if (r.status === 401 && token) {
+    token = "";
+    projects = [];
+    await chrome.storage.session.remove("token");
+    render();
+  }
   if (!r.ok)
     throw new Error(
       typeof result.detail === "string"
@@ -48,7 +54,7 @@ async function request(path: string, body?: object) {
   return result;
 }
 async function load() {
-  const value = await request("/extension/projects");
+  const value = await request("/extension/projects", {});
   if (!validateProjects(value)) throw new Error("Dữ liệu studio không hợp lệ");
   projects = value;
   render();
@@ -118,6 +124,36 @@ function render() {
     prompt = element("textarea");
   prompt.rows = 18;
   prompt.readOnly = true;
+  const settings = element("p");
+  const references = element("div");
+  let requestNumber = 0;
+  const showReferences = async () => {
+    const current = ++requestNumber;
+    const shot = project.shots[+shots.value];
+    references.replaceChildren();
+    settings.textContent = "";
+    if (!shot) return;
+    const data = await request(
+      `/extension/projects/${encodeURIComponent(project.id)}/shots/${encodeURIComponent(shot.id)}/references`,
+      {},
+    );
+    if (current !== requestNumber || !references.isConnected) return;
+    settings.textContent = `${data.aspect_ratio} · ${data.resolution} · ${data.duration}s${data.seed == null ? "" : " · seed " + data.seed}`;
+    for (const ref of data.references) {
+      const url = new URL(ref.url, apiRoot);
+      if (
+        url.origin !== new URL(apiRoot).origin ||
+        !url.pathname.startsWith("/api/media/")
+      )
+        continue;
+      const figure = element("figure", "", references);
+      const image = element("img", "", figure);
+      image.loading = "lazy";
+      image.alt = ref.name;
+      image.src = url.href;
+      element("figcaption", ref.name, figure);
+    }
+  };
   const update = () => {
     const s = project.shots[+shots.value];
     prompt.value = s
@@ -125,11 +161,17 @@ function render() {
         ? s.image_prompt
         : s.video_prompt
       : "";
-    model.textContent = s ? `Mô hình đề xuất: ${kind.value === "image" ? s.image_model_id || "—" : s.model_id}` : "";
+    model.textContent = s
+      ? `Mô hình đề xuất: ${kind.value === "image" ? s.image_model_id || "—" : s.model_id}`
+      : "";
   };
-  shots.onchange = update;
+  shots.onchange = () => {
+    update();
+    void showReferences().catch((e) => message(String(e)));
+  };
   kind.onchange = update;
   update();
+  void showReferences().catch((e) => message(String(e)));
   const copy = element("button", "Sao chép prompt");
   copy.onclick = async () => {
     try {

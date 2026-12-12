@@ -33,6 +33,11 @@ import { useStudio, useT } from "../store";
 import type { Asset, Bible, Model, ProjectState, Shot, Task } from "../types";
 import { Button, Empty, Field, Modal } from "./ui";
 import { ShotArt } from "./ShotArt";
+import { PromptBlocks } from "./PromptBlocks";
+import { ReferenceBoard } from "./ReferenceBoard";
+import { DownloadInbox } from "./DownloadInbox";
+import { Handoffs } from "./Handoffs";
+import { CreditReport } from "./ModelPlanner";
 import { AssetPreview } from "./MediaPreview";
 import { newShot, ShotTimeline } from "./Storyboard";
 
@@ -82,6 +87,7 @@ export function Projects({
   const t = useT(),
     [show, setShow] = useState(false),
     [search, setSearch] = useState("");
+  const [template, setTemplate] = useState("");
   const { data: projects = [], refetch } = useQuery<any[]>({
     queryKey: ["projects"],
     queryFn: () => api("/projects"),
@@ -188,7 +194,9 @@ export function Projects({
           onSubmit={handleSubmit((values) =>
             run(async () => {
               const result = await api<ProjectState>(
-                "/projects",
+                template
+                  ? `/projects?template_id=${encodeURIComponent(template)}`
+                  : "/projects",
                 jsonBody(values),
               );
               setShow(false);
@@ -211,6 +219,27 @@ export function Projects({
           <Field label={t("Mô tả", "Description")}>
             <textarea rows={3} {...register("description")} />
           </Field>
+          <Field label={t("Dùng dự án làm mẫu", "Use project as template")}>
+            <select
+              value={template}
+              onChange={(e) => setTemplate(e.target.value)}
+            >
+              <option value="">{t("Dự án trống", "Blank project")}</option>
+              {projects.map((p) => (
+                <option key={p.id} value={p.id}>
+                  {p.name}
+                </option>
+              ))}
+            </select>
+          </Field>
+          {template && (
+            <p className="muted">
+              {t(
+                "Sao chép hồ sơ nhân vật, bối cảnh, đạo cụ và thiết lập sản xuất.",
+                "Copies character, environment and prop bibles and production settings.",
+              )}
+            </p>
+          )}
           <Button type="submit" variant="default">
             {t("Tạo dự án", "Create project")}
             <ChevronRight size={14} />
@@ -307,16 +336,28 @@ export function BibleManager({
         {record ? (
           <section className="bible-editor">
             <div className="bible-cover">
-              <ShotArt
-                character={record.id === "van" ? "van" : "map"}
-                index={1}
-              />
-              <span>
-                {t(
-                  "Phác thảo gốc · thay bằng ảnh chuẩn của bạn",
-                  "Original previs · replace with your master image",
-                )}
-              </span>
+              {p.assets.some(
+                (a) =>
+                  a.id === record.master_asset_id && a.media_type === "image",
+              ) ? (
+                <AssetPreview
+                  asset={p.assets.find((a) => a.id === record.master_asset_id)!}
+                  projectId={p.id}
+                />
+              ) : (
+                <>
+                  <ShotArt
+                    character={record.id === "van" ? "van" : "map"}
+                    index={1}
+                  />
+                  <span>
+                    {t(
+                      "Phác thảo gốc · thay bằng ảnh chuẩn của bạn",
+                      "Original previs · replace with your master image",
+                    )}
+                  </span>
+                </>
+              )}
             </div>
             <div className="form-row">
               <Field label={t("Tên", "Name")}>
@@ -391,6 +432,17 @@ export function BibleManager({
                 </Field>
               ))}
             </div>
+            <Button
+              onClick={() => {
+                const key = prompt(
+                  t("Tên thuộc tính mới", "New attribute name"),
+                )?.trim();
+                if (key && !Object.hasOwn(record.attributes, key))
+                  change({ attributes: { ...record.attributes, [key]: "" } });
+              }}
+            >
+              {t("Thêm thuộc tính", "Add attribute")}
+            </Button>
             <Field label={t("Ảnh tham chiếu chuẩn", "Master reference")}>
               <select
                 value={record.master_asset_id || ""}
@@ -407,8 +459,18 @@ export function BibleManager({
                 {p.assets
                   .filter((a) => a.media_type === "image")
                   .map((a) => (
-                    <option key={a.id} value={a.id}>
+                    <option
+                      key={a.id}
+                      value={a.id}
+                      disabled={
+                        !a.approved ||
+                        record.reference_labels?.[a.id]?.includes("Rejected")
+                      }
+                    >
                       {a.name}
+                      {a.approved
+                        ? ""
+                        : t(" · cần duyệt ở thư viện", " · approve in library")}
                     </option>
                   ))}
               </select>
@@ -435,6 +497,13 @@ export function BibleManager({
                   ))}
               </select>
             </Field>
+            <ReferenceBoard
+              key={record.id}
+              kind={kind}
+              record={record}
+              change={change}
+              run={run}
+            />
             <div className="actions">
               <Button
                 onClick={() =>
@@ -503,6 +572,9 @@ export function BibleManager({
 }
 
 export function Director({ run }: { run: Runner }) {
+  const [localModels, setLocalModels] = useState<string[] | null>(null),
+    [localModel, setLocalModel] = useState(""),
+    [generating, setGenerating] = useState(false);
   const p = useProject(),
     edit = useStudio((s) => s.edit),
     t = useT(),
@@ -588,6 +660,71 @@ export function Director({ run }: { run: Runner }) {
             <Copy size={14} />
             {t("Tạo và sao chép chỉ dẫn", "Create & copy instruction")}
           </Button>
+          <details className="local-director">
+            <summary>
+              {t("Dùng mô hình Ollama trên máy", "Use a local Ollama model")}
+            </summary>
+            <Button
+              onClick={() =>
+                run(async () => {
+                  setLocalModels(null);
+                  setLocalModel("");
+                  const { models } = await api<{ models: string[] }>(
+                    "/director/ollama/models",
+                  );
+                  setLocalModels(models);
+                  setLocalModel(models[0] || "");
+                })
+              }
+            >
+              {t("Tìm mô hình đã cài", "Find installed models")}
+            </Button>
+            {localModels?.length === 0 && (
+              <p>
+                {t(
+                  "Chưa có mô hình cục bộ phù hợp.",
+                  "No eligible local models found.",
+                )}
+              </p>
+            )}
+            {!!localModels?.length && (
+              <>
+                <Field label={t("Mô hình Ollama", "Ollama model")}>
+                  <select
+                    value={localModel}
+                    onChange={(e) => setLocalModel(e.target.value)}
+                  >
+                    {localModels.map((m) => (
+                      <option key={m}>{m}</option>
+                    ))}
+                  </select>
+                </Field>
+                <Button
+                  disabled={generating || !p.script.trim()}
+                  onClick={() =>
+                    run(async () => {
+                      setGenerating(true);
+                      setPreview([]);
+                      try {
+                        const r = await api<{ shots: Shot[] }>(
+                          "/director/ollama/draft",
+                          jsonBody({ model: localModel, text: p.script }),
+                        );
+                        setJson(JSON.stringify(r, null, 2));
+                        setPreview(r.shots);
+                      } finally {
+                        setGenerating(false);
+                      }
+                    })
+                  }
+                >
+                  {generating
+                    ? t("Đang tạo bản nháp…", "Drafting…")
+                    : t("Tạo bản nháp để duyệt", "Generate draft for review")}
+                </Button>
+              </>
+            )}
+          </details>
           {instruction && (
             <details>
               <summary>
@@ -614,7 +751,10 @@ export function Director({ run }: { run: Runner }) {
             rows={15}
             className="code-input"
             value={json}
-            onChange={(e) => setJson(e.target.value)}
+            onChange={(e) => {
+              setJson(e.target.value);
+              setPreview([]);
+            }}
             placeholder={
               '{"shots": [{"title": "Cổng sắt", "duration": 3, "action": "…"}]}'
             }
@@ -665,8 +805,8 @@ export function Director({ run }: { run: Runner }) {
       </div>
       <div className="notice">
         {t(
-          "Adapter LLM tự động chưa được triển khai. Luồng thủ công có kiểm tra schema hoạt động hoàn toàn cục bộ.",
-          "Automatic LLM adapters are not implemented. The schema-validated manual workflow runs entirely locally.",
+          "Bản nháp từ Ollama và JSON thủ công đều cần duyệt trước khi thêm vào storyboard.",
+          "Review Ollama drafts and manually supplied JSON before adding shots to the storyboard.",
         )}
       </div>
     </div>
@@ -741,6 +881,7 @@ export function Queue({
           {t("Mở Adobe Firefly", "Open Adobe Firefly")}
         </a>
       </div>
+      <Handoffs run={run} tasks={tasks} />
       {!tasks.length ? (
         <Empty
           title={t("Sẵn sàng cho lần tạo đầu tiên", "Ready for the first take")}
@@ -762,6 +903,8 @@ export function Queue({
                   <strong>{task.title}</strong>
                   <small>
                     {task.shot_id} · {task.model_id || "FFmpeg"} · {task.kind}
+                    {task.provider === "firefly-manual" &&
+                      ` · v${task.version || 1}`}
                   </small>
                   <span>{labels[task.status] || task.status}</span>
                   {task.error && <p className="error">{task.error}</p>}
@@ -778,6 +921,46 @@ export function Queue({
                   <small>credits</small>
                 </div>
                 <div className="actions">
+                  {task.provider === "firefly-manual" &&
+                    ["completed", "cancelled", "failed"].includes(
+                      task.status,
+                    ) && (
+                      <Button
+                        onClick={() =>
+                          run(async () => {
+                            await api(
+                              `/projects/${p.id}/queue`,
+                              jsonBody({
+                                shot_ids: [task.shot_id],
+                                kind: task.kind,
+                                previous_task_id: task.id,
+                              }),
+                            );
+                            await refresh();
+                          })
+                        }
+                      >
+                        {t("Chuẩn bị lượt tiếp theo", "Prepare next take")}
+                      </Button>
+                    )}
+                  {task.status === "waiting_for_approval" &&
+                    task.provider === "firefly-manual" && (
+                      <Button
+                        onClick={() =>
+                          run(() =>
+                            api(
+                              `/tasks/${task.id}/actions/approve`,
+                              jsonBody({}),
+                            ),
+                          )
+                        }
+                      >
+                        {t(
+                          "Đã kiểm tra cấu hình và giá",
+                          "Confirm settings and price",
+                        )}
+                      </Button>
+                    )}
                   {task.prompt && (
                     <Button
                       title={t("Sao chép prompt", "Copy prompt")}
@@ -806,6 +989,13 @@ export function Queue({
                     !["completed", "cancelled"].includes(task.status) && (
                       <>
                         <Button
+                          disabled={
+                            ![
+                              "waiting_for_provider",
+                              "waiting_for_approval",
+                              "paused",
+                            ].includes(task.status)
+                          }
                           title={t("Tạm dừng / tiếp tục", "Pause / resume")}
                           onClick={() =>
                             run(async () => {
@@ -873,7 +1063,9 @@ export function Queue({
             {p.assets
               .filter(
                 (a) =>
-                  a.shot_id === result?.shot_id && a.media_type === result.kind,
+                  result &&
+                  (!a.shot_id || a.shot_id === result.shot_id) &&
+                  a.media_type === result.kind,
               )
               .map((a) => (
                 <option key={a.id} value={a.id}>
@@ -929,6 +1121,11 @@ export function Library({
     [kind, setKind] = useState(""),
     [favorites, setFavorites] = useState(false),
     [selected, setSelected] = useState<Asset | null>(null);
+  const [missing, setMissing] = useState<string[]>([]),
+    [scanned, setScanned] = useState(false),
+    [restored, setRestored] = useState(0);
+  const relinkInput = useRef<HTMLInputElement>(null),
+    relinkId = useRef("");
   const assets = p.assets.filter(
     (a) =>
       (!audioOnly || a.media_type === "audio") &&
@@ -982,6 +1179,46 @@ export function Library({
           {t("Yêu thích", "Favorites")}
         </Button>
       </div>
+      <div className="actions">
+        <Button
+          onClick={() =>
+            run(async () => {
+              setMissing(await api(`/projects/${p.id}/missing-assets`));
+              setScanned(true);
+            })
+          }
+        >
+          {t("Kiểm tra tệp thiếu", "Check missing files")}
+        </Button>
+        {scanned && (
+          <span>
+            {missing.length}{" "}
+            {t("tệp thiếu trong dự án", "missing project files")}
+          </span>
+        )}
+      </div>
+      <input
+        type="file"
+        hidden
+        ref={relinkInput}
+        onChange={(e) => {
+          const file = e.target.files?.[0],
+            id = relinkId.current;
+          e.target.value = "";
+          if (file)
+            void run(async () => {
+              const form = new FormData();
+              form.append("file", file);
+              await api(`/projects/${p.id}/assets/${id}/relink`, {
+                method: "POST",
+                body: form,
+              });
+              setMissing(await api(`/projects/${p.id}/missing-assets`));
+              setRestored((n) => n + 1);
+            });
+        }}
+      />
+      {!audioOnly && <DownloadInbox key={p.id} run={run} />}
       {!assets.length ? (
         <Empty
           title={t(
@@ -1003,7 +1240,18 @@ export function Library({
           {assets.map((a) => (
             <article key={a.id} className="asset-card">
               <div className="asset-preview">
-                <AssetPreview asset={a} projectId={p.id} />
+                {missing.includes(a.id) ? (
+                  <Button
+                    onClick={() => {
+                      relinkId.current = a.id;
+                      relinkInput.current?.click();
+                    }}
+                  >
+                    {t("Liên kết lại bản gốc", "Relink original file")}
+                  </Button>
+                ) : (
+                  <AssetPreview key={restored} asset={a} projectId={p.id} />
+                )}
               </div>
               <div>
                 <strong>{a.name}</strong>
@@ -1843,6 +2091,12 @@ export function Settings({
   useEffect(() => {
     setDraft(active ? structuredClone(active) : null);
   }, [active]);
+  const { data: location, refetch: refreshFolder } = useQuery<{
+    directory: string | null;
+  }>({
+    queryKey: ["media-folder", p.id],
+    queryFn: () => api(`/projects/${p.id}/media-folder`),
+  });
   const [versions, setVersions] = useState<any[]>([]);
   return (
     <div className="page">
@@ -1905,6 +2159,31 @@ export function Settings({
         </div>
       </section>
       <section className="surface">
+        <h2>{t("Thư mục media dự án", "Project media folder")}</h2>
+        <p>
+          {t(
+            "Media nhập từ lần sau sẽ được lưu trong thư mục con mới trên ổ đĩa bạn chọn.",
+            "Future imports will be stored in a new subfolder on the drive you select.",
+          )}
+        </p>
+        <Button
+          onClick={() =>
+            run(async () => {
+              const r = await api(
+                `/projects/${p.id}/media-folder`,
+                jsonBody({}),
+              );
+              if (r.directory) await refreshFolder();
+            })
+          }
+        >
+          {t("Chọn thư mục trên máy", "Choose local folder")}
+        </Button>
+        {location?.directory && <p>{location.directory}</p>}
+      </section>
+      <PromptBlocks models={models} />
+      <CreditReport />
+      <section className="surface">
         <h2>{t("Danh mục mô hình", "Model registry")}</h2>
         <div className="notice">
           {t(
@@ -1926,6 +2205,23 @@ export function Settings({
         </Field>
         {draft && (
           <>
+            <Field
+              label={t(
+                "Điểm chất lượng do bạn đánh giá (1–5)",
+                "Your quality rating (1–5)",
+              )}
+            >
+              <select
+                value={draft.quality_rank ?? 3}
+                onChange={(e) =>
+                  setDraft({ ...draft, quality_rank: +e.target.value })
+                }
+              >
+                {[1, 2, 3, 4, 5].map((n) => (
+                  <option key={n}>{n}</option>
+                ))}
+              </select>
+            </Field>
             <Field label={t("Tên hiển thị", "Display name")}>
               <input
                 value={draft.name}
@@ -2036,6 +2332,61 @@ export function Settings({
                 />
               </Field>
             </div>
+            <div className="form-row">
+              <Field label={t("Tỉ lệ hỗ trợ", "Supported aspect ratios")}>
+                <input
+                  value={draft.aspect_ratios.join(",")}
+                  onChange={(e) =>
+                    setDraft({
+                      ...draft,
+                      aspect_ratios: e.target.value
+                        .split(",")
+                        .map((v) => v.trim()),
+                    })
+                  }
+                />
+              </Field>
+              {draft.kind === "video" && (
+                <Field
+                  label={t(
+                    "Thời lượng hỗ trợ (giây, cách bằng dấu phẩy)",
+                    "Supported durations (seconds, comma-separated)",
+                  )}
+                >
+                  <input
+                    key={draft.id}
+                    defaultValue={draft.durations.join(",")}
+                    onBlur={(e) =>
+                      setDraft({
+                        ...draft,
+                        durations: e.target.value
+                          .split(",")
+                          .map(Number)
+                          .filter((v) => Number.isInteger(v) && v > 0),
+                      })
+                    }
+                  />
+                </Field>
+              )}
+            </div>
+            {(["first_frame", "last_frame", "seed"] as const).map((key, i) => (
+              <label className="checkbox-label" key={key}>
+                <input
+                  type="checkbox"
+                  checked={draft[key]}
+                  onChange={(e) =>
+                    setDraft({ ...draft, [key]: e.target.checked })
+                  }
+                />
+                {
+                  [
+                    t("Hỗ trợ khung đầu", "Supports first frame"),
+                    t("Hỗ trợ khung cuối", "Supports last frame"),
+                    t("Hỗ trợ seed", "Supports seed"),
+                  ][i]
+                }
+              </label>
+            ))}
             <Button
               variant="default"
               onClick={() =>
@@ -2087,7 +2438,10 @@ export function Settings({
           </Button>
           <Button
             onClick={() =>
-              run(() => api("/extension/pair", { method: "DELETE" }))
+              run(async () => {
+                await api("/extension/pair", { method: "DELETE" });
+                setCode("");
+              })
             }
           >
             {t("Thu hồi kết nối", "Revoke connection")}

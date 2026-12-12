@@ -2,6 +2,10 @@
 
 ## Result
 
+The tracked Phase 1 backlog is implemented. The latest local build also supports
+budget-aware manual handoffs, extension reference previews and an optional Ollama
+Director adapter. The latest verification results are at the end of this file.
+
 An independently implemented, runnable local film-production workspace is available.
 Foundation and the main Phase 1 workflow are implemented, with usable manual/local
 slices of Phases 2–5 and an Electron shell. **The full product brief is not complete;
@@ -50,10 +54,10 @@ been runtime-validated. No publishing, push or paid generation was performed.
 1. Validate PyInstaller + Electron installer on clean Windows before distribution.
 2. Generate TypeScript contracts; split growing views/routers, add relation validation,
    pagination, thumbnails/proxies and streaming import cleanup.
-3. Expand reference taxonomy, comparisons/contact sheets, bulk edits, templates and relinking.
+3. Extend keyboard editing and scale the asset browser to larger libraries.
 4. Add verified official provider/LLM adapters only with authorized credentials,
    OS-keyring storage, explicit uploads, budget consent and reconciliation tests.
-5. Add priority/dependency/rate-limit scheduling, optimizer modes and cost reporting.
+5. Extend the manual scheduler to official providers after adapter qualification.
 6. Expand full-video analysis, visual multitrack editing, subtitle burn-in, fades/WAV
    stems, open interchange and accessibility/performance coverage.
 7. Harden pairing rate limits/token expiry, import rollback cleanup and render-process
@@ -90,3 +94,40 @@ Verified this follow-up with 6 passing E2E workflows, including a 1280×600 wind
 End reaches the last shot, filters remain visible, expansion adds over 350 px of
 width and Escape restores panels. Existing 7 frontend and 38 backend tests, lint,
 type checks and builds also passed. No project content or user media was changed.
+
+## Phase 1 completion and generation workflow follow-up
+
+- Batch edit works on the filtered storyboard selection. Merge requires contiguous
+  shots from one scene, retains media and timeline associations, and guards pending
+  tasks. The entire change can be undone. Historical versions support prompt diffs.
+- Projects can inherit bibles, settings and named prompt templates. Template blocks
+  expand documented variables for matching image/video models during compilation.
+- Reference comparison uses the imported images. View, pose, expression and review
+  labels travel with the bible in project backups. PNG sheets contain up to 24 images
+  per page. The picker allocates a new managed folder for future media imports.
+  Missing-file recovery checks the original checksum and preserves approvals.
+- Each shot can choose separate image and video models. The optimizer considers
+  confirmed availability, capabilities, quality rating, active promotions, queued
+  costs and spendable budget. The ledger reports model, scene, take and UTC month,
+  including costs for explicit follow-up takes.
+- Manual handoff claims enforce dependencies, priority, concurrency and a rolling
+  per-minute limit. The studio records the creator's claim. It sends no Adobe request.
+  The authorized download inbox polls while open; the creator selects what to import.
+- The unpacked MV3 panel paired with the test studio, showed a real reference PNG
+  and switched between the correct model settings. A Chromium runtime test caught
+  a missing Origin on the read request; using POST retained the origin-bound check.
+- The local Ollama adapter discovers installed models, validates local model metadata
+  and previews structured drafts. No Ollama daemon was running on this workstation.
+  Protocol and validation were exercised with a local HTTP fixture.
+
+Verified on Windows with **45 backend tests, 7 frontend tests, 8 Playwright workflows
+and 1 extension unit test**. Ruff, ESLint, TypeScript and production builds passed.
+The native folder chooser was substituted with a temporary directory during automated
+tests. Storage, import, repair and ZIP export used real files. A Windows directory
+enumeration issue that rejected valid inbox imports was fixed and regression-tested.
+
+Restart testing found that PowerShell 7 misread the saved UTC process timestamp.
+The stop script now handles parsed DateTime values and validates the Python venv
+child that owns the listening port. Managed stop and start succeeded. The production
+tab reopened with 60 shots and the batch-edit control visible in expanded mode.
+The browser and media tests used isolated data. No paid requests or external publishing.

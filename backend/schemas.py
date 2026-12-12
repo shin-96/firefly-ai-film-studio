@@ -9,7 +9,7 @@ def uid():
 
 
 class Record(BaseModel):
-    model_config = ConfigDict(extra="forbid", str_strip_whitespace=True, validate_assignment=True)
+    model_config = ConfigDict(extra="forbid", str_strip_whitespace=True, validate_assignment=True, allow_inf_nan=False)
 
 
 class ShotStatus(StrEnum):
@@ -121,6 +121,15 @@ class Subtitle(Record):
         return self
 
 
+class PromptBlock(Record):
+    id: str = Field(default_factory=uid, max_length=100)
+    name: str = Field(min_length=1, max_length=100)
+    kind: str = Field(pattern=r"^(image|video)$")
+    model_id: str = Field(default="", max_length=100)
+    text: str = Field(min_length=1, max_length=4000)
+    enabled: bool = True
+
+
 class Project(Record):
     id: str = Field(default_factory=uid, max_length=100, pattern=r"^[\w-]+$")
     name: str = Field(min_length=1, max_length=200)
@@ -137,6 +146,7 @@ class Project(Record):
     budget: float = Field(default=10000, ge=0)
     reserve_percent: float = Field(default=20, ge=0, le=100)
     actual_credits: float = Field(default=0, ge=0)
+    prompt_blocks: list[PromptBlock] = Field(default_factory=list, max_length=50)
     characters: list[Bible] = Field(default_factory=list, max_length=500)
     environments: list[Bible] = Field(default_factory=list, max_length=500)
     props: list[Bible] = Field(default_factory=list, max_length=500)
@@ -148,12 +158,14 @@ class Project(Record):
     @model_validator(mode="after")
     def identities(self):
         for records in [
+            self.prompt_blocks,
             self.shots,
             self.characters,
             self.environments,
             self.props,
             self.assets,
             self.timeline,
+            self.subtitles,
         ]:
             ids = [r.id for r in records]
             if len(ids) != len(set(ids)):

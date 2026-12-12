@@ -170,6 +170,11 @@
       "title": "Model Id",
       "type": "string"
     },
+    "image_model_id": {
+      "default": "gemini-3.0-nano-banana-pro",
+      "title": "Image Model Id",
+      "type": "string"
+    },
     "resolution": {
       "default": "1080p",
       "title": "Resolution",

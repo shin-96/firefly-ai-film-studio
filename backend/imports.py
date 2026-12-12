@@ -21,6 +21,12 @@ ALIASES = {
     "Ảnh gốc": "notes",
     "Vào": "start",
     "Ra": "end",
+    "scene": "scene_id",
+    "camera": "camera",
+    "model": "model_id",
+    "image_model": "image_model_id",
+    "image_prompt": "image_prompt",
+    "video_prompt": "video_prompt",
     "title": "title",
     "description": "description",
     "duration": "duration",
@@ -151,6 +157,8 @@ def director_import(text: str):
     shots = raw.get("shots") if isinstance(raw, dict) else raw
     if not isinstance(shots, list) or not shots or len(shots) > 5000:
         raise ValueError("Expected a nonempty shots array (maximum 5,000)")
+    if any(not isinstance(shot, dict) for shot in shots):
+        raise ValueError("Mỗi phân cảnh phải là một đối tượng JSON.")
     return [Shot.model_validate({**shot, "order": i}).model_dump() for i, shot in enumerate(shots)]
 
 

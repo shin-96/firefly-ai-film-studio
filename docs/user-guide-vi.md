@@ -67,3 +67,27 @@ Page Up/Page Down, Home/End. Tiêu đề trượt khỏi màn hình khi cuộn; 
 xem và bộ lọc cảnh vẫn nằm trên cùng. Bấm **Mở rộng** để tạm ẩn sidebar, chi tiết và
 timeline, dành chỗ cho các phân cảnh. Bấm **Thu gọn** hoặc Esc để trở lại. Timeline
 phân cảnh được thu sẵn; bấm thanh dưới cùng khi cần mở.
+
+## Sửa theo nhóm và dùng lại thiết lập
+
+Trong **Phân cảnh**, lọc theo cảnh hoặc tên rồi bấm **Sửa nhiều phân cảnh**. Chọn các phân cảnh muốn đổi thời lượng, cỡ cảnh, mô hình, ảnh tham chiếu hoặc biên dịch lại prompt. Để gộp, chọn các phân cảnh liền nhau trong cùng cảnh. Phân cảnh đầu giữ ID và thiết lập máy quay. Các clip và media được gắn lại vào phân cảnh đó. Ctrl+Z hoàn tác cả nhóm.
+
+Trong **Cài đặt → Mẫu prompt của dự án**, lưu đoạn chỉ dẫn cho ảnh hoặc video, chọn mô hình áp dụng và dùng biến như `{lens}` hoặc `{camera}`. Biên dịch lại để áp dụng. Tab **Prompt → So sánh phiên bản prompt** hiển thị các dòng thay đổi. Khi tạo dự án, mục **Dùng dự án làm mẫu** sao chép hồ sơ nhân vật, bối cảnh, đạo cụ, mẫu prompt và thiết lập sản xuất.
+
+## Tham chiếu và thư mục media
+
+Duyệt ảnh trong **Thư viện** rồi chọn ảnh chuẩn trong hồ sơ. Chọn bộ ảnh tham chiếu để đối chiếu từng cặp, ghi góc nhìn, tư thế và biểu cảm. **Xuất bảng ảnh PNG** tạo tối đa 24 ảnh mỗi trang.
+
+Trong **Cài đặt → Thư mục media dự án**, chọn thư mục cha cho các lần nhập sau. Studio tạo một thư mục con riêng. Khi mất tệp, vào **Thư viện → Kiểm tra tệp thiếu → Liên kết lại bản gốc**. Studio kiểm tra kích thước và SHA-256 trước khi khôi phục.
+
+**Thư viện → Thư mục nhận kết quả** cập nhật danh sách mỗi 5 giây khi đang mở, hiển thị tối đa 100 tệp mới nhất. Chọn phân cảnh hoặc chỉ thư viện rồi bấm **Nhập tệp**. Tệp chưa có phân cảnh cũng có thể được gắn khi xác nhận kết quả trong hàng đợi.
+
+## Chọn mô hình và nhận lượt thủ công
+
+Trong **Tạo ảnh** hoặc **Tạo video**, bấm **So sánh mô hình phù hợp**. Chế độ Tiết kiệm ưu tiên ưu đãi không giới hạn đã xác nhận. Cân bằng ưu tiên chất lượng cho cảnh có lời thoại, nhiều nhân vật hoặc chuyển động phức tạp. Chất lượng xếp theo điểm do bạn đặt. Studio xét khả năng của mô hình, ngân sách dự phòng và các lượt đang chờ.
+
+Trong **Hàng đợi**, xác nhận cấu hình và giá sau khi kiểm tra trên Firefly. **Điều phối hàng đợi** cho phép đặt ưu tiên, chọn tác vụ phải làm trước, giới hạn số lượt đồng thời và số lượt mỗi phút. **Nhận lượt thủ công tiếp theo** đánh dấu lượt bạn sẽ thực hiện. Tạo trên Firefly, nhập kết quả rồi ghi credit thực dùng. **Chuẩn bị lượt tiếp theo** tạo phiên bản mới. Báo cáo trong Cài đặt cho phép xem chi phí theo cảnh, mô hình, tháng UTC và lượt tạo.
+
+## Bản nháp Ollama
+
+Trong **AI Director → Dùng mô hình Ollama trên máy**, tìm mô hình đã cài rồi chọn **Tạo bản nháp để duyệt**. Studio kết nối dịch vụ tại `127.0.0.1:11434`. Kiểm tra JSON và bấm **Nhập phân cảnh** khi muốn thêm vào storyboard. Luồng sao chép chỉ dẫn và nhập JSON dùng được trên máy chưa có mô hình.

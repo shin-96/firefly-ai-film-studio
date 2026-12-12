@@ -1,1 +1,3 @@
 body{font-family:'Segoe UI',sans-serif;background:#111419;color:#e5e5ec;margin:20px}h1{font-size:22px;color:#bd9cf1}p,small,label{font-size:12px;color:#9a9cae;display:block;line-height:1.7}input,select,textarea,button{font:inherit;font-size:12px;background:#191d24;border:1px solid #37313f;color:#e5e5ec;border-radius:5px;padding:10px;width:100%;box-sizing:border-box;margin:6px 0}textarea{resize:vertical;font-family:Consolas,monospace;line-height:1.6}button{background:#7956b7;cursor:pointer}button:disabled{opacity:.5}a{display:block;text-align:center;color:#bd9cf1;margin:12px}#status{color:#cdb292}
+
+figure{margin:8px 0}figure img{display:block;max-width:100%;max-height:180px;object-fit:contain}figcaption{overflow-wrap:anywhere}

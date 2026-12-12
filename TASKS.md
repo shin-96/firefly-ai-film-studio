@@ -17,8 +17,10 @@ Checkboxes describe specific verified deliverables, not entire production phases
 - [x] Full-height single storyboard scroll surface, sticky controls, larger targets and expanded focus mode
 - [x] XLSX/CSV mapping/preview; original 60-shot/180-second screenplay, bibles, prompts, dialogue and SRT
 - [x] Structured prompt compiler, bilingual camera presets, disk media/hash/deduplication/approvals
-- [ ] Full reference taxonomy/compare/contact sheets, project folder picker, asset relinking
-- [ ] Multi-selection bulk edits, shot merge, templates and prompt diff UI
+- [x] Character poses/angles/expressions, environment views, side-by-side reference comparison, master preview and paginated PNG contact sheets
+- [x] Project media-folder picker for future imports and checksum-verified missing-file relinking
+- [x] Filtered multi-selection, bulk framing/duration/models/references/prompt compilation and adjacent same-scene merge with undo and revision history
+- [x] Project templates from bibles/settings, reusable model-specific prompt blocks with variables and saved-revision prompt diffs
 
 ## Phases 2–3
 
@@ -27,8 +29,13 @@ Checkboxes describe specific verified deliverables, not entire production phases
 - [x] Editable model registry, unknown prices, reserve-aware estimates and actual credit ledger
 - [x] MV3 side-panel build, one-time pairing, read-only messages and validation test
 - [x] Manual AI Director schema instruction/import, TXT/MD/DOCX scripts and continuity recommendations
-- [ ] Authorized official API/LLM adapters, dependency/priority/rate-limited scheduler
-- [ ] Optimizer modes, detailed cost reports, folder watcher and extension browser-runtime validation
+- [x] Manual handoff scheduling with priorities, acyclic dependencies, global concurrency and rolling per-minute limits
+- [x] Separate image/video models, three recommendation modes, quality ratings, reserve-aware comparisons and actual usage by scene/model/month/take
+- [x] Idempotent follow-up takes, repeat costs and opt-in polling/import from a selected download folder
+- [x] Unpacked MV3 panel in Chromium with pairing, reference previews, model switching and revocation
+- [x] Optional Ollama Director adapter with local model discovery and schema-validated draft review
+- [ ] Live Ollama inference with installed weights, authorized official Adobe and additional LLM adapters
+- [ ] External provider scheduling/reconciliation, closed-library background ingestion and installed Chrome toolbar validation
 
 ## Phases 4–5
 

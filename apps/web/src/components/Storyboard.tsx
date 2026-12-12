@@ -28,6 +28,9 @@ import {
   Scissors,
 } from "lucide-react";
 import { Button, Empty } from "./ui";
+import { BatchEditor } from "./BatchEditor";
+import type { Model } from "../types";
+import type { Runner } from "./Workspaces";
 import { ShotArt } from "./ShotArt";
 import { AssetPreview } from "./MediaPreview";
 import { useStudio, useT } from "../store";
@@ -87,6 +90,7 @@ export function newShot(index: number): Shot {
     image_prompt: "",
     video_prompt: "",
     model_id: "kling-2.5-turbo",
+    image_model_id: "gemini-3.0-nano-banana-pro",
     resolution: "1080p",
     seed: null,
     reference_ids: [],
@@ -192,11 +196,13 @@ export function Storyboard({
   search,
   status,
   scene,
+  batch,
 }: {
   view: string;
   search: string;
   status: string;
   scene: string;
+  batch?: { run: Runner; cameras: string[]; models: Model[] };
 }) {
   const cameraLabel = useCameraLabel();
   const p = useStudio((s) => s.project)!;
@@ -272,6 +278,12 @@ export function Storyboard({
     );
   return (
     <>
+      {batch && (
+        <div className="scene-heading">
+          <span>{scene || t("TOÀN BỘ CÂU CHUYỆN", "THE WHOLE STORY")}</span>
+          <BatchEditor shots={shots} {...batch} />
+        </div>
+      )}
       {view === "grid" && (
         <DndContext
           sensors={sensors}

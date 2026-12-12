@@ -77,6 +77,7 @@ def shot_csv(project: Project):
             "description",
             "camera",
             "model",
+            "image_model",
             "image_prompt",
             "video_prompt",
             "dialogue",
@@ -95,6 +96,7 @@ def shot_csv(project: Project):
                 s.description,
                 s.camera,
                 s.model_id,
+                s.image_model_id,
                 s.image_prompt,
                 s.video_prompt,
                 s.dialogue,
@@ -236,7 +238,7 @@ def render(project: Project, output: Path, allow_upscale=False):
             segments.append(segment)
             cursor += clip.duration
         listing = Path(tmp) / "concat.txt"
-        listing.write_text("\n".join(f"file '{p.as_posix()}'" for p in segments), encoding="utf-8")
+        listing.write_text("\n".join(f"file '{p.name}'" for p in segments), encoding="utf-8")
         base = Path(tmp) / "base.mp4"
         command(
             [

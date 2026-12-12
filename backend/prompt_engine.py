@@ -1,3 +1,5 @@
+import re
+
 from backend.schemas import Project, Shot
 
 SHOT_TYPES = [
@@ -90,6 +92,25 @@ def compile_prompt(project: Project, shot: Shot) -> dict:
             f"RESTRICTIONS: No additional characters, no teleportation, no identity drift. {constraints}",
         ]
     )
+    variables = {
+        "shot": shot.title,
+        "scene": shot.scene_id,
+        "camera": shot.camera,
+        "lens": str(shot.lens),
+        "duration": str(shot.duration),
+        "style": project.visual_style,
+        "resolution": shot.resolution,
+        "aspect_ratio": project.aspect_ratio,
+    }
+    for block in project.prompt_blocks:
+        model_id = shot.image_model_id if block.kind == "image" else shot.model_id
+        if not block.enabled or (block.model_id and block.model_id != model_id):
+            continue
+        text = re.sub(r"\{([a-z_]+)\}", lambda m: variables.get(m[1], m[0]), block.text)
+        if block.kind == "image":
+            image += f"\n{block.name}: {text}"
+        else:
+            video += f"\n{block.name}: {text}"
     return {
         "image": image,
         "video": video,
@@ -105,7 +126,15 @@ def compile_prompt(project: Project, shot: Shot) -> dict:
 
 
 def continuity(project: Project):
-    warnings = []
+    warnings = [
+        {
+            "shot_id": shot.id,
+            "rule": "identity",
+            "confidence": "recorded_change",
+            "message": "Thông tin hoặc tham chiếu đã thay đổi; cần duyệt lại phân cảnh.",
+        }
+        for shot in project.shots if shot.needs_review
+    ]
     for previous, current in zip(project.shots, project.shots[1:]):
         if previous.scene_id != current.scene_id:
             continue
@@ -125,15 +154,6 @@ def continuity(project: Project):
                     "rule": "lighting",
                     "confidence": "recommendation",
                     "message": "Hướng ánh sáng thay đổi trong cùng cảnh.",
-                }
-            )
-        if current.needs_review:
-            warnings.append(
-                {
-                    "shot_id": current.id,
-                    "rule": "identity",
-                    "confidence": "recorded_change",
-                    "message": "Tham chiếu nhân vật đã thay đổi; cần duyệt lại tài sản liên quan.",
                 }
             )
     return warnings

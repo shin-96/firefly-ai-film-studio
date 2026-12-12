@@ -10,6 +10,7 @@ import {
   Camera,
   ScanLine,
 } from "lucide-react";
+import { PromptHistory } from "./PromptHistory";
 import { api } from "../api";
 import { useStudio, useT } from "../store";
 import { useCameraLabel } from "../cameraLabels";
@@ -21,11 +22,13 @@ export function Inspector({
   cameras,
   run,
   importMedia,
+  generationKind,
 }: {
   models: Model[];
   cameras: { shots: string[]; movements: string[]; lenses: number[] };
   run: (work: () => Promise<any>) => Promise<void>;
   importMedia: () => void;
+  generationKind: "image" | "video";
 }) {
   const p = useStudio((s) => s.project)!,
     selected = useStudio((s) => s.selected),
@@ -245,17 +248,34 @@ export function Inspector({
               <Clapperboard size={14} />
               {t("TẠO NỘI DUNG", "GENERATION")}
             </div>
-            <Field label={t("Mô hình đề xuất", "Suggested model")}>
+            <Field label={t("Mô hình ảnh", "Image model")}>
+              <select
+                value={shot.image_model_id || "gemini-3.0-nano-banana-pro"}
+                onChange={(e) => patch({ image_model_id: e.target.value })}
+              >
+                {models
+                  .filter((m) => m.kind === "image")
+                  .map((m) => (
+                    <option value={m.id} key={m.id}>
+                      {m.name}
+                      {m.available ? "" : " · ?"}
+                    </option>
+                  ))}
+              </select>
+            </Field>
+            <Field label={t("Mô hình video", "Video model")}>
               <select
                 value={shot.model_id}
                 onChange={(e) => patch({ model_id: e.target.value })}
               >
-                {models.map((m) => (
-                  <option key={m.id} value={m.id}>
-                    {m.name}
-                    {m.available ? "" : " · ?"}
-                  </option>
-                ))}
+                {models
+                  .filter((m) => m.kind === "video")
+                  .map((m) => (
+                    <option key={m.id} value={m.id}>
+                      {m.name}
+                      {m.available ? "" : " · ?"}
+                    </option>
+                  ))}
               </select>
             </Field>
             <div className="notice">
@@ -297,6 +317,12 @@ export function Inspector({
                 }
               />
             </Field>
+            <PromptHistory
+              key={shot.id}
+              shotId={shot.id}
+              kind={promptType}
+              run={run}
+            />
             <div className="prompt-count">
               {shot[`${promptType}_prompt`].length} / 8000
             </div>
@@ -414,8 +440,8 @@ export function Inspector({
         {shot.needs_review && (
           <div className="notice warning">
             {t(
-              "Danh tính đã thay đổi. Cần kiểm tra lại.",
-              "Identity changed. Review is required.",
+              "Thông tin hoặc tham chiếu đã thay đổi. Cần duyệt lại phân cảnh.",
+              "Shot details or references changed. Review this shot.",
             )}
           </div>
         )}
@@ -431,7 +457,10 @@ export function Inspector({
             run(async () => {
               await api(`/projects/${p.id}/queue`, {
                 method: "POST",
-                body: JSON.stringify({ shot_ids: [shot.id], kind: "video" }),
+                body: JSON.stringify({
+                  shot_ids: [shot.id],
+                  kind: generationKind,
+                }),
               });
             })
           }

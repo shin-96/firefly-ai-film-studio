@@ -1,4 +1,5 @@
 """Revision-checked editorial operations, shared by all storyboard views."""
+
 from difflib import SequenceMatcher
 from typing import Literal
 
@@ -6,7 +7,7 @@ from fastapi import APIRouter, HTTPException
 from pydantic import Field
 from sqlalchemy import select
 
-from backend.database import Session, TaskRecord, Version
+from backend.database import Session, Version
 from backend.projects import read_project, save_project
 from backend.prompt_engine import compile_prompt
 from backend.providers import registry
@@ -25,16 +26,19 @@ class BatchRequest(Record):
 def merge(project: Project, shots: list[Shot]):
     first, last = shots[0], shots[-1]
     start = project.shots.index(first)
-    if len(shots) < 2 or project.shots[start:start+len(shots)] != shots or any(s.scene_id != first.scene_id for s in shots):
+    if (
+        len(shots) < 2
+        or project.shots[start : start + len(shots)] != shots
+        or any(s.scene_id != first.scene_id for s in shots)
+    ):
         raise ValueError("Chọn ít nhất hai phân cảnh liền nhau trong cùng một cảnh.")
     removed = {s.id for s in shots[1:]}
-    with Session() as db:
-        if db.scalar(select(TaskRecord.id).where(TaskRecord.project_id == project.id, TaskRecord.shot_id.in_(removed), TaskRecord.status.not_in(["completed", "cancelled", "failed"])).limit(1)):
-            raise ValueError("Hãy kết thúc tác vụ đang chờ của các phân cảnh trước khi gộp.")
     first.duration = sum(s.duration for s in shots)
     first.ending_pose, first.last_frame_id = last.ending_pose, last.last_frame_id
     if len({s.speaker for s in shots if s.dialogue}) > 1:
-        first.dialogue = "\n".join(f"{s.speaker}: {s.dialogue}" if s.speaker else s.dialogue for s in shots if s.dialogue)
+        first.dialogue = "\n".join(
+            f"{s.speaker}: {s.dialogue}" if s.speaker else s.dialogue for s in shots if s.dialogue
+        )
         first.speaker = ""
     else:
         first.speaker = next((s.speaker for s in shots if s.dialogue), first.speaker)
@@ -80,10 +84,12 @@ def edit_batch(project_id: str, request: BatchRequest):
                 s.needs_review = True
     else:
         from backend.prompt_engine import SHOT_TYPES
+
         if op == "camera" and request.value not in SHOT_TYPES:
             raise ValueError("Cỡ cảnh không hợp lệ.")
         if op in {"model_id", "image_model_id"} and not any(
-            m.id == request.value and m.kind == ("image" if op == "image_model_id" else "video") for m in registry()
+            m.id == request.value and m.kind == ("image" if op == "image_model_id" else "video")
+            for m in registry()
         ):
             raise ValueError("Mô hình không đúng loại.")
         for s in shots:
@@ -101,7 +107,12 @@ def prompt_history(project_id: str, shot_id: str):
     history = []
     last = (current["image_prompt"], current["video_prompt"])
     with Session() as db:
-        rows = db.scalars(select(Version).where(Version.project_id == project_id).order_by(Version.revision.desc()).limit(100))
+        rows = db.scalars(
+            select(Version)
+            .where(Version.project_id == project_id)
+            .order_by(Version.revision.desc())
+            .limit(100)
+        )
         for row in rows:
             previous = next((s for s in row.document["shots"] if s["id"] == shot_id), None)
             if not previous:
@@ -115,7 +126,8 @@ def prompt_history(project_id: str, shot_id: str):
                 matcher = SequenceMatcher(None, before, after, autojunk=False)
                 entry[field] = [
                     {"removed": before[a:b], "added": after[c:d]}
-                    for tag,a,b,c,d in matcher.get_opcodes() if tag != "equal"
+                    for tag, a, b, c, d in matcher.get_opcodes()
+                    if tag != "equal"
                 ]
             history.append(entry)
             last = pair

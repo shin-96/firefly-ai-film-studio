@@ -80,7 +80,16 @@ export interface Subtitle {
   end: number;
   text: string;
 }
+export interface PromptBlock {
+  id: string;
+  name: string;
+  kind: "image" | "video";
+  model_id: string;
+  text: string;
+  enabled: boolean;
+}
 export interface Project {
+  prompt_blocks?: PromptBlock[];
   id: string;
   name: string;
   description: string;
@@ -123,6 +132,7 @@ export interface Model {
   last_frame: boolean;
   audio: boolean;
   seed: boolean;
+  quality_rank?: number;
   price: number | null;
   price_unit: string;
   unlimited_confirmed: boolean;
@@ -131,6 +141,9 @@ export interface Model {
   documentation_url: string;
 }
 export interface Task {
+  priority?: number;
+  dependencies?: string[];
+  version?: number;
   id: string;
   project_id: string;
   shot_id: string;

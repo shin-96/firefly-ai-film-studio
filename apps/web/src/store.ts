@@ -10,6 +10,7 @@ interface StudioStore {
   language: "vi" | "en";
   theme: "dark" | "light";
   hydrate: (state: ProjectState) => void;
+  commitEdit: (state: ProjectState) => void;
   edit: (mutate: (p: Project) => void) => void;
   editShot: (id: string, patch: Partial<Shot>) => void;
   select: (id: string) => void;
@@ -36,6 +37,14 @@ export const useStudio = create<StudioStore>((set, get) => ({
       history: [],
       future: [],
     }),
+  commitEdit: (state) =>
+    set((s) => ({
+      project: state.project,
+      revision: state.revision,
+      dirty: false,
+      future: [],
+      history: s.project ? [...s.history.slice(-39), s.project] : [],
+    })),
   edit: (mutate) => {
     const p = get().project;
     if (!p) return;

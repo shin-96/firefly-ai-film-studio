@@ -18,7 +18,12 @@ bounded backoff and a separate unknown-outcome state. Require reconciliation bef
 retrying a potentially charged request. Respect the configured reserve and queued-cost
 reservations. Unknown pricing must block automatic paid submission.
 
-The extension's pairing token is separate from the studio token. It can only request
-the read-only `/api/extension/projects` view. Code pairing expires after 120 seconds and
-is consumed once. Tokens are stored in Chrome session storage and can be revoked in
-studio settings. No content scripts or Adobe browser permissions are needed.
+The extension uses a separate scoped credential to read project prompts and the selected shot's reference previews and settings. The side panel requests read-only data using POST so Chromium sends its extension Origin. Pairing codes expire after 120 seconds and are consumed once. Revocation clears the pairing and any outstanding code. Previously signed reference image URLs expire after ten minutes.
+
+## Manual handoffs
+
+The scheduler applies studio-wide concurrency and rolling one-minute start limits to explicit handoffs. Receiving a handoff records local progress. Each follow-up take is a separate idempotent task linked to its predecessor. Completion records actual credits, UTC completion month and scene. Old entries without completion timestamps appear under an unknown month.
+
+## Local Director
+
+The optional Ollama adapter reads installed tags, checks local model metadata and sends a user-triggered chat request with a storyboard JSON schema. The application validates the response and previews the draft before import. The adapter connects to the local service on port 11434. Its integration test uses an isolated HTTP fixture. [Model list](https://docs.ollama.com/api/tags) · [Chat API](https://docs.ollama.com/api/chat) · [Structured output](https://docs.ollama.com/capabilities/structured-outputs)

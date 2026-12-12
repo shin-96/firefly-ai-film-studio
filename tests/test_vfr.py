@@ -9,7 +9,8 @@ from backend import media
 
 
 @pytest.mark.skipif(not shutil.which("ffmpeg"), reason="FFmpeg not installed")
-def test_vfr_navigation_uses_real_presentation_timestamps(tmp_path):
+@pytest.mark.parametrize("offset", [0,5])
+def test_vfr_navigation_uses_real_presentation_timestamps(tmp_path,offset):
     path = tmp_path / "vfr.mp4"
     media.command(
         [
@@ -22,6 +23,7 @@ def test_vfr_navigation_uses_real_presentation_timestamps(tmp_path):
             "testsrc2=size=160x90:rate=30:duration=3",
             "-vf",
             "select='not(mod(n,3))+not(mod(n,7))'",
+            "-output_ts_offset",str(offset),
             "-fps_mode",
             "vfr",
             "-c:v",
@@ -32,6 +34,7 @@ def test_vfr_navigation_uses_real_presentation_timestamps(tmp_path):
     )
     pts = media.timestamps(path, 0)
     assert len(set(round(b - a, 3) for a, b in zip(pts, pts[1:]))) > 1
+    assert pts[0] == 0
     index = 8
     actual = np.array(Image.open(io.BytesIO(media.frame(path, pts[index]))))
     expected_bytes = media.command(

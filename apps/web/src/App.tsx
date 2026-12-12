@@ -72,6 +72,7 @@ import {
   Subtitles,
   Timeline,
 } from "./components/Workspaces";
+import { ModelPlanner } from "./components/ModelPlanner";
 import { ShotArt } from "./components/ShotArt";
 
 const navigation: [string, string, string, LucideIcon][] = [
@@ -730,18 +731,9 @@ export default function App() {
                   </select>
                 </div>
                 <div className="board-scroll">
-                  <div className="scene-heading">
-                    <span>
-                      {scene || t("TOÀN BỘ CÂU CHUYỆN", "THE WHOLE STORY")}
-                    </span>
-                    <span>
-                      {t(
-                        "Kéo thả để sắp xếp · Nhấp phải để thao tác",
-                        "Drag to reorder · Right-click for actions",
-                      )}
-                    </span>
-                  </div>
                   <Storyboard
+                    key={p.id}
+                    batch={{ run, cameras: cameras.shots, models }}
                     view={view}
                     search={search}
                     status={status}
@@ -858,6 +850,13 @@ export default function App() {
                         </option>
                       ))}
                     </select>
+                    <ModelPlanner
+                      key={`${p.id}:${shot.id}:${workspace}`}
+                      shot={shot}
+                      models={models}
+                      run={run}
+                      kind={workspace === "images" ? "image" : "video"}
+                    />
                     <div className="generation-preview">
                       <ShotArt index={p.shots.indexOf(shot)} />
                       <span>
@@ -1091,6 +1090,7 @@ export default function App() {
           </main>
           {hasInspector && (
             <Inspector
+              generationKind={workspace === "images" ? "image" : "video"}
               models={models}
               cameras={cameras}
               run={run}

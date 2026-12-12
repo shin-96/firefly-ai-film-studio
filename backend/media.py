@@ -9,7 +9,8 @@ import numpy as np
 from PIL import Image, ImageFilter
 
 from backend.storage import asset_path, asset_location
-from backend.schemas import Asset, uid
+from backend.schemas import Asset, Project, uid
+from backend.projects import save_project
 
 EXTENSIONS = {
     ".png",
@@ -49,6 +50,7 @@ def probe(path: Path):
     video = next((s for s in raw["streams"] if s["codec_type"] == "video"), {})
     audio = next((s for s in raw["streams"] if s["codec_type"] == "audio"), {})
     return {
+        "start_time": float(raw.get("format", {}).get("start_time") or 0),
         "width": video.get("width"),
         "height": video.get("height"),
         "codec": video.get("codec_name"),
@@ -96,11 +98,47 @@ def ingest(data: bytes, filename: str, project_id: str, shot_id=None, category="
     )
 
 
-def frame(path: Path, timestamp: float):
-    # Input seek uses presentation timestamps; -fps_mode passthrough avoids CFR interpolation.
-    pts = timestamps(path, max(0, timestamp - 2), 4)
-    preceding = [t for t in pts if t <= timestamp + 0.00001]
-    timestamp = preceding[-1] if preceding else (pts[0] if pts else timestamp)
+def attach(state, data: bytes, filename: str, shot_id: str | None, category: str):
+    p = Project.model_validate(state["project"])
+    if shot_id and not any(s.id == shot_id for s in p.shots):
+        raise ValueError("Unknown shot")
+    digest = hashlib.sha256(data).hexdigest()
+    duplicate = next((a for a in p.assets if a.sha256 == digest and a.shot_id == shot_id), None)
+    if duplicate:
+        return {"asset": duplicate, "duplicate": True, **state}
+    asset = ingest(data, filename, p.id, shot_id, category)
+    p.assets.append(asset)
+    if shot_id:
+        shot = next(s for s in p.shots if s.id == shot_id)
+        shot.asset_ids.append(asset.id)
+        shot.status = (
+            "image_review"
+            if asset.media_type == "image"
+            else "video_review"
+            if asset.media_type == "video"
+            else shot.status
+        )
+    try:
+        updated = save_project(p, state["revision"])
+    except Exception:
+        asset_path(asset.path).unlink(missing_ok=True)
+        raise
+    return {"asset": asset, "duplicate": False, **updated}
+
+
+def frame(path: Path, timestamp: float, metadata=None):
+    metadata = metadata or probe(path)
+    duration = metadata["duration"]
+    timestamp = min(timestamp, duration)
+    back = 2.0
+    while True:
+        start = max(0, timestamp - back)
+        pts = timestamps(path, start, timestamp - start + 0.5, metadata)
+        preceding = [t for t in pts if t <= timestamp + 0.000001]
+        if preceding or start == 0:
+            timestamp = preceding[-1] if preceding else (pts[0] if pts else timestamp)
+            break
+        back *= 2
     result = command(
         [
             "ffmpeg",
@@ -127,7 +165,10 @@ def frame(path: Path, timestamp: float):
     return result
 
 
-def timestamps(path: Path, start: float, interval: float = 10):
+def timestamps(path: Path, start: float, interval: float = 10, metadata=None):
+    # ffprobe seeks on the container clock. Media controls use seconds since its start.
+    origin = (metadata or probe(path)).get("start_time", 0)
+    absolute = origin + start
     raw = json.loads(
         command(
             [
@@ -135,7 +176,7 @@ def timestamps(path: Path, start: float, interval: float = 10):
                 "-v",
                 "error",
                 "-read_intervals",
-                f"{start}%{start + interval}",
+                f"{absolute:.6f}%{absolute + interval:.6f}",
                 "-select_streams",
                 "v:0",
                 "-show_frames",
@@ -149,10 +190,10 @@ def timestamps(path: Path, start: float, interval: float = 10):
     )
     return sorted(
         set(
-            float(f["best_effort_timestamp_time"])
+            round(float(f["best_effort_timestamp_time"])-origin, 6)
             for f in raw.get("frames", [])
             if "best_effort_timestamp_time" in f
-            and start - 0.00001 <= float(f["best_effort_timestamp_time"]) <= start + interval
+            and absolute - 0.000001 <= float(f["best_effort_timestamp_time"]) <= absolute + interval
         )
     )
 
@@ -165,7 +206,7 @@ def analyze(path: Path, count=24):
     duration = metadata["duration"]
     samples, previous = [], None
     for timestamp in np.linspace(0, max(0, duration - 0.05), count):
-        data = frame(path, float(timestamp))
+        data = frame(path, float(timestamp), metadata)
         with Image.open(io.BytesIO(data)) as image:
             image.thumbnail((320, 180))
             gray = np.asarray(image.convert("L"), dtype=np.float32)
@@ -207,13 +248,14 @@ def analyze(path: Path, count=24):
 
 
 def contact_sheet(path: Path, count=12):
-    duration = probe(path)["duration"]
+    metadata = probe(path)
+    duration = metadata["duration"]
     sheet = Image.new("RGB", (960, ((count + 3) // 4) * 160), "#14171c")
     from PIL import ImageDraw
 
     draw = ImageDraw.Draw(sheet)
     for i, timestamp in enumerate(np.linspace(0, max(0, duration - 0.05), count)):
-        with Image.open(io.BytesIO(frame(path, float(timestamp)))) as image:
+        with Image.open(io.BytesIO(frame(path, float(timestamp), metadata))) as image:
             image.thumbnail((240, 135))
             x, y = (i % 4) * 240, (i // 4) * 160
             sheet.paste(image, (x, y))

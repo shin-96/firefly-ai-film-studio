@@ -2830,3 +2830,115 @@ tr.active-row {
     padding-right: 16px;
   }
 }
+
+.storyboard-panel .scene-heading {
+  padding: 7px 0 10px;
+}
+.batch-launch {
+  min-height: 36px;
+  letter-spacing: normal;
+}
+.batch-list {
+  display: grid;
+  max-height: min(30vh, 280px);
+  overflow: auto;
+  margin: 8px 0 18px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+.batch-list label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 38px;
+  padding: 6px 12px;
+  cursor: pointer;
+}
+.batch-list label:hover {
+  background: var(--field);
+}
+.batch-list input,
+.checkbox-label input[type="checkbox"] {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  accent-color: var(--purple);
+}
+.batch-list small {
+  color: var(--muted);
+}
+.prompt-diff {
+  margin-block: 12px;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  font-family: monospace;
+}
+.prompt-diff del,
+.prompt-diff ins {
+  display: block;
+  padding: 5px 8px;
+  text-decoration: none;
+  color: var(--text);
+}
+.prompt-diff del {
+  background: rgba(209, 66, 67, 0.18);
+  border-left: 3px solid #cb6161;
+}
+.prompt-diff ins {
+  background: rgba(52, 159, 104, 0.18);
+  border-left: 3px solid #56ad85;
+}
+.bible-cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.reference-board {
+  margin-block: 20px;
+}
+.reference-pair {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(155px, 100%), 1fr));
+  gap: 12px;
+  margin-block: 10px;
+}
+.reference-pair > div {
+  min-width: 0;
+}
+.reference-pair img {
+  width: 100%;
+  height: 155px;
+  background: var(--bg);
+  object-fit: contain;
+  border-radius: 6px;
+}
+.model-planner {
+  margin: 14px 0;
+}
+.model-planner .version-row {
+  gap: 12px;
+}
+
+.local-director {
+  margin-block: 18px;
+}
+.local-director summary {
+  cursor: pointer;
+  margin-bottom: 12px;
+}
+
+.download-inbox,
+.queue-handoffs {
+  margin: 16px 0;
+  padding: 14px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+.download-inbox summary {
+  cursor: pointer;
+}
+.inbox-files {
+  max-height: 260px;
+  overflow: auto;
+}

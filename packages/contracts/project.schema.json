@@ -140,6 +140,16 @@
           "title": "Reference Ids",
           "type": "array"
         },
+        "reference_labels": {
+          "additionalProperties": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "title": "Reference Labels",
+          "type": "object"
+        },
         "version": {
           "default": 1,
           "title": "Version",
@@ -220,6 +230,51 @@
         "duration"
       ],
       "title": "Clip",
+      "type": "object"
+    },
+    "PromptBlock": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "maxLength": 100,
+          "title": "Id",
+          "type": "string"
+        },
+        "name": {
+          "maxLength": 100,
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "kind": {
+          "pattern": "^(image|video)$",
+          "title": "Kind",
+          "type": "string"
+        },
+        "model_id": {
+          "default": "",
+          "maxLength": 100,
+          "title": "Model Id",
+          "type": "string"
+        },
+        "text": {
+          "maxLength": 4000,
+          "minLength": 1,
+          "title": "Text",
+          "type": "string"
+        },
+        "enabled": {
+          "default": true,
+          "title": "Enabled",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "name",
+        "kind",
+        "text"
+      ],
+      "title": "PromptBlock",
       "type": "object"
     },
     "Shot": {
@@ -371,6 +426,11 @@
         "model_id": {
           "default": "kling-2.5-turbo",
           "title": "Model Id",
+          "type": "string"
+        },
+        "image_model_id": {
+          "default": "gemini-3.0-nano-banana-pro",
+          "title": "Image Model Id",
           "type": "string"
         },
         "resolution": {
@@ -588,6 +648,14 @@
       "minimum": 0,
       "title": "Actual Credits",
       "type": "number"
+    },
+    "prompt_blocks": {
+      "items": {
+        "$ref": "#/$defs/PromptBlock"
+      },
+      "maxItems": 50,
+      "title": "Prompt Blocks",
+      "type": "array"
     },
     "characters": {
       "items": {

@@ -326,7 +326,7 @@ def test_queue_cancel_pause_resume(client, project):
         "task_ids"
     ][0]
     assert client.post(f"/api/tasks/{task}/actions/pause").json()["status"] == "paused"
-    assert client.post(f"/api/tasks/{task}/actions/resume").json()["status"] == "waiting_for_provider"
+    assert client.post(f"/api/tasks/{task}/actions/resume").json()["status"] == "waiting_for_approval"
     assert client.post(f"/api/tasks/{task}/actions/cancel").json()["status"] == "cancelled"
     with Session() as db:
         assert db.scalar(select(TaskRecord).where(TaskRecord.id == task)).status == "cancelled"

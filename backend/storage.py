@@ -1,4 +1,5 @@
 """User-selected on-disk media locations. Project documents carry portable logical paths."""
+
 import hashlib
 import os
 import subprocess
@@ -26,13 +27,17 @@ $d.Dispose()
         try:
             result = subprocess.run(
                 ["powershell.exe", "-NoProfile", "-STA", "-Command", script],
-                capture_output=True, encoding="utf-8", check=True, timeout=300,
+                capture_output=True,
+                encoding="utf-8",
+                check=True,
+                timeout=300,
                 creationflags=subprocess.CREATE_NO_WINDOW,
             )
         except (OSError, subprocess.SubprocessError) as exc:
             raise ValueError("Không mở được hộp chọn thư mục trên máy chạy studio.") from exc
         return Path(result.stdout) if result.stdout else None
     from tkinter import TclError, Tk, filedialog
+
     try:
         root = Tk()
         root.withdraw()
@@ -65,7 +70,12 @@ def asset_path(relative: str) -> Path:
     if not relative.startswith("volumes/"):
         return managed_path(relative)
     parts = relative.split("/")
-    if len(parts) != 3 or str(UUID(parts[1])) != parts[1] or str(UUID(Path(parts[2]).stem)) != Path(parts[2]).stem or Path(parts[2]).name != parts[2]:
+    if (
+        len(parts) != 3
+        or str(UUID(parts[1])) != parts[1]
+        or str(UUID(Path(parts[2]).stem)) != Path(parts[2]).stem
+        or Path(parts[2]).name != parts[2]
+    ):
         raise ValueError("Đường dẫn media không hợp lệ.")
     location = get_setting(f"volume:{parts[1]}", None)
     if not location:

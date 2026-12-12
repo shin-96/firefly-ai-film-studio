@@ -5,10 +5,8 @@ of the product brief. Future work must preserve honest capability declarations.
 
 ## Core refinement
 
-- Rich per-reference angle/expression categories, contact sheets for character bibles,
-  prompt diff UI, editable attribute creation and immutable prompt/reference versions.
-- Bulk multi-selection editing, shot merge UI, advanced keyboard navigation, project
-  templates and per-project media-root authorization/relinking.
+- Expand keyboard navigation across storyboard views and visual comparisons of video versions.
+- Improve searchable reference collections and proxies for projects with thousands of assets.
 - Generated TypeScript transport contracts, incremental database migrations, pagination,
   thumbnail/proxy cache and streaming uploads beyond the current 200 MB cap.
 - Expand all free-form provider/system errors and technical preset names for locale coverage.
@@ -16,16 +14,16 @@ of the product brief. Future work must preserve honest capability declarations.
 ## Generation
 
 - Verified Adobe official image/video adapters only for authorized credentials.
-- Documented provider validation, configurable rate/concurrency limits, task dependency
-  graph, priority scheduling, ETA, batch controls and automatic status reconciliation.
-- Economy/balanced/quality recommendation UI, cost-by-scene/model/version reports,
-  retry accounting and editable advanced model capabilities.
-- Authorized import-folder watcher; richer extension reference handoff, browser runtime
-  installation tests and token expiration/rate-limit hardening.
+- External provider scheduling, completion-time estimates and reconciliation. The manual
+  handoff scheduler already enforces dependencies, priorities and local start limits.
+- Cross-project monthly totals and resolution-specific pricing.
+- Background inbox monitoring when the library is closed, installed Chrome toolbar
+  validation and pairing token lifetime limits.
 
 ## Director and intelligence
 
-- OpenAI-compatible, Gemini, Anthropic and Ollama adapters; explicit cloud upload choices.
+- OpenAI-compatible, Gemini and Anthropic adapters with explicit cloud submission.
+  Validate local Ollama inference on a machine with installed model weights.
 - Semantic script parsing, multimodal descriptions and richer camera geography checks.
 - Optional OpenCV optical flow, PySceneDetect, DINO/OpenCLIP similarity with measured
   confidence, persistent bounded frame cache and VFR fixture coverage with offsets.

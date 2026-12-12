@@ -45,11 +45,11 @@ def estimate(model: Model, duration: float):
     if not model.available:
         return {"credits": None, "reason": "Chưa xác nhận quyền sử dụng mô hình."}
     if model.price_unit == "unlimited":
-        if (
-            model.unlimited_confirmed
-            and model.promotion_expires
-            and model.promotion_expires >= date.today().isoformat()
-        ):
+        try:
+            expires = date.fromisoformat(model.promotion_expires or "")
+        except ValueError:
+            expires = None
+        if model.unlimited_confirmed and expires and expires >= date.today():
             return {"credits": 0, "reason": "Ưu đãi không giới hạn đã xác nhận, còn hiệu lực."}
         return {"credits": None, "reason": "Cần xác nhận ưu đãi và ngày hết hạn."}
     if model.price is None or model.price_unit == "unknown":
@@ -60,25 +60,33 @@ def estimate(model: Model, duration: float):
     }
 
 
+def generation_estimate(model: Model, duration: float):
+    if model.kind == "video":
+        supported = [d for d in model.durations if d >= duration]
+        if not supported:
+            return {"credits": None, "reason": "Chưa có thời lượng tạo phù hợp."}
+        duration = min(supported)
+    return estimate(model, duration)
+
+
 def project_cost(project: Project):
     models = {m.id: m for m in registry()}
-    items = [
-        {
-            "shot_id": s.id,
-            "scene_id": s.scene_id,
-            "model_id": s.model_id,
-            **(
-                estimate(models[s.model_id], s.duration)
-                if s.model_id in models
-                else {"credits": None, "reason": "Mô hình không tồn tại."}
-            ),
-        }
-        for s in project.shots
-    ]
-    known = sum(i["credits"] for i in items if i["credits"] is not None)
+    items = []
+    known = 0.0
+    for shot in project.shots:
+        stages = {}
+        for kind, model_id in (("image", shot.image_model_id), ("video", shot.model_id)):
+            model = models.get(model_id)
+            credits = generation_estimate(model, shot.duration)["credits"] if model and model.kind == kind else None
+            stages[kind] = {"model_id": model_id, "credits": credits}
+            if credits is not None:
+                known += credits
+        complete = all(stage["credits"] is not None for stage in stages.values())
+        items.append({"shot_id":shot.id,"scene_id":shot.scene_id,"model_id":shot.model_id,**stages,
+                      "credits":round(sum(v["credits"] for v in stages.values()),3) if complete else None})
     return {
         "items": items,
-        "known_estimate": known,
+        "known_estimate": round(known,3),
         "unknown_shots": sum(i["credits"] is None for i in items),
         "actual": project.actual_credits,
         "remaining": project.budget - project.actual_credits,
@@ -106,7 +114,10 @@ class ManualProvider:
 
     def validate(self, project: Project, shot: Shot, kind="video", models=None):
         model_id = shot.image_model_id if kind == "image" else shot.model_id
-        model = next((m for m in (registry() if models is None else models) if m.id == model_id and m.kind == kind), None)
+        model = next(
+            (m for m in (registry() if models is None else models) if m.id == model_id and m.kind == kind),
+            None,
+        )
         if not model:
             return ["Mô hình không tồn tại."]
         errors = []
