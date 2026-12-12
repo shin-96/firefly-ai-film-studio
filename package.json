@@ -1,0 +1,14 @@
+{
+  "name": "firefly-ai-film-studio",
+  "version": "0.1.0",
+  "private": true,
+  "packageManager": "pnpm@11.25.0",
+  "scripts": {
+    "dev": "pnpm --filter @firefly/web dev",
+    "build": "pnpm -r build",
+    "typecheck": "pnpm -r typecheck",
+    "test": "pnpm --filter @firefly/web test",
+    "test:e2e": "pnpm --filter @firefly/web test:e2e",
+    "lint": "pnpm --filter @firefly/web lint"
+  }
+}

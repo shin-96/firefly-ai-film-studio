@@ -1,0 +1,25 @@
+name: verify
+on: [push, pull_request]
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: '24'}
+      - uses: pnpm/action-setup@v4
+        with: {version: '11.25.0'}
+      - uses: astral-sh/setup-uv@v6
+        with: {enable-cache: true}
+      - run: choco install ffmpeg --no-progress -y
+      - run: uv sync --python 3.13 --locked
+      - run: pnpm install --frozen-lockfile
+      - run: uv run ruff check backend apps/api tests scripts
+      - run: uv run pytest -q
+      - run: pnpm typecheck
+      - run: pnpm lint
+      - run: pnpm test
+      - run: pnpm build
+      - run: pnpm --filter @firefly/extension test
+      - run: pnpm --filter @firefly/web exec playwright install chromium
+      - run: pnpm test:e2e

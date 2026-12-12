@@ -1,0 +1,654 @@
+{
+  "$defs": {
+    "Asset": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "path": {
+          "title": "Path",
+          "type": "string"
+        },
+        "media_type": {
+          "title": "Media Type",
+          "type": "string"
+        },
+        "sha256": {
+          "title": "Sha256",
+          "type": "string"
+        },
+        "size": {
+          "minimum": 0,
+          "title": "Size",
+          "type": "integer"
+        },
+        "shot_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Shot Id"
+        },
+        "category": {
+          "default": "reference",
+          "title": "Category",
+          "type": "string"
+        },
+        "tags": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Tags",
+          "type": "array"
+        },
+        "favorite": {
+          "default": false,
+          "title": "Favorite",
+          "type": "boolean"
+        },
+        "approved": {
+          "default": false,
+          "title": "Approved",
+          "type": "boolean"
+        },
+        "metadata": {
+          "additionalProperties": true,
+          "title": "Metadata",
+          "type": "object"
+        }
+      },
+      "required": [
+        "name",
+        "path",
+        "media_type",
+        "sha256",
+        "size"
+      ],
+      "title": "Asset",
+      "type": "object"
+    },
+    "Bible": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "maxLength": 100,
+          "title": "Id",
+          "type": "string"
+        },
+        "name": {
+          "maxLength": 200,
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "description": {
+          "default": "",
+          "maxLength": 10000,
+          "title": "Description",
+          "type": "string"
+        },
+        "identity_prompt": {
+          "default": "",
+          "maxLength": 10000,
+          "title": "Identity Prompt",
+          "type": "string"
+        },
+        "negative_constraints": {
+          "default": "",
+          "title": "Negative Constraints",
+          "type": "string"
+        },
+        "attributes": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "title": "Attributes",
+          "type": "object"
+        },
+        "locked": {
+          "default": true,
+          "title": "Locked",
+          "type": "boolean"
+        },
+        "master_asset_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Master Asset Id"
+        },
+        "reference_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Reference Ids",
+          "type": "array"
+        },
+        "version": {
+          "default": 1,
+          "title": "Version",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "title": "Bible",
+      "type": "object"
+    },
+    "Clip": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "asset_id": {
+          "title": "Asset Id",
+          "type": "string"
+        },
+        "shot_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Shot Id"
+        },
+        "track": {
+          "default": 0,
+          "maximum": 15,
+          "minimum": 0,
+          "title": "Track",
+          "type": "integer"
+        },
+        "start": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Start",
+          "type": "number"
+        },
+        "in_point": {
+          "default": 0,
+          "minimum": 0,
+          "title": "In Point",
+          "type": "number"
+        },
+        "duration": {
+          "exclusiveMinimum": 0,
+          "maximum": 7200,
+          "title": "Duration",
+          "type": "number"
+        },
+        "volume": {
+          "default": 1,
+          "maximum": 4,
+          "minimum": 0,
+          "title": "Volume",
+          "type": "number"
+        },
+        "speed": {
+          "default": 1,
+          "maximum": 4,
+          "minimum": 0.1,
+          "title": "Speed",
+          "type": "number"
+        }
+      },
+      "required": [
+        "asset_id",
+        "duration"
+      ],
+      "title": "Clip",
+      "type": "object"
+    },
+    "Shot": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "maxLength": 100,
+          "title": "Id",
+          "type": "string"
+        },
+        "scene_id": {
+          "default": "SC01",
+          "title": "Scene Id",
+          "type": "string"
+        },
+        "order": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Order",
+          "type": "integer"
+        },
+        "title": {
+          "maxLength": 300,
+          "minLength": 1,
+          "title": "Title",
+          "type": "string"
+        },
+        "description": {
+          "default": "",
+          "maxLength": 20000,
+          "title": "Description",
+          "type": "string"
+        },
+        "duration": {
+          "default": 3,
+          "exclusiveMinimum": 0,
+          "maximum": 600,
+          "title": "Duration",
+          "type": "number"
+        },
+        "character_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Character Ids",
+          "type": "array"
+        },
+        "environment_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Environment Id"
+        },
+        "prop_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Prop Ids",
+          "type": "array"
+        },
+        "action": {
+          "default": "",
+          "title": "Action",
+          "type": "string"
+        },
+        "starting_pose": {
+          "default": "",
+          "title": "Starting Pose",
+          "type": "string"
+        },
+        "ending_pose": {
+          "default": "",
+          "title": "Ending Pose",
+          "type": "string"
+        },
+        "emotion": {
+          "default": "",
+          "title": "Emotion",
+          "type": "string"
+        },
+        "dialogue": {
+          "default": "",
+          "title": "Dialogue",
+          "type": "string"
+        },
+        "speaker": {
+          "default": "",
+          "title": "Speaker",
+          "type": "string"
+        },
+        "camera": {
+          "default": "Medium Shot",
+          "title": "Camera",
+          "type": "string"
+        },
+        "movement": {
+          "default": "Static",
+          "title": "Movement",
+          "type": "string"
+        },
+        "lens": {
+          "default": 50,
+          "maximum": 1200,
+          "minimum": 8,
+          "title": "Lens",
+          "type": "integer"
+        },
+        "camera_height": {
+          "default": "Cat eye level",
+          "title": "Camera Height",
+          "type": "string"
+        },
+        "focus": {
+          "default": "Character eyes",
+          "title": "Focus",
+          "type": "string"
+        },
+        "lighting": {
+          "default": "Warm afternoon sunlight from screen left",
+          "title": "Lighting",
+          "type": "string"
+        },
+        "composition": {
+          "default": "Rule of thirds",
+          "title": "Composition",
+          "type": "string"
+        },
+        "screen_direction": {
+          "default": "left-to-right",
+          "title": "Screen Direction",
+          "type": "string"
+        },
+        "image_prompt": {
+          "default": "",
+          "title": "Image Prompt",
+          "type": "string"
+        },
+        "video_prompt": {
+          "default": "",
+          "title": "Video Prompt",
+          "type": "string"
+        },
+        "model_id": {
+          "default": "kling-2.5-turbo",
+          "title": "Model Id",
+          "type": "string"
+        },
+        "resolution": {
+          "default": "1080p",
+          "title": "Resolution",
+          "type": "string"
+        },
+        "seed": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Seed"
+        },
+        "reference_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Reference Ids",
+          "type": "array"
+        },
+        "first_frame_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "First Frame Id"
+        },
+        "last_frame_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Last Frame Id"
+        },
+        "asset_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Asset Ids",
+          "type": "array"
+        },
+        "status": {
+          "$ref": "#/$defs/ShotStatus",
+          "default": "draft"
+        },
+        "notes": {
+          "default": "",
+          "title": "Notes",
+          "type": "string"
+        },
+        "needs_review": {
+          "default": false,
+          "title": "Needs Review",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "title"
+      ],
+      "title": "Shot",
+      "type": "object"
+    },
+    "ShotStatus": {
+      "enum": [
+        "draft",
+        "prompt_ready",
+        "waiting_for_image",
+        "generating_image",
+        "image_review",
+        "image_approved",
+        "waiting_for_video",
+        "generating_video",
+        "video_review",
+        "approved",
+        "rejected",
+        "failed",
+        "completed"
+      ],
+      "title": "ShotStatus",
+      "type": "string"
+    },
+    "Subtitle": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "start": {
+          "minimum": 0,
+          "title": "Start",
+          "type": "number"
+        },
+        "end": {
+          "exclusiveMinimum": 0,
+          "title": "End",
+          "type": "number"
+        },
+        "text": {
+          "maxLength": 5000,
+          "title": "Text",
+          "type": "string"
+        }
+      },
+      "required": [
+        "start",
+        "end",
+        "text"
+      ],
+      "title": "Subtitle",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "maxLength": 100,
+      "pattern": "^[\\w-]+$",
+      "title": "Id",
+      "type": "string"
+    },
+    "name": {
+      "maxLength": 200,
+      "minLength": 1,
+      "title": "Name",
+      "type": "string"
+    },
+    "description": {
+      "default": "",
+      "title": "Description",
+      "type": "string"
+    },
+    "genre": {
+      "default": "Animal comedy",
+      "title": "Genre",
+      "type": "string"
+    },
+    "visual_style": {
+      "default": "Photorealistic cinematic animal comedy, natural fur, realistic anatomy",
+      "title": "Visual Style",
+      "type": "string"
+    },
+    "language": {
+      "default": "vi",
+      "title": "Language",
+      "type": "string"
+    },
+    "aspect_ratio": {
+      "default": "16:9",
+      "pattern": "^(16:9|9:16|1:1)$",
+      "title": "Aspect Ratio",
+      "type": "string"
+    },
+    "resolution": {
+      "default": "1080p",
+      "pattern": "^(720p|1080p|1440p|4K)$",
+      "title": "Resolution",
+      "type": "string"
+    },
+    "fps": {
+      "default": 30,
+      "maximum": 120,
+      "minimum": 1,
+      "title": "Fps",
+      "type": "integer"
+    },
+    "target_duration": {
+      "default": 180,
+      "exclusiveMinimum": 0,
+      "maximum": 7200,
+      "title": "Target Duration",
+      "type": "number"
+    },
+    "script": {
+      "default": "",
+      "title": "Script",
+      "type": "string"
+    },
+    "archived": {
+      "default": false,
+      "title": "Archived",
+      "type": "boolean"
+    },
+    "budget": {
+      "default": 10000,
+      "minimum": 0,
+      "title": "Budget",
+      "type": "number"
+    },
+    "reserve_percent": {
+      "default": 20,
+      "maximum": 100,
+      "minimum": 0,
+      "title": "Reserve Percent",
+      "type": "number"
+    },
+    "actual_credits": {
+      "default": 0,
+      "minimum": 0,
+      "title": "Actual Credits",
+      "type": "number"
+    },
+    "characters": {
+      "items": {
+        "$ref": "#/$defs/Bible"
+      },
+      "maxItems": 500,
+      "title": "Characters",
+      "type": "array"
+    },
+    "environments": {
+      "items": {
+        "$ref": "#/$defs/Bible"
+      },
+      "maxItems": 500,
+      "title": "Environments",
+      "type": "array"
+    },
+    "props": {
+      "items": {
+        "$ref": "#/$defs/Bible"
+      },
+      "maxItems": 500,
+      "title": "Props",
+      "type": "array"
+    },
+    "shots": {
+      "items": {
+        "$ref": "#/$defs/Shot"
+      },
+      "maxItems": 5000,
+      "title": "Shots",
+      "type": "array"
+    },
+    "assets": {
+      "items": {
+        "$ref": "#/$defs/Asset"
+      },
+      "maxItems": 20000,
+      "title": "Assets",
+      "type": "array"
+    },
+    "timeline": {
+      "items": {
+        "$ref": "#/$defs/Clip"
+      },
+      "maxItems": 10000,
+      "title": "Timeline",
+      "type": "array"
+    },
+    "subtitles": {
+      "items": {
+        "$ref": "#/$defs/Subtitle"
+      },
+      "maxItems": 10000,
+      "title": "Subtitles",
+      "type": "array"
+    }
+  },
+  "required": [
+    "name"
+  ],
+  "title": "Project",
+  "type": "object"
+}

@@ -1,0 +1,1201 @@
+﻿id,scene,title,start,end,duration,description,camera,model,image_prompt,video_prompt,dialogue
+S001,SC01,Chiếc cổng yên bình,0,3.0,3.0,Tiếng chim và gió. Một buổi chiều tưởng rất bình thường.,Wide Shot,kling-2.5-turbo,"REFERENCES: No approved reference images assigned.
+CHARACTER IDENTITY: Mập: Large stocky brown and white tabby cat, green eyes, pink nose, white chest, four white paws, round face, natural realistic anatomy
+ENVIRONMENT: Vietnamese countryside garden, black iron gate with central circular opening and radial spokes, stone pillars, gravel path, warm afternoon sunlight
+SPATIAL CONTINUITY: Map stays inside the garden; Van begins outside. Hinge is left from outside, right in reverse. Open pedestrian passage beside the right pillar.
+PROPS: Cổng sắt đen: Black iron gate, central circular opening, radial metal spokes, left hinge when viewed from outside.
+STARTING POSE: Wide view of a countryside garden gate; a round tabby head protrudes through the central opening
+FRAMING: Wide Shot; 24mm lens; Cat eye level; Rule of thirds; focus on Character eyes.
+LIGHTING: Warm afternoon sunlight from screen left.
+STYLE: Photorealistic cinematic animal comedy, natural fur, realistic anatomy.
+LOCKS: Preserve anatomy, fur markings and screen direction (left-to-right). Never change green eyes, white chest or four white paws. No clothing.
+OUTPUT: Single cinematic frame, 16:9, 1080p. No captions, no watermark.","Preserve the supplied first frame's character identities, fur markings, setting and lighting.
+0.0–0.8s: Hold the established pose and eyeline.
+0.8–2.4s: Wide view of a countryside garden gate; a round tabby head protrudes through the central opening.
+2.4–3.0s: Settle naturally; preserve screen direction.
+EXPRESSION: Playful tension; restrained comic timing.
+CAMERA: Static; Wide Shot; maintain 24mm perspective.
+PHYSICS: Realistic weight, grounded paws, no body morphing; subtle background leaf movement.
+DIALOGUE (Vietnamese): None. Speaker: None.
+END POSE: Stable composition suitable for the following cut.
+RESTRICTIONS: No additional characters, no teleportation, no identity drift. Never change green eyes, white chest or four white paws. No clothing.",
+S002,SC01,Một vấn đề hơi tròn,3.0,6.0,3.0,Mập cố giữ vẻ oai vệ dù đầu đang mắc kẹt.,Close-Up,kling-2.5-turbo,"REFERENCES: No approved reference images assigned.
+CHARACTER IDENTITY: Mập: Large stocky brown and white tabby cat, green eyes, pink nose, white chest, four white paws, round face, natural realistic anatomy
+ENVIRONMENT: Vietnamese countryside garden, black iron gate with central circular opening and radial spokes, stone pillars, gravel path, warm afternoon sunlight
+SPATIAL CONTINUITY: Map stays inside the garden; Van begins outside. Hinge is left from outside, right in reverse. Open pedestrian passage beside the right pillar.
+PROPS: Cổng sắt đen: Black iron gate, central circular opening, radial metal spokes, left hinge when viewed from outside.
+STARTING POSE: Slow push toward Map's head wedged in the circular iron opening
+FRAMING: Close-Up; 85mm lens; Cat eye level; Rule of thirds; focus on Character eyes.
+LIGHTING: Warm afternoon sunlight from screen left.
+STYLE: Photorealistic cinematic animal comedy, natural fur, realistic anatomy.
+LOCKS: Preserve anatomy, fur markings and screen direction (left-to-right). Never change green eyes, white chest or four white paws. No clothing.
+OUTPUT: Single cinematic frame, 16:9, 1080p. No captions, no watermark.","Preserve the supplied first frame's character identities, fur markings, setting and lighting.
+0.0–0.8s: Hold the established pose and eyeline.
+0.8–2.4s: Slow push toward Map's head wedged in the circular iron opening.
+2.4–3.0s: Settle naturally; preserve screen direction.
+EXPRESSION: Playful tension; restrained comic timing.
+CAMERA: Slow Push In; Close-Up; maintain 85mm perspective.
+PHYSICS: Realistic weight, grounded paws, no body morphing; subtle background leaf movement.
+DIALOGUE (Vietnamese): Ta đang… ngắm cảnh.. Speaker: Mập.
+END POSE: Stable composition suitable for the following cut.
+RESTRICTIONS: No additional characters, no teleportation, no identity drift. Never change green eyes, white chest or four white paws. No clothing.",Ta đang… ngắm cảnh.
+S003,SC01,Bốn chân bám đất,6.0,9.0,3.0,Bốn chân trắng cào sỏi nhưng thân không nhúc nhích.,Insert Shot,kling-2.5-turbo,"REFERENCES: No approved reference images assigned.
+CHARACTER IDENTITY: Mập: Large stocky brown and white tabby cat, green eyes, pink nose, white chest, four white paws, round face, natural realistic anatomy
+ENVIRONMENT: Vietnamese countryside garden, black iron gate with central circular opening and radial spokes, stone pillars, gravel path, warm afternoon sunlight
+SPATIAL CONTINUITY: Map stays inside the garden; Van begins outside. Hinge is left from outside, right in reverse. Open pedestrian passage beside the right pillar.
+PROPS: Cổng sắt đen: Black iron gate, central circular opening, radial metal spokes, left hinge when viewed from outside.
+STARTING POSE: Low insert of four white paws bracing on gravel inside the gate
+FRAMING: Insert Shot; 50mm lens; Cat eye level; Rule of thirds; focus on Character eyes.
+LIGHTING: Warm afternoon sunlight from screen left.
+STYLE: Photorealistic cinematic animal comedy, natural fur, realistic anatomy.
+LOCKS: Preserve anatomy, fur markings and screen direction (left-to-right). Never change green eyes, white chest or four white paws. No clothing.
+OUTPUT: Single cinematic frame, 16:9, 1080p. No captions, no watermark.","Preserve the supplied first frame's character identities, fur markings, setting and lighting.
+0.0–0.8s: Hold the established pose and eyeline.
+0.8–2.4s: Low insert of four white paws bracing on gravel inside the gate.
+2.4–3.0s: Settle naturally; preserve screen direction.
+EXPRESSION: Playful tension; restrained comic timing.
+CAMERA: Static; Insert Shot; maintain 50mm perspective.
+PHYSICS: Realistic weight, grounded paws, no body morphing; subtle background leaf movement.
+DIALOGUE (Vietnamese): None. Speaker: None.
+END POSE: Stable composition suitable for the following cut.
+RESTRICTIONS: No additional characters, no teleportation, no identity drift. Never change green eyes, white chest or four white paws. No clothing.",
+S004,SC01,Kéo thử lần nữa,9.0,12.0,3.0,"Mập hít một hơi, kéo đầu rồi khựng lại.",Medium Shot,kling-2.5-turbo,"REFERENCES: No approved reference images assigned.
+CHARACTER IDENTITY: Mập: Large stocky brown and white tabby cat, green eyes, pink nose, white chest, four white paws, round face, natural realistic anatomy
+ENVIRONMENT: Vietnamese countryside garden, black iron gate with central circular opening and radial spokes, stone pillars, gravel path, warm afternoon sunlight
+SPATIAL CONTINUITY: Map stays inside the garden; Van begins outside. Hinge is left from outside, right in reverse. Open pedestrian passage beside the right pillar.
+PROPS: Cổng sắt đen: Black iron gate, central circular opening, radial metal spokes, left hinge when viewed from outside.
+STARTING POSE: Map gently pulls his head backward; cheeks compress without injury
+FRAMING: Medium Shot; 50mm lens; Cat eye level; Rule of thirds; focus on Character eyes.
+LIGHTING: Warm afternoon sunlight from screen left.
+STYLE: Photorealistic cinematic animal comedy, natural fur, realistic anatomy.
+LOCKS: Preserve anatomy, fur markings and screen direction (left-to-right). Never change green eyes, white chest or four white paws. No clothing.
+OUTPUT: Single cinematic frame, 16:9, 1080p. No captions, no watermark.","Preserve the supplied first frame's character identities, fur markings, setting and lighting.
+0.0–0.8s: Hold the established pose and eyeline.
+0.8–2.4s: Map gently pulls his head backward; cheeks compress without injury.
+2.4–3.0s: Settle naturally; preserve screen direction.
+EXPRESSION: Playful tension; restrained comic timing.
+CAMERA: Static; Medium Shot; maintain 50mm perspective.
+PHYSICS: Realistic weight, grounded paws, no body morphing; subtle background leaf movement.
+DIALOGUE (Vietnamese): Chắc cổng co lại.. Speaker: Mập.
+END POSE: Stable composition suitable for the following cut.
+RESTRICTIONS: No additional characters, no teleportation, no identity drift. Never change green eyes, white chest or four white paws. No clothing.",Chắc cổng co lại.
+S005,SC01,Khách qua đường,12.0,15.0,3.0,Vằn vừa đi vừa đuổi một chiếc lá khô.,Two Shot,kling-2.5-turbo,"REFERENCES: No approved reference images assigned.
+CHARACTER IDENTITY: Vằn: Smaller lean dark striped tabby cat, amber eyes, dark brown nose, no white paws, curious expression
+ENVIRONMENT: Vietnamese countryside garden, black iron gate with central circular opening and radial spokes, stone pillars, gravel path, warm afternoon sunlight
+SPATIAL CONTINUITY: Map stays inside the garden; Van begins outside. Hinge is left from outside, right in reverse. Open pedestrian passage beside the right pillar.
+PROPS: Cổng sắt đen: Black iron gate, central circular opening, radial metal spokes, left hinge when viewed from outside.
+STARTING POSE: Van enters from the right outside the gate with a springy walk
+FRAMING: Two Shot; 50mm lens; Cat eye level; Rule of thirds; focus on Character eyes.
+LIGHTING: Warm afternoon sunlight from screen left.
+STYLE: Photorealistic cinematic animal comedy, natural fur, realistic anatomy.
+LOCKS: Preserve anatomy, fur markings and screen direction (left-to-right). Never add white paws or white chest. Keep amber eyes and lean body.
+OUTPUT: Single cinematic frame, 16:9, 1080p. No captions, no watermark.","Preserve the supplied first frame's character identities, fur markings, setting and lighting.
+0.0–0.8s: Hold the established pose and eyeline.
+0.8–2.4s: Van enters from the right outside the gate with a springy walk.
+2.4–3.0s: Settle naturally; preserve screen direction.
+EXPRESSION: Playful tension; restrained comic timing.
+CAMERA: Static; Two Shot; maintain 50mm perspective.
+PHYSICS: Realistic weight, grounded paws, no body morphing; subtle background leaf movement.
+DIALOGUE (Vietnamese): None. Speaker: None.
+END POSE: Stable composition suitable for the following cut.
+RESTRICTIONS: No additional characters, no teleportation, no identity drift. Never add white paws or white chest. Keep amber eyes and lean body.",
+S006,SC01,Cái đầu biết nói,15.0,18.0,3.0,"Vằn nhìn cái đầu giữa cổng, tai dựng đứng.",Wide Shot,kling-2.5-turbo,"REFERENCES: No approved reference images assigned.
+CHARACTER IDENTITY: Mập: Large stocky brown and white tabby cat, green eyes, pink nose, white chest, four white paws, round face, natural realistic anatomy; Vằn: Smaller lean dark striped tabby cat, amber eyes, dark brown nose, no white paws, curious expression
+ENVIRONMENT: Vietnamese countryside garden, black iron gate with central circular opening and radial spokes, stone pillars, gravel path, warm afternoon sunlight
+SPATIAL CONTINUITY: Map stays inside the garden; Van begins outside. Hinge is left from outside, right in reverse. Open pedestrian passage beside the right pillar.
+PROPS: Cổng sắt đen: Black iron gate, central circular opening, radial metal spokes, left hinge when viewed from outside.
+STARTING POSE: Van notices Map's head and freezes with one paw raised
+FRAMING: Wide Shot; 24mm lens; Cat eye level; Rule of thirds; focus on Character eyes.
+LIGHTING: Warm afternoon sunlight from screen left.
+STYLE: Photorealistic cinematic animal comedy, natural fur, realistic anatomy.
+LOCKS: Preserve anatomy, fur markings and screen direction (left-to-right). Never change green eyes, white chest or four white paws. No clothing.; Never add white paws or white chest. Keep amber eyes and lean body.
+OUTPUT: Single cinematic frame, 16:9, 1080p. No captions, no watermark.","Preserve the supplied first frame's character identities, fur markings, setting and lighting.
+0.0–0.8s: Hold the established pose and eyeline.
+0.8–2.4s: Van notices Map's head and freezes with one paw raised.
+2.4–3.0s: Settle naturally; preserve screen direction.
+EXPRESSION: Playful tension; restrained comic timing.
+CAMERA: Static; Wide Shot; maintain 24mm perspective.
+PHYSICS: Realistic weight, grounded paws, no body morphing; subtle background leaf movement.
+DIALOGUE (Vietnamese): Ủa, cổng nuôi mèo à?. Speaker: Vằn.
+END POSE: Stable composition suitable for the following cut.
+RESTRICTIONS: No additional characters, no teleportation, no identity drift. Never change green eyes, white chest or four white paws. No clothing.; Never add white paws or white chest. Keep amber eyes and lean body.","Ủa, cổng nuôi mèo à?"
+S007,SC01,Giữ thể diện,18.0,21.0,3.0,"Mập quay mắt, cố tỏ ra đang canh gác.",Close-Up,kling-2.5-turbo,"REFERENCES: No approved reference images assigned.
+CHARACTER IDENTITY: Mập: Large stocky brown and white tabby cat, green eyes, pink nose, white chest, four white paws, round face, natural realistic anatomy
+ENVIRONMENT: Vietnamese countryside garden, black iron gate with central circular opening and radial spokes, stone pillars, gravel path, warm afternoon sunlight
+SPATIAL CONTINUITY: Map stays inside the garden; Van begins outside. Hinge is left from outside, right in reverse. Open pedestrian passage beside the right pillar.
+PROPS: Cổng sắt đen: Black iron gate, central circular opening, radial metal spokes, left hinge when viewed from outside.
+STARTING POSE: Map averts his green eyes and lifts his chin proudly
+FRAMING: Close-Up; 85mm lens; Cat eye level; Rule of thirds; focus on Character eyes.
+LIGHTING: Warm afternoon sunlight from screen left.
+STYLE: Photorealistic cinematic animal comedy, natural fur, realistic anatomy.
+LOCKS: Preserve anatomy, fur markings and screen direction (left-to-right). Never change green eyes, white chest or four white paws. No clothing.
+OUTPUT: Single cinematic frame, 16:9, 1080p. No captions, no watermark.","Preserve the supplied first frame's character identities, fur markings, setting and lighting.
+0.0–0.8s: Hold the established pose and eyeline.
+0.8–2.4s: Map averts his green eyes and lifts his chin proudly.
+2.4–3.0s: Settle naturally; preserve screen direction.
+EXPRESSION: Playful tension; restrained comic timing.
+CAMERA: Static; Close-Up; maintain 85mm perspective.
+PHYSICS: Realistic weight, grounded paws, no body morphing; subtle background leaf movement.
+DIALOGUE (Vietnamese): Ta kiểm tra an ninh.. Speaker: Mập.
+END POSE: Stable composition suitable for the following cut.
+RESTRICTIONS: No additional characters, no teleportation, no identity drift. Never change green eyes, white chest or four white paws. No clothing.",Ta kiểm tra an ninh.
+S008,SC01,Vòng kiểm tra,21.0,24.0,3.0,"Vằn vòng quanh cái đầu, ngắm nghía như thợ máy.",Insert Shot,kling-2.5-turbo,"REFERENCES: No approved reference images assigned.
+CHARACTER IDENTITY: Mập: Large stocky brown and white tabby cat, green eyes, pink nose, white chest, four white paws, round face, natural realistic anatomy; Vằn: Smaller lean dark striped tabby cat, amber eyes, dark brown nose, no white paws, curious expression
+ENVIRONMENT: Vietnamese countryside garden, black iron gate with central circular opening and radial spokes, stone pillars, gravel path, warm afternoon sunlight
+SPATIAL CONTINUITY: Map stays inside the garden; Van begins outside. Hinge is left from outside, right in reverse. Open pedestrian passage beside the right pillar.
+PROPS: Cổng sắt đen: Black iron gate, central circular opening, radial metal spokes, left hinge when viewed from outside.
+STARTING POSE: Van walks around outside the opening inspecting the radial spokes
+FRAMING: Insert Shot; 50mm lens; Cat eye level; Rule of thirds; focus on Character eyes.
+LIGHTING: Warm afternoon sunlight from screen left.
+STYLE: Photorealistic cinematic animal comedy, natural fur, realistic anatomy.
+LOCKS: Preserve anatomy, fur markings and screen direction (left-to-right). Never change green eyes, white chest or four white paws. No clothing.; Never add white paws or white chest. Keep amber eyes and lean body.
+OUTPUT: Single cinematic frame, 16:9, 1080p. No captions, no watermark.","Preserve the supplied first frame's character identities, fur markings, setting and lighting.
+0.0–0.8s: Hold the established pose and eyeline.
+0.8–2.4s: Van walks around outside the opening inspecting the radial spokes.
+2.4–3.0s: Settle naturally; preserve screen direction.
+EXPRESSION: Playful tension; restrained comic timing.
+CAMERA: Static; Insert Shot; maintain 50mm perspective.
+PHYSICS: Realistic weight, grounded paws, no body morphing; subtle background leaf movement.
+DIALOGUE (Vietnamese): Kiểm tra từ sáng hả?. Speaker: Vằn.
+END POSE: Stable composition suitable for the following cut.
+RESTRICTIONS: No additional characters, no teleportation, no identity drift. Never change green eyes, white chest or four white paws. No clothing.; Never add white paws or white chest. Keep amber eyes and lean body.",Kiểm tra từ sáng hả?
+S009,SC01,Đừng hỏi nữa,24.0,27.0,3.0,"Mập nheo mắt, tai cụp nhẹ vì xấu hổ.",Medium Shot,kling-2.5-turbo,"REFERENCES: No approved reference images assigned.
+CHARACTER IDENTITY: Mập: Large stocky brown and white tabby cat, green eyes, pink nose, white chest, four white paws, round face, natural realistic anatomy
+ENVIRONMENT: Vietnamese countryside garden, black iron gate with central circular opening and radial spokes, stone pillars, gravel path, warm afternoon sunlight
+SPATIAL CONTINUITY: Map stays inside the garden; Van begins outside. Hinge is left from outside, right in reverse. Open pedestrian passage beside the right pillar.
+PROPS: Cổng sắt đen: Black iron gate, central circular opening, radial metal spokes, left hinge when viewed from outside.
+STARTING POSE: Map narrows his eyes while keeping his body grounded inside
+FRAMING: Medium Shot; 50mm lens; Cat eye level; Rule of thirds; focus on Character eyes.
+LIGHTING: Warm afternoon sunlight from screen left.
+STYLE: Photorealistic cinematic animal comedy, natural fur, realistic anatomy.
+LOCKS: Preserve anatomy, fur markings and screen direction (left-to-right). Never change green eyes, white chest or four white paws. No clothing.
+OUTPUT: Single cinematic frame, 16:9, 1080p. No captions, no watermark.","Preserve the supplied first frame's character identities, fur markings, setting and lighting.
+0.0–0.8s: Hold the established pose and eyeline.
+0.8–2.4s: Map narrows his eyes while keeping his body grounded inside.
+2.4–3.0s: Settle naturally; preserve screen direction.
+EXPRESSION: Playful tension; restrained comic timing.
+CAMERA: Slow Push In; Medium Shot; maintain 50mm perspective.
+PHYSICS: Realistic weight, grounded paws, no body morphing; subtle background leaf movement.
+DIALOGUE (Vietnamese): Cứu trước. Hỏi sau.. Speaker: Mập.
+END POSE: Stable composition suitable for the following cut.
+RESTRICTIONS: No additional characters, no teleportation, no identity drift. Never change green eyes, white chest or four white paws. No clothing.",Cứu trước. Hỏi sau.
+S010,SC01,Kế hoạch số một,27.0,30.0,3.0,Vằn giơ một chân như vừa nghĩ ra điều vĩ đại.,Two Shot,kling-2.5-turbo,"REFERENCES: No approved reference images assigned.
+CHARACTER IDENTITY: Vằn: Smaller lean dark striped tabby cat, amber eyes, dark brown nose, no white paws, curious expression
+ENVIRONMENT: Vietnamese countryside garden, black iron gate with central circular opening and radial spokes, stone pillars, gravel path, warm afternoon sunlight
+SPATIAL CONTINUITY: Map stays inside the garden; Van begins outside. Hinge is left from outside, right in reverse. Open pedestrian passage beside the right pillar.
+PROPS: Cổng sắt đen: Black iron gate, central circular opening, radial metal spokes, left hinge when viewed from outside.
+STARTING POSE: Van sits upright outside the gate and raises one paw confidently
+FRAMING: Two Shot; 50mm lens; Cat eye level; Rule of thirds; focus on Character eyes.
+LIGHTING: Warm afternoon sunlight from screen left.
+STYLE: Photorealistic cinematic animal comedy, natural fur, realistic anatomy.
+LOCKS: Preserve anatomy, fur markings and screen direction (left-to-right). Never add white paws or white chest. Keep amber eyes and lean body.
+OUTPUT: Single cinematic frame, 16:9, 1080p. No captions, no watermark.","Preserve the supplied first frame's character identities, fur markings, setting and lighting.
+0.0–0.8s: Hold the established pose and eyeline.
+0.8–2.4s: Van sits upright outside the gate and raises one paw confidently.
+2.4–3.0s: Settle naturally; preserve screen direction.
+EXPRESSION: Playful tension; restrained comic timing.
+CAMERA: Static; Two Shot; maintain 50mm perspective.
+PHYSICS: Realistic weight, grounded paws, no body morphing; subtle background leaf movement.
+DIALOGUE (Vietnamese): Để chuyên gia!. Speaker: Vằn.
+END POSE: Stable composition suitable for the following cut.
+RESTRICTIONS: No additional characters, no teleportation, no identity drift. Never add white paws or white chest. Keep amber eyes and lean body.",Để chuyên gia!
+S011,SC02,Nắm hai má,30.0,33.0,3.0,Vằn đặt chân lên hai má tròn của Mập.,Wide Shot,kling-2.5-turbo,"REFERENCES: No approved reference images assigned.
+CHARACTER IDENTITY: Mập: Large stocky brown and white tabby cat, green eyes, pink nose, white chest, four white paws, round face, natural realistic anatomy; Vằn: Smaller lean dark striped tabby cat, amber eyes, dark brown nose, no white paws, curious expression
+ENVIRONMENT: Vietnamese countryside garden, black iron gate with central circular opening and radial spokes, stone pillars, gravel path, warm afternoon sunlight
+SPATIAL CONTINUITY: Map stays inside the garden; Van begins outside. Hinge is left from outside, right in reverse. Open pedestrian passage beside the right pillar.
+PROPS: Cổng sắt đen: Black iron gate, central circular opening, radial metal spokes, left hinge when viewed from outside.
+STARTING POSE: Van places both dark paws gently against Map's white cheeks
+FRAMING: Wide Shot; 24mm lens; Cat eye level; Rule of thirds; focus on Character eyes.
+LIGHTING: Warm afternoon sunlight from screen left.
+STYLE: Photorealistic cinematic animal comedy, natural fur, realistic anatomy.
+LOCKS: Preserve anatomy, fur markings and screen direction (left-to-right). Never change green eyes, white chest or four white paws. No clothing.; Never add white paws or white chest. Keep amber eyes and lean body.
+OUTPUT: Single cinematic frame, 16:9, 1080p. No captions, no watermark.","Preserve the supplied first frame's character identities, fur markings, setting and lighting.
+0.0–0.8s: Hold the established pose and eyeline.
+0.8–2.4s: Van places both dark paws gently against Map's white cheeks.
+2.4–3.0s: Settle naturally; preserve screen direction.
+EXPRESSION: Playful tension; restrained comic timing.
+CAMERA: Static; Wide Shot; maintain 24mm perspective.
+PHYSICS: Realistic weight, grounded paws, no body morphing; subtle background leaf movement.
+DIALOGUE (Vietnamese): Thả lỏng mặt ra.. Speaker: Vằn.
+END POSE: Stable composition suitable for the following cut.
+RESTRICTIONS: No additional characters, no teleportation, no identity drift. Never change green eyes, white chest or four white paws. No clothing.; Never add white paws or white chest. Keep amber eyes and lean body.",Thả lỏng mặt ra.
+S012,SC02,Một hai ba,33.0,36.0,3.0,"Cả hai cùng lấy đà, kéo thật nhẹ.",Close-Up,kling-2.5-turbo,"REFERENCES: No approved reference images assigned.
+CHARACTER IDENTITY: Mập: Large stocky brown and white tabby cat, green eyes, pink nose, white chest, four white paws, round face, natural realistic anatomy; Vằn: Smaller lean dark striped tabby cat, amber eyes, dark brown nose, no white paws, curious expression
+ENVIRONMENT: Vietnamese countryside garden, black iron gate with central circular opening and radial spokes, stone pillars, gravel path, warm afternoon sunlight
+SPATIAL CONTINUITY: Map stays inside the garden; Van begins outside. Hinge is left from outside, right in reverse. Open pedestrian passage beside the right pillar.
+PROPS: Cổng sắt đen: Black iron gate, central circular opening, radial metal spokes, left hinge when viewed from outside.
+STARTING POSE: Van leans backward gently while Map braces his white paws
+FRAMING: Close-Up; 85mm lens; Cat eye level; Rule of thirds; focus on Character eyes.
+LIGHTING: Warm afternoon sunlight from screen left.
+STYLE: Photorealistic cinematic animal comedy, natural fur, realistic anatomy.
+LOCKS: Preserve anatomy, fur markings and screen direction (left-to-right). Never change green eyes, white chest or four white paws. No clothing.; Never add white paws or white chest. Keep amber eyes and lean body.
+OUTPUT: Single cinematic frame, 16:9, 1080p. No captions, no watermark.","Preserve the supplied first frame's character identities, fur markings, setting and lighting.
+0.0–0.8s: Hold the established pose and eyeline.
+0.8–2.4s: Van leans backward gently while Map braces his white paws.
+2.4–3.0s: Settle naturally; preserve screen direction.
+EXPRESSION: Playful tension; restrained comic timing.
+CAMERA: Static; Close-Up; maintain 85mm perspective.
+PHYSICS: Realistic weight, grounded paws, no body morphing; subtle background leaf movement.
+DIALOGUE (Vietnamese): Một… hai… ba!. Speaker: Vằn.
+END POSE: Stable composition suitable for the following cut.
+RESTRICTIONS: No additional characters, no teleportation, no identity drift. Never change green eyes, white chest or four white paws. No clothing.; Never add white paws or white chest. Keep amber eyes and lean body.",Một… hai… ba!
+S013,SC02,Chuyên gia trượt chân,36.0,39.0,3.0,"Vằn trượt mông xuống cỏ, Mập vẫn nguyên vị trí.",Insert Shot,kling-2.5-turbo,"REFERENCES: No approved reference images assigned.
+CHARACTER IDENTITY: Mập: Large stocky brown and white tabby cat, green eyes, pink nose, white chest, four white paws, round face, natural realistic anatomy; Vằn: Smaller lean dark striped tabby cat, amber eyes, dark brown nose, no white paws, curious expression
+ENVIRONMENT: Vietnamese countryside garden, black iron gate with central circular opening and radial spokes, stone pillars, gravel path, warm afternoon sunlight
+SPATIAL CONTINUITY: Map stays inside the garden; Van begins outside. Hinge is left from outside, right in reverse. Open pedestrian passage beside the right pillar.
+PROPS: Cổng sắt đen: Black iron gate, central circular opening, radial metal spokes, left hinge when viewed from outside.
+STARTING POSE: Van slips backward onto soft grass; Map stays safely in place
+FRAMING: Insert Shot; 50mm lens; Cat eye level; Rule of thirds; focus on Character eyes.
+LIGHTING: Warm afternoon sunlight from screen left.
+STYLE: Photorealistic cinematic animal comedy, natural fur, realistic anatomy.
+LOCKS: Preserve anatomy, fur markings and screen direction (left-to-right). Never change green eyes, white chest or four white paws. No clothing.; Never add white paws or white chest. Keep amber eyes and lean body.
+OUTPUT: Single cinematic frame, 16:9, 1080p. No captions, no watermark.","Preserve the supplied first frame's character identities, fur markings, setting and lighting.
+0.0–0.8s: Hold the established pose and eyeline.
+0.8–2.4s: Van slips backward onto soft grass; Map stays safely in place.
+2.4–3.0s: Settle naturally; preserve screen direction.
+EXPRESSION: Playful tension; restrained comic timing.
+CAMERA: Static; Insert Shot; maintain 50mm perspective.
+PHYSICS: Realistic weight, grounded paws, no body morphing; subtle background leaf movement.
+DIALOGUE (Vietnamese): Ta bảo kéo đầu, không kéo cỏ.. Speaker: Mập.
+END POSE: Stable composition suitable for the following cut.
+RESTRICTIONS: No additional characters, no teleportation, no identity drift. Never change green eyes, white chest or four white paws. No clothing.; Never add white paws or white chest. Keep amber eyes and lean body.","Ta bảo kéo đầu, không kéo cỏ."
+S014,SC02,Lá mắc ria,39.0,42.0,3.0,Một chiếc lá đung đưa trên ria Vằn.,Medium Shot,kling-2.5-turbo,"REFERENCES: No approved reference images assigned.
+CHARACTER IDENTITY: Vằn: Smaller lean dark striped tabby cat, amber eyes, dark brown nose, no white paws, curious expression
+ENVIRONMENT: Vietnamese countryside garden, black iron gate with central circular opening and radial spokes, stone pillars, gravel path, warm afternoon sunlight
+SPATIAL CONTINUITY: Map stays inside the garden; Van begins outside. Hinge is left from outside, right in reverse. Open pedestrian passage beside the right pillar.
+PROPS: Cổng sắt đen: Black iron gate, central circular opening, radial metal spokes, left hinge when viewed from outside.
+STARTING POSE: Close-up of a dry leaf dangling from Van's whiskers
+FRAMING: Medium Shot; 50mm lens; Cat eye level; Rule of thirds; focus on Character eyes.
+LIGHTING: Warm afternoon sunlight from screen left.
+STYLE: Photorealistic cinematic animal comedy, natural fur, realistic anatomy.
+LOCKS: Preserve anatomy, fur markings and screen direction (left-to-right). Never add white paws or white chest. Keep amber eyes and lean body.
+OUTPUT: Single cinematic frame, 16:9, 1080p. No captions, no watermark.","Preserve the supplied first frame's character identities, fur markings, setting and lighting.
+0.0–0.8s: Hold the established pose and eyeline.
+0.8–2.4s: Close-up of a dry leaf dangling from Van's whiskers.
+2.4–3.0s: Settle naturally; preserve screen direction.
+EXPRESSION: Playful tension; restrained comic timing.
+CAMERA: Static; Medium Shot; maintain 50mm perspective.
+PHYSICS: Realistic weight, grounded paws, no body morphing; subtle background leaf movement.
+DIALOGUE (Vietnamese): None. Speaker: None.
+END POSE: Stable composition suitable for the following cut.
+RESTRICTIONS: No additional characters, no teleportation, no identity drift. Never add white paws or white chest. Keep amber eyes and lean body.",
+S015,SC02,Không buồn cười,42.0,45.0,3.0,Mập suýt cười rồi vội lấy lại vẻ nghiêm.,Two Shot,kling-2.5-turbo,"REFERENCES: No approved reference images assigned.
+CHARACTER IDENTITY: Mập: Large stocky brown and white tabby cat, green eyes, pink nose, white chest, four white paws, round face, natural realistic anatomy
+ENVIRONMENT: Vietnamese countryside garden, black iron gate with central circular opening and radial spokes, stone pillars, gravel path, warm afternoon sunlight
+SPATIAL CONTINUITY: Map stays inside the garden; Van begins outside. Hinge is left from outside, right in reverse. Open pedestrian passage beside the right pillar.
+PROPS: Cổng sắt đen: Black iron gate, central circular opening, radial metal spokes, left hinge when viewed from outside.
+STARTING POSE: Map tries to suppress a smile and then looks stern
+FRAMING: Two Shot; 50mm lens; Cat eye level; Rule of thirds; focus on Character eyes.
+LIGHTING: Warm afternoon sunlight from screen left.
+STYLE: Photorealistic cinematic animal comedy, natural fur, realistic anatomy.
+LOCKS: Preserve anatomy, fur markings and screen direction (left-to-right). Never change green eyes, white chest or four white paws. No clothing.
+OUTPUT: Single cinematic frame, 16:9, 1080p. No captions, no watermark.","Preserve the supplied first frame's character identities, fur markings, setting and lighting.
+0.0–0.8s: Hold the established pose and eyeline.
+0.8–2.4s: Map tries to suppress a smile and then looks stern.
+2.4–3.0s: Settle naturally; preserve screen direction.
+EXPRESSION: Playful tension; restrained comic timing.
+CAMERA: Static; Two Shot; maintain 50mm perspective.
+PHYSICS: Realistic weight, grounded paws, no body morphing; subtle background leaf movement.
+DIALOGUE (Vietnamese): Không buồn cười.. Speaker: Mập.
+END POSE: Stable composition suitable for the following cut.
+RESTRICTIONS: No additional characters, no teleportation, no identity drift. Never change green eyes, white chest or four white paws. No clothing.",Không buồn cười.
+S016,SC02,Đổi chiến thuật,45.0,48.0,3.0,"Vằn kéo tới một que gỗ tròn, không cạnh sắc.",Wide Shot,kling-2.5-turbo,"REFERENCES: No approved reference images assigned.
+CHARACTER IDENTITY: Vằn: Smaller lean dark striped tabby cat, amber eyes, dark brown nose, no white paws, curious expression
+ENVIRONMENT: Vietnamese countryside garden, black iron gate with central circular opening and radial spokes, stone pillars, gravel path, warm afternoon sunlight
+SPATIAL CONTINUITY: Map stays inside the garden; Van begins outside. Hinge is left from outside, right in reverse. Open pedestrian passage beside the right pillar.
+PROPS: Cổng sắt đen: Black iron gate, central circular opening, radial metal spokes, left hinge when viewed from outside.
+STARTING POSE: Van pushes a smooth wooden stick toward the gate with a paw
+FRAMING: Wide Shot; 24mm lens; Cat eye level; Rule of thirds; focus on Character eyes.
+LIGHTING: Warm afternoon sunlight from screen left.
+STYLE: Photorealistic cinematic animal comedy, natural fur, realistic anatomy.
+LOCKS: Preserve anatomy, fur markings and screen direction (left-to-right). Never add white paws or white chest. Keep amber eyes and lean body.
+OUTPUT: Single cinematic frame, 16:9, 1080p. No captions, no watermark.","Preserve the supplied first frame's character identities, fur markings, setting and lighting.
+0.0–0.8s: Hold the established pose and eyeline.
+0.8–2.4s: Van pushes a smooth wooden stick toward the gate with a paw.
+2.4–3.0s: Settle naturally; preserve screen direction.
+EXPRESSION: Playful tension; restrained comic timing.
+CAMERA: Slow Push In; Wide Shot; maintain 24mm perspective.
+PHYSICS: Realistic weight, grounded paws, no body morphing; subtle background leaf movement.
+DIALOGUE (Vietnamese): Dùng đòn bẩy!. Speaker: Vằn.
+END POSE: Stable composition suitable for the following cut.
+RESTRICTIONS: No additional characters, no teleportation, no identity drift. Never add white paws or white chest. Keep amber eyes and lean body.",Dùng đòn bẩy!
+S017,SC02,Bảo vệ bộ ria,48.0,51.0,3.0,"Mập lập tức nhắm mắt, que vẫn ở xa mặt.",Close-Up,kling-2.5-turbo,"REFERENCES: No approved reference images assigned.
+CHARACTER IDENTITY: Mập: Large stocky brown and white tabby cat, green eyes, pink nose, white chest, four white paws, round face, natural realistic anatomy; Vằn: Smaller lean dark striped tabby cat, amber eyes, dark brown nose, no white paws, curious expression
+ENVIRONMENT: Vietnamese countryside garden, black iron gate with central circular opening and radial spokes, stone pillars, gravel path, warm afternoon sunlight
+SPATIAL CONTINUITY: Map stays inside the garden; Van begins outside. Hinge is left from outside, right in reverse. Open pedestrian passage beside the right pillar.
+PROPS: Cổng sắt đen: Black iron gate, central circular opening, radial metal spokes, left hinge when viewed from outside.
+STARTING POSE: Map pulls his whiskers back as Van holds the stick far from his face
+FRAMING: Close-Up; 85mm lens; Cat eye level; Rule of thirds; focus on Character eyes.
+LIGHTING: Warm afternoon sunlight from screen left.
+STYLE: Photorealistic cinematic animal comedy, natural fur, realistic anatomy.
+LOCKS: Preserve anatomy, fur markings and screen direction (left-to-right). Never change green eyes, white chest or four white paws. No clothing.; Never add white paws or white chest. Keep amber eyes and lean body.
+OUTPUT: Single cinematic frame, 16:9, 1080p. No captions, no watermark.","Preserve the supplied first frame's character identities, fur markings, setting and lighting.
+0.0–0.8s: Hold the established pose and eyeline.
+0.8–2.4s: Map pulls his whiskers back as Van holds the stick far from his face.
+2.4–3.0s: Settle naturally; preserve screen direction.
+EXPRESSION: Playful tension; restrained comic timing.
+CAMERA: Static; Close-Up; maintain 85mm perspective.
+PHYSICS: Realistic weight, grounded paws, no body morphing; subtle background leaf movement.
+DIALOGUE (Vietnamese): Ria ta không phải tay cầm.. Speaker: Mập.
+END POSE: Stable composition suitable for the following cut.
+RESTRICTIONS: No additional characters, no teleportation, no identity drift. Never change green eyes, white chest or four white paws. No clothing.; Never add white paws or white chest. Keep amber eyes and lean body.",Ria ta không phải tay cầm.
+S018,SC02,Bỏ que xuống,51.0,54.0,3.0,"Vằn bỏ que, liếc cái cổng như trách nó khó tính.",Insert Shot,kling-2.5-turbo,"REFERENCES: No approved reference images assigned.
+CHARACTER IDENTITY: Vằn: Smaller lean dark striped tabby cat, amber eyes, dark brown nose, no white paws, curious expression
+ENVIRONMENT: Vietnamese countryside garden, black iron gate with central circular opening and radial spokes, stone pillars, gravel path, warm afternoon sunlight
+SPATIAL CONTINUITY: Map stays inside the garden; Van begins outside. Hinge is left from outside, right in reverse. Open pedestrian passage beside the right pillar.
+PROPS: Cổng sắt đen: Black iron gate, central circular opening, radial metal spokes, left hinge when viewed from outside.
+STARTING POSE: Van drops the stick harmlessly onto the gravel
+FRAMING: Insert Shot; 50mm lens; Cat eye level; Rule of thirds; focus on Character eyes.
+LIGHTING: Warm afternoon sunlight from screen left.
+STYLE: Photorealistic cinematic animal comedy, natural fur, realistic anatomy.
+LOCKS: Preserve anatomy, fur markings and screen direction (left-to-right). Never add white paws or white chest. Keep amber eyes and lean body.
+OUTPUT: Single cinematic frame, 16:9, 1080p. No captions, no watermark.","Preserve the supplied first frame's character identities, fur markings, setting and lighting.
+0.0–0.8s: Hold the established pose and eyeline.
+0.8–2.4s: Van drops the stick harmlessly onto the gravel.
+2.4–3.0s: Settle naturally; preserve screen direction.
+EXPRESSION: Playful tension; restrained comic timing.
+CAMERA: Static; Insert Shot; maintain 50mm perspective.
+PHYSICS: Realistic weight, grounded paws, no body morphing; subtle background leaf movement.
+DIALOGUE (Vietnamese): Phương án này chưa được duyệt.. Speaker: Vằn.
+END POSE: Stable composition suitable for the following cut.
+RESTRICTIONS: No additional characters, no teleportation, no identity drift. Never add white paws or white chest. Keep amber eyes and lean body.",Phương án này chưa được duyệt.
+S019,SC02,Bài tập thở,54.0,57.0,3.0,Vằn phồng ngực làm mẫu một bài thở.,Medium Shot,kling-2.5-turbo,"REFERENCES: No approved reference images assigned.
+CHARACTER IDENTITY: Vằn: Smaller lean dark striped tabby cat, amber eyes, dark brown nose, no white paws, curious expression
+ENVIRONMENT: Vietnamese countryside garden, black iron gate with central circular opening and radial spokes, stone pillars, gravel path, warm afternoon sunlight
+SPATIAL CONTINUITY: Map stays inside the garden; Van begins outside. Hinge is left from outside, right in reverse. Open pedestrian passage beside the right pillar.
+PROPS: Cổng sắt đen: Black iron gate, central circular opening, radial metal spokes, left hinge when viewed from outside.
+STARTING POSE: Van demonstrates a deep breath with an exaggerated chest movement
+FRAMING: Medium Shot; 50mm lens; Cat eye level; Rule of thirds; focus on Character eyes.
+LIGHTING: Warm afternoon sunlight from screen left.
+STYLE: Photorealistic cinematic animal comedy, natural fur, realistic anatomy.
+LOCKS: Preserve anatomy, fur markings and screen direction (left-to-right). Never add white paws or white chest. Keep amber eyes and lean body.
+OUTPUT: Single cinematic frame, 16:9, 1080p. No captions, no watermark.","Preserve the supplied first frame's character identities, fur markings, setting and lighting.
+0.0–0.8s: Hold the established pose and eyeline.
+0.8–2.4s: Van demonstrates a deep breath with an exaggerated chest movement.
+2.4–3.0s: Settle naturally; preserve screen direction.
+EXPRESSION: Playful tension; restrained comic timing.
+CAMERA: Static; Medium Shot; maintain 50mm perspective.
+PHYSICS: Realistic weight, grounded paws, no body morphing; subtle background leaf movement.
+DIALOGUE (Vietnamese): Hít vào, xẹp má!. Speaker: Vằn.
+END POSE: Stable composition suitable for the following cut.
+RESTRICTIONS: No additional characters, no teleportation, no identity drift. Never add white paws or white chest. Keep amber eyes and lean body.","Hít vào, xẹp má!"
+S020,SC02,Phồng hơn trước,57.0,60.0,3.0,"Mập hít quá mạnh, hai má còn phồng hơn.",Two Shot,kling-2.5-turbo,"REFERENCES: No approved reference images assigned.
+CHARACTER IDENTITY: Mập: Large stocky brown and white tabby cat, green eyes, pink nose, white chest, four white paws, round face, natural realistic anatomy
+ENVIRONMENT: Vietnamese countryside garden, black iron gate with central circular opening and radial spokes, stone pillars, gravel path, warm afternoon sunlight
+SPATIAL CONTINUITY: Map stays inside the garden; Van begins outside. Hinge is left from outside, right in reverse. Open pedestrian passage beside the right pillar.
+PROPS: Cổng sắt đen: Black iron gate, central circular opening, radial metal spokes, left hinge when viewed from outside.
+STARTING POSE: Map inhales and accidentally puffs his cheeks larger
+FRAMING: Two Shot; 50mm lens; Cat eye level; Rule of thirds; focus on Character eyes.
+LIGHTING: Warm afternoon sunlight from screen left.
+STYLE: Photorealistic cinematic animal comedy, natural fur, realistic anatomy.
+LOCKS: Preserve anatomy, fur markings and screen direction (left-to-right). Never change green eyes, white chest or four white paws. No clothing.
+OUTPUT: Single cinematic frame, 16:9, 1080p. No captions, no watermark.","Preserve the supplied first frame's character identities, fur markings, setting and lighting.
+0.0–0.8s: Hold the established pose and eyeline.
+0.8–2.4s: Map inhales and accidentally puffs his cheeks larger.
+2.4–3.0s: Settle naturally; preserve screen direction.
+EXPRESSION: Playful tension; restrained comic timing.
+CAMERA: Static; Two Shot; maintain 50mm perspective.
+PHYSICS: Realistic weight, grounded paws, no body morphing; subtle background leaf movement.
+DIALOGUE (Vietnamese): Sao chật hơn rồi?. Speaker: Mập.
+END POSE: Stable composition suitable for the following cut.
+RESTRICTIONS: No additional characters, no teleportation, no identity drift. Never change green eyes, white chest or four white paws. No clothing.",Sao chật hơn rồi?
+S021,SC03,"Đúng rồi, thở ra",60.0,63.0,3.0,"Vằn làm mẫu chậm lại, tay hạ xuống.",Wide Shot,kling-2.5-turbo,"REFERENCES: No approved reference images assigned.
+CHARACTER IDENTITY: Vằn: Smaller lean dark striped tabby cat, amber eyes, dark brown nose, no white paws, curious expression
+ENVIRONMENT: Vietnamese countryside garden, black iron gate with central circular opening and radial spokes, stone pillars, gravel path, warm afternoon sunlight
+SPATIAL CONTINUITY: Map stays inside the garden; Van begins outside. Hinge is left from outside, right in reverse. Open pedestrian passage beside the right pillar.
+PROPS: Cổng sắt đen: Black iron gate, central circular opening, radial metal spokes, left hinge when viewed from outside.
+STARTING POSE: Van slowly exhales and lowers both paws in a calming gesture
+FRAMING: Wide Shot; 24mm lens; Cat eye level; Rule of thirds; focus on Character eyes.
+LIGHTING: Warm afternoon sunlight from screen left.
+STYLE: Photorealistic cinematic animal comedy, natural fur, realistic anatomy.
+LOCKS: Preserve anatomy, fur markings and screen direction (left-to-right). Never add white paws or white chest. Keep amber eyes and lean body.
+OUTPUT: Single cinematic frame, 16:9, 1080p. No captions, no watermark.","Preserve the supplied first frame's character identities, fur markings, setting and lighting.
+0.0–0.8s: Hold the established pose and eyeline.
+0.8–2.4s: Van slowly exhales and lowers both paws in a calming gesture.
+2.4–3.0s: Settle naturally; preserve screen direction.
+EXPRESSION: Playful tension; restrained comic timing.
+CAMERA: Static; Wide Shot; maintain 24mm perspective.
+PHYSICS: Realistic weight, grounded paws, no body morphing; subtle background leaf movement.
+DIALOGUE (Vietnamese): Thở ra cơ mà!. Speaker: Vằn.
+END POSE: Stable composition suitable for the following cut.
+RESTRICTIONS: No additional characters, no teleportation, no identity drift. Never add white paws or white chest. Keep amber eyes and lean body.",Thở ra cơ mà!
+S022,SC03,Bụi sỏi,63.0,66.0,3.0,"Mập thở phù, bụi sỏi bay lên trước mũi Vằn.",Close-Up,kling-2.5-turbo,"REFERENCES: No approved reference images assigned.
+CHARACTER IDENTITY: Mập: Large stocky brown and white tabby cat, green eyes, pink nose, white chest, four white paws, round face, natural realistic anatomy; Vằn: Smaller lean dark striped tabby cat, amber eyes, dark brown nose, no white paws, curious expression
+ENVIRONMENT: Vietnamese countryside garden, black iron gate with central circular opening and radial spokes, stone pillars, gravel path, warm afternoon sunlight
+SPATIAL CONTINUITY: Map stays inside the garden; Van begins outside. Hinge is left from outside, right in reverse. Open pedestrian passage beside the right pillar.
+PROPS: Cổng sắt đen: Black iron gate, central circular opening, radial metal spokes, left hinge when viewed from outside.
+STARTING POSE: Map exhales softly, stirring a tiny harmless cloud of dust
+FRAMING: Close-Up; 85mm lens; Cat eye level; Rule of thirds; focus on Character eyes.
+LIGHTING: Warm afternoon sunlight from screen left.
+STYLE: Photorealistic cinematic animal comedy, natural fur, realistic anatomy.
+LOCKS: Preserve anatomy, fur markings and screen direction (left-to-right). Never change green eyes, white chest or four white paws. No clothing.; Never add white paws or white chest. Keep amber eyes and lean body.
+OUTPUT: Single cinematic frame, 16:9, 1080p. No captions, no watermark.","Preserve the supplied first frame's character identities, fur markings, setting and lighting.
+0.0–0.8s: Hold the established pose and eyeline.
+0.8–2.4s: Map exhales softly, stirring a tiny harmless cloud of dust.
+2.4–3.0s: Settle naturally; preserve screen direction.
+EXPRESSION: Playful tension; restrained comic timing.
+CAMERA: Static; Close-Up; maintain 85mm perspective.
+PHYSICS: Realistic weight, grounded paws, no body morphing; subtle background leaf movement.
+DIALOGUE (Vietnamese): Phù!. Speaker: Mập.
+END POSE: Stable composition suitable for the following cut.
+RESTRICTIONS: No additional characters, no teleportation, no identity drift. Never change green eyes, white chest or four white paws. No clothing.; Never add white paws or white chest. Keep amber eyes and lean body.",Phù!
+S023,SC03,Một cái hắt hơi,66.0,69.0,3.0,"Vằn hắt hơi, ria rung bần bật.",Insert Shot,kling-2.5-turbo,"REFERENCES: No approved reference images assigned.
+CHARACTER IDENTITY: Vằn: Smaller lean dark striped tabby cat, amber eyes, dark brown nose, no white paws, curious expression
+ENVIRONMENT: Vietnamese countryside garden, black iron gate with central circular opening and radial spokes, stone pillars, gravel path, warm afternoon sunlight
+SPATIAL CONTINUITY: Map stays inside the garden; Van begins outside. Hinge is left from outside, right in reverse. Open pedestrian passage beside the right pillar.
+PROPS: Cổng sắt đen: Black iron gate, central circular opening, radial metal spokes, left hinge when viewed from outside.
+STARTING POSE: Van sneezes once and shakes his head
+FRAMING: Insert Shot; 50mm lens; Cat eye level; Rule of thirds; focus on Character eyes.
+LIGHTING: Warm afternoon sunlight from screen left.
+STYLE: Photorealistic cinematic animal comedy, natural fur, realistic anatomy.
+LOCKS: Preserve anatomy, fur markings and screen direction (left-to-right). Never add white paws or white chest. Keep amber eyes and lean body.
+OUTPUT: Single cinematic frame, 16:9, 1080p. No captions, no watermark.","Preserve the supplied first frame's character identities, fur markings, setting and lighting.
+0.0–0.8s: Hold the established pose and eyeline.
+0.8–2.4s: Van sneezes once and shakes his head.
+2.4–3.0s: Settle naturally; preserve screen direction.
+EXPRESSION: Playful tension; restrained comic timing.
+CAMERA: Slow Push In; Insert Shot; maintain 50mm perspective.
+PHYSICS: Realistic weight, grounded paws, no body morphing; subtle background leaf movement.
+DIALOGUE (Vietnamese): Hắt xì!. Speaker: Vằn.
+END POSE: Stable composition suitable for the following cut.
+RESTRICTIONS: No additional characters, no teleportation, no identity drift. Never add white paws or white chest. Keep amber eyes and lean body.",Hắt xì!
+S024,SC03,Lần đầu cùng cười,69.0,72.0,3.0,"Hai con mèo nhìn nhau, cùng bật cười nho nhỏ.",Medium Shot,kling-2.5-turbo,"REFERENCES: No approved reference images assigned.
+CHARACTER IDENTITY: Mập: Large stocky brown and white tabby cat, green eyes, pink nose, white chest, four white paws, round face, natural realistic anatomy; Vằn: Smaller lean dark striped tabby cat, amber eyes, dark brown nose, no white paws, curious expression
+ENVIRONMENT: Vietnamese countryside garden, black iron gate with central circular opening and radial spokes, stone pillars, gravel path, warm afternoon sunlight
+SPATIAL CONTINUITY: Map stays inside the garden; Van begins outside. Hinge is left from outside, right in reverse. Open pedestrian passage beside the right pillar.
+PROPS: Cổng sắt đen: Black iron gate, central circular opening, radial metal spokes, left hinge when viewed from outside.
+STARTING POSE: Both cats exchange a brief amused look across the iron circle
+FRAMING: Medium Shot; 50mm lens; Cat eye level; Rule of thirds; focus on Character eyes.
+LIGHTING: Warm afternoon sunlight from screen left.
+STYLE: Photorealistic cinematic animal comedy, natural fur, realistic anatomy.
+LOCKS: Preserve anatomy, fur markings and screen direction (left-to-right). Never change green eyes, white chest or four white paws. No clothing.; Never add white paws or white chest. Keep amber eyes and lean body.
+OUTPUT: Single cinematic frame, 16:9, 1080p. No captions, no watermark.","Preserve the supplied first frame's character identities, fur markings, setting and lighting.
+0.0–0.8s: Hold the established pose and eyeline.
+0.8–2.4s: Both cats exchange a brief amused look across the iron circle.
+2.4–3.0s: Settle naturally; preserve screen direction.
+EXPRESSION: Playful tension; restrained comic timing.
+CAMERA: Static; Medium Shot; maintain 50mm perspective.
+PHYSICS: Realistic weight, grounded paws, no body morphing; subtle background leaf movement.
+DIALOGUE (Vietnamese): Được rồi, chuyên gia.. Speaker: Mập.
+END POSE: Stable composition suitable for the following cut.
+RESTRICTIONS: No additional characters, no teleportation, no identity drift. Never change green eyes, white chest or four white paws. No clothing.; Never add white paws or white chest. Keep amber eyes and lean body.","Được rồi, chuyên gia."
+S025,SC03,Mồi nhử,72.0,75.0,3.0,Vằn thấy chiếc bát sứ bên chân trụ đá.,Two Shot,kling-2.5-turbo,"REFERENCES: No approved reference images assigned.
+CHARACTER IDENTITY: Vằn: Smaller lean dark striped tabby cat, amber eyes, dark brown nose, no white paws, curious expression
+ENVIRONMENT: Vietnamese countryside garden, black iron gate with central circular opening and radial spokes, stone pillars, gravel path, warm afternoon sunlight
+SPATIAL CONTINUITY: Map stays inside the garden; Van begins outside. Hinge is left from outside, right in reverse. Open pedestrian passage beside the right pillar.
+PROPS: Cổng sắt đen: Black iron gate, central circular opening, radial metal spokes, left hinge when viewed from outside.
+STARTING POSE: Van notices a ceramic bowl near the stone pillar
+FRAMING: Two Shot; 50mm lens; Cat eye level; Rule of thirds; focus on Character eyes.
+LIGHTING: Warm afternoon sunlight from screen left.
+STYLE: Photorealistic cinematic animal comedy, natural fur, realistic anatomy.
+LOCKS: Preserve anatomy, fur markings and screen direction (left-to-right). Never add white paws or white chest. Keep amber eyes and lean body.
+OUTPUT: Single cinematic frame, 16:9, 1080p. No captions, no watermark.","Preserve the supplied first frame's character identities, fur markings, setting and lighting.
+0.0–0.8s: Hold the established pose and eyeline.
+0.8–2.4s: Van notices a ceramic bowl near the stone pillar.
+2.4–3.0s: Settle naturally; preserve screen direction.
+EXPRESSION: Playful tension; restrained comic timing.
+CAMERA: Static; Two Shot; maintain 50mm perspective.
+PHYSICS: Realistic weight, grounded paws, no body morphing; subtle background leaf movement.
+DIALOGUE (Vietnamese): Có cách văn minh hơn.. Speaker: Vằn.
+END POSE: Stable composition suitable for the following cut.
+RESTRICTIONS: No additional characters, no teleportation, no identity drift. Never add white paws or white chest. Keep amber eyes and lean body.",Có cách văn minh hơn.
+S026,SC03,Bát trống,75.0,78.0,3.0,Chiếc bát xanh trượt tới nhưng bên trong rỗng không.,Wide Shot,kling-2.5-turbo,"REFERENCES: No approved reference images assigned.
+CHARACTER IDENTITY: No characters specified.
+ENVIRONMENT: Vietnamese countryside garden, black iron gate with central circular opening and radial spokes, stone pillars, gravel path, warm afternoon sunlight
+SPATIAL CONTINUITY: Map stays inside the garden; Van begins outside. Hinge is left from outside, right in reverse. Open pedestrian passage beside the right pillar.
+PROPS: Cổng sắt đen: Black iron gate, central circular opening, radial metal spokes, left hinge when viewed from outside.
+STARTING POSE: Insert of an empty blue ceramic bowl pushed across the gravel
+FRAMING: Wide Shot; 24mm lens; Cat eye level; Rule of thirds; focus on Character eyes.
+LIGHTING: Warm afternoon sunlight from screen left.
+STYLE: Photorealistic cinematic animal comedy, natural fur, realistic anatomy.
+LOCKS: Preserve anatomy, fur markings and screen direction (left-to-right). 
+OUTPUT: Single cinematic frame, 16:9, 1080p. No captions, no watermark.","Preserve the supplied first frame's character identities, fur markings, setting and lighting.
+0.0–0.8s: Hold the established pose and eyeline.
+0.8–2.4s: Insert of an empty blue ceramic bowl pushed across the gravel.
+2.4–3.0s: Settle naturally; preserve screen direction.
+EXPRESSION: Playful tension; restrained comic timing.
+CAMERA: Static; Wide Shot; maintain 24mm perspective.
+PHYSICS: Realistic weight, grounded paws, no body morphing; subtle background leaf movement.
+DIALOGUE (Vietnamese): None. Speaker: None.
+END POSE: Stable composition suitable for the following cut.
+RESTRICTIONS: No additional characters, no teleportation, no identity drift.",
+S027,SC03,Hy vọng mong manh,78.0,81.0,3.0,Mắt Mập sáng lên khi thấy chiếc bát.,Close-Up,kling-2.5-turbo,"REFERENCES: No approved reference images assigned.
+CHARACTER IDENTITY: Mập: Large stocky brown and white tabby cat, green eyes, pink nose, white chest, four white paws, round face, natural realistic anatomy
+ENVIRONMENT: Vietnamese countryside garden, black iron gate with central circular opening and radial spokes, stone pillars, gravel path, warm afternoon sunlight
+SPATIAL CONTINUITY: Map stays inside the garden; Van begins outside. Hinge is left from outside, right in reverse. Open pedestrian passage beside the right pillar.
+PROPS: Cổng sắt đen: Black iron gate, central circular opening, radial metal spokes, left hinge when viewed from outside.
+STARTING POSE: Map's green eyes widen as the bowl approaches
+FRAMING: Close-Up; 85mm lens; Cat eye level; Rule of thirds; focus on Character eyes.
+LIGHTING: Warm afternoon sunlight from screen left.
+STYLE: Photorealistic cinematic animal comedy, natural fur, realistic anatomy.
+LOCKS: Preserve anatomy, fur markings and screen direction (left-to-right). Never change green eyes, white chest or four white paws. No clothing.
+OUTPUT: Single cinematic frame, 16:9, 1080p. No captions, no watermark.","Preserve the supplied first frame's character identities, fur markings, setting and lighting.
+0.0–0.8s: Hold the established pose and eyeline.
+0.8–2.4s: Map's green eyes widen as the bowl approaches.
+2.4–3.0s: Settle naturally; preserve screen direction.
+EXPRESSION: Playful tension; restrained comic timing.
+CAMERA: Static; Close-Up; maintain 85mm perspective.
+PHYSICS: Realistic weight, grounded paws, no body morphing; subtle background leaf movement.
+DIALOGUE (Vietnamese): Có cá à?. Speaker: Mập.
+END POSE: Stable composition suitable for the following cut.
+RESTRICTIONS: No additional characters, no teleportation, no identity drift. Never change green eyes, white chest or four white paws. No clothing.",Có cá à?
+S028,SC03,Sự thật phũ phàng,81.0,84.0,3.0,"Vằn nghiêng bát, để lộ đáy sạch bóng.",Insert Shot,kling-2.5-turbo,"REFERENCES: No approved reference images assigned.
+CHARACTER IDENTITY: Mập: Large stocky brown and white tabby cat, green eyes, pink nose, white chest, four white paws, round face, natural realistic anatomy; Vằn: Smaller lean dark striped tabby cat, amber eyes, dark brown nose, no white paws, curious expression
+ENVIRONMENT: Vietnamese countryside garden, black iron gate with central circular opening and radial spokes, stone pillars, gravel path, warm afternoon sunlight
+SPATIAL CONTINUITY: Map stays inside the garden; Van begins outside. Hinge is left from outside, right in reverse. Open pedestrian passage beside the right pillar.
+PROPS: Cổng sắt đen: Black iron gate, central circular opening, radial metal spokes, left hinge when viewed from outside.
+STARTING POSE: Van rotates the empty bowl toward Map with an apologetic expression
+FRAMING: Insert Shot; 50mm lens; Cat eye level; Rule of thirds; focus on Character eyes.
+LIGHTING: Warm afternoon sunlight from screen left.
+STYLE: Photorealistic cinematic animal comedy, natural fur, realistic anatomy.
+LOCKS: Preserve anatomy, fur markings and screen direction (left-to-right). Never change green eyes, white chest or four white paws. No clothing.; Never add white paws or white chest. Keep amber eyes and lean body.
+OUTPUT: Single cinematic frame, 16:9, 1080p. No captions, no watermark.","Preserve the supplied first frame's character identities, fur markings, setting and lighting.
+0.0–0.8s: Hold the established pose and eyeline.
+0.8–2.4s: Van rotates the empty bowl toward Map with an apologetic expression.
+2.4–3.0s: Settle naturally; preserve screen direction.
+EXPRESSION: Playful tension; restrained comic timing.
+CAMERA: Static; Insert Shot; maintain 50mm perspective.
+PHYSICS: Realistic weight, grounded paws, no body morphing; subtle background leaf movement.
+DIALOGUE (Vietnamese): Có… tiềm năng có cá.. Speaker: Vằn.
+END POSE: Stable composition suitable for the following cut.
+RESTRICTIONS: No additional characters, no teleportation, no identity drift. Never change green eyes, white chest or four white paws. No clothing.; Never add white paws or white chest. Keep amber eyes and lean body.",Có… tiềm năng có cá.
+S029,SC03,Nghề chuyên gia,84.0,87.0,3.0,Mập im lặng nhìn Vằn rất lâu.,Medium Shot,kling-2.5-turbo,"REFERENCES: No approved reference images assigned.
+CHARACTER IDENTITY: Mập: Large stocky brown and white tabby cat, green eyes, pink nose, white chest, four white paws, round face, natural realistic anatomy
+ENVIRONMENT: Vietnamese countryside garden, black iron gate with central circular opening and radial spokes, stone pillars, gravel path, warm afternoon sunlight
+SPATIAL CONTINUITY: Map stays inside the garden; Van begins outside. Hinge is left from outside, right in reverse. Open pedestrian passage beside the right pillar.
+PROPS: Cổng sắt đen: Black iron gate, central circular opening, radial metal spokes, left hinge when viewed from outside.
+STARTING POSE: Map stares silently at Van with one ear angled sideways
+FRAMING: Medium Shot; 50mm lens; Cat eye level; Rule of thirds; focus on Character eyes.
+LIGHTING: Warm afternoon sunlight from screen left.
+STYLE: Photorealistic cinematic animal comedy, natural fur, realistic anatomy.
+LOCKS: Preserve anatomy, fur markings and screen direction (left-to-right). Never change green eyes, white chest or four white paws. No clothing.
+OUTPUT: Single cinematic frame, 16:9, 1080p. No captions, no watermark.","Preserve the supplied first frame's character identities, fur markings, setting and lighting.
+0.0–0.8s: Hold the established pose and eyeline.
+0.8–2.4s: Map stares silently at Van with one ear angled sideways.
+2.4–3.0s: Settle naturally; preserve screen direction.
+EXPRESSION: Playful tension; restrained comic timing.
+CAMERA: Static; Medium Shot; maintain 50mm perspective.
+PHYSICS: Realistic weight, grounded paws, no body morphing; subtle background leaf movement.
+DIALOGUE (Vietnamese): Ngươi làm nghề gì thật?. Speaker: Mập.
+END POSE: Stable composition suitable for the following cut.
+RESTRICTIONS: No additional characters, no teleportation, no identity drift. Never change green eyes, white chest or four white paws. No clothing.",Ngươi làm nghề gì thật?
+S030,SC03,Nghề đi ngang,87.0,90.0,3.0,Vằn chỉ ra con đường mình vừa đi qua.,Two Shot,kling-2.5-turbo,"REFERENCES: No approved reference images assigned.
+CHARACTER IDENTITY: Vằn: Smaller lean dark striped tabby cat, amber eyes, dark brown nose, no white paws, curious expression
+ENVIRONMENT: Vietnamese countryside garden, black iron gate with central circular opening and radial spokes, stone pillars, gravel path, warm afternoon sunlight
+SPATIAL CONTINUITY: Map stays inside the garden; Van begins outside. Hinge is left from outside, right in reverse. Open pedestrian passage beside the right pillar.
+PROPS: Cổng sắt đen: Black iron gate, central circular opening, radial metal spokes, left hinge when viewed from outside.
+STARTING POSE: Van shrugs playfully and points down the country path
+FRAMING: Two Shot; 50mm lens; Cat eye level; Rule of thirds; focus on Character eyes.
+LIGHTING: Warm afternoon sunlight from screen left.
+STYLE: Photorealistic cinematic animal comedy, natural fur, realistic anatomy.
+LOCKS: Preserve anatomy, fur markings and screen direction (left-to-right). Never add white paws or white chest. Keep amber eyes and lean body.
+OUTPUT: Single cinematic frame, 16:9, 1080p. No captions, no watermark.","Preserve the supplied first frame's character identities, fur markings, setting and lighting.
+0.0–0.8s: Hold the established pose and eyeline.
+0.8–2.4s: Van shrugs playfully and points down the country path.
+2.4–3.0s: Settle naturally; preserve screen direction.
+EXPRESSION: Playful tension; restrained comic timing.
+CAMERA: Slow Push In; Two Shot; maintain 50mm perspective.
+PHYSICS: Realistic weight, grounded paws, no body morphing; subtle background leaf movement.
+DIALOGUE (Vietnamese): Đi ngang, bán thời gian.. Speaker: Vằn.
+END POSE: Stable composition suitable for the following cut.
+RESTRICTIONS: No additional characters, no teleportation, no identity drift. Never add white paws or white chest. Keep amber eyes and lean body.","Đi ngang, bán thời gian."
+S031,SC04,Cổng chuyển động,90.0,93.0,3.0,"Gió làm cả cánh cổng khẽ xoay, Mập chớp mắt.",Wide Shot,kling-2.5-turbo,"REFERENCES: No approved reference images assigned.
+CHARACTER IDENTITY: Mập: Large stocky brown and white tabby cat, green eyes, pink nose, white chest, four white paws, round face, natural realistic anatomy
+ENVIRONMENT: Vietnamese countryside garden, black iron gate with central circular opening and radial spokes, stone pillars, gravel path, warm afternoon sunlight
+SPATIAL CONTINUITY: Map stays inside the garden; Van begins outside. Hinge is left from outside, right in reverse. Open pedestrian passage beside the right pillar.
+PROPS: Cổng sắt đen: Black iron gate, central circular opening, radial metal spokes, left hinge when viewed from outside.
+STARTING POSE: A breeze nudges the entire gate a few centimeters on its hinge
+FRAMING: Wide Shot; 24mm lens; Cat eye level; Rule of thirds; focus on Character eyes.
+LIGHTING: Warm afternoon sunlight from screen left.
+STYLE: Photorealistic cinematic animal comedy, natural fur, realistic anatomy.
+LOCKS: Preserve anatomy, fur markings and screen direction (left-to-right). Never change green eyes, white chest or four white paws. No clothing.
+OUTPUT: Single cinematic frame, 16:9, 1080p. No captions, no watermark.","Preserve the supplied first frame's character identities, fur markings, setting and lighting.
+0.0–0.8s: Hold the established pose and eyeline.
+0.8–2.4s: A breeze nudges the entire gate a few centimeters on its hinge.
+2.4–3.0s: Settle naturally; preserve screen direction.
+EXPRESSION: Playful tension; restrained comic timing.
+CAMERA: Static; Wide Shot; maintain 24mm perspective.
+PHYSICS: Realistic weight, grounded paws, no body morphing; subtle background leaf movement.
+DIALOGUE (Vietnamese): Khoan! Nó vừa nhúc nhích.. Speaker: Mập.
+END POSE: Stable composition suitable for the following cut.
+RESTRICTIONS: No additional characters, no teleportation, no identity drift. Never change green eyes, white chest or four white paws. No clothing.",Khoan! Nó vừa nhúc nhích.
+S032,SC04,Nhìn bản lề,93.0,96.0,3.0,Bản lề nằm bên trái khi nhìn từ ngoài vườn.,Close-Up,kling-2.5-turbo,"REFERENCES: No approved reference images assigned.
+CHARACTER IDENTITY: No characters specified.
+ENVIRONMENT: Vietnamese countryside garden, black iron gate with central circular opening and radial spokes, stone pillars, gravel path, warm afternoon sunlight
+SPATIAL CONTINUITY: Map stays inside the garden; Van begins outside. Hinge is left from outside, right in reverse. Open pedestrian passage beside the right pillar.
+PROPS: Cổng sắt đen: Black iron gate, central circular opening, radial metal spokes, left hinge when viewed from outside.
+STARTING POSE: Insert of the left hinge viewed from outside with warm side light
+FRAMING: Close-Up; 85mm lens; Cat eye level; Rule of thirds; focus on Character eyes.
+LIGHTING: Warm afternoon sunlight from screen left.
+STYLE: Photorealistic cinematic animal comedy, natural fur, realistic anatomy.
+LOCKS: Preserve anatomy, fur markings and screen direction (left-to-right). 
+OUTPUT: Single cinematic frame, 16:9, 1080p. No captions, no watermark.","Preserve the supplied first frame's character identities, fur markings, setting and lighting.
+0.0–0.8s: Hold the established pose and eyeline.
+0.8–2.4s: Insert of the left hinge viewed from outside with warm side light.
+2.4–3.0s: Settle naturally; preserve screen direction.
+EXPRESSION: Playful tension; restrained comic timing.
+CAMERA: Static; Close-Up; maintain 85mm perspective.
+PHYSICS: Realistic weight, grounded paws, no body morphing; subtle background leaf movement.
+DIALOGUE (Vietnamese): None. Speaker: None.
+END POSE: Stable composition suitable for the following cut.
+RESTRICTIONS: No additional characters, no teleportation, no identity drift.",
+S033,SC04,Góc nhìn bên trong,96.0,99.0,3.0,"Góc ngược cho thấy thân Mập ở trong, bản lề bên phải.",Reverse Angle,kling-2.5-turbo,"REFERENCES: No approved reference images assigned.
+CHARACTER IDENTITY: Mập: Large stocky brown and white tabby cat, green eyes, pink nose, white chest, four white paws, round face, natural realistic anatomy
+ENVIRONMENT: Vietnamese countryside garden, black iron gate with central circular opening and radial spokes, stone pillars, gravel path, warm afternoon sunlight
+SPATIAL CONTINUITY: Map stays inside the garden; Van begins outside. Hinge is left from outside, right in reverse. Open pedestrian passage beside the right pillar.
+PROPS: Cổng sắt đen: Black iron gate, central circular opening, radial metal spokes, left hinge when viewed from outside.
+STARTING POSE: Reverse view from inside: hinge is on screen right; Map's stocky body is visible
+FRAMING: Reverse Angle; 50mm lens; Cat eye level; Rule of thirds; focus on Character eyes.
+LIGHTING: Reverse view: warm afternoon sunlight from screen right.
+STYLE: Photorealistic cinematic animal comedy, natural fur, realistic anatomy.
+LOCKS: Preserve anatomy, fur markings and screen direction (left-to-right). Never change green eyes, white chest or four white paws. No clothing.
+OUTPUT: Single cinematic frame, 16:9, 1080p. No captions, no watermark.","Preserve the supplied first frame's character identities, fur markings, setting and lighting.
+0.0–0.8s: Hold the established pose and eyeline.
+0.8–2.4s: Reverse view from inside: hinge is on screen right; Map's stocky body is visible.
+2.4–3.0s: Settle naturally; preserve screen direction.
+EXPRESSION: Playful tension; restrained comic timing.
+CAMERA: Static; Reverse Angle; maintain 50mm perspective.
+PHYSICS: Realistic weight, grounded paws, no body morphing; subtle background leaf movement.
+DIALOGUE (Vietnamese): None. Speaker: None.
+END POSE: Stable composition suitable for the following cut.
+RESTRICTIONS: No additional characters, no teleportation, no identity drift. Never change green eyes, white chest or four white paws. No clothing.",
+S034,SC04,Ngộ ra,99.0,102.0,3.0,"Vằn nghiêng đầu nhìn vòng sắt, mắt bỗng sáng.",Medium Shot,kling-2.5-turbo,"REFERENCES: No approved reference images assigned.
+CHARACTER IDENTITY: Vằn: Smaller lean dark striped tabby cat, amber eyes, dark brown nose, no white paws, curious expression
+ENVIRONMENT: Vietnamese countryside garden, black iron gate with central circular opening and radial spokes, stone pillars, gravel path, warm afternoon sunlight
+SPATIAL CONTINUITY: Map stays inside the garden; Van begins outside. Hinge is left from outside, right in reverse. Open pedestrian passage beside the right pillar.
+PROPS: Cổng sắt đen: Black iron gate, central circular opening, radial metal spokes, left hinge when viewed from outside.
+STARTING POSE: Van studies the circular opening and tilts his head thirty degrees
+FRAMING: Medium Shot; 50mm lens; Cat eye level; Rule of thirds; focus on Character eyes.
+LIGHTING: Warm afternoon sunlight from screen left.
+STYLE: Photorealistic cinematic animal comedy, natural fur, realistic anatomy.
+LOCKS: Preserve anatomy, fur markings and screen direction (left-to-right). Never add white paws or white chest. Keep amber eyes and lean body.
+OUTPUT: Single cinematic frame, 16:9, 1080p. No captions, no watermark.","Preserve the supplied first frame's character identities, fur markings, setting and lighting.
+0.0–0.8s: Hold the established pose and eyeline.
+0.8–2.4s: Van studies the circular opening and tilts his head thirty degrees.
+2.4–3.0s: Settle naturally; preserve screen direction.
+EXPRESSION: Playful tension; restrained comic timing.
+CAMERA: Static; Medium Shot; maintain 50mm perspective.
+PHYSICS: Realistic weight, grounded paws, no body morphing; subtle background leaf movement.
+DIALOGUE (Vietnamese): Đầu vào được thì ra được.. Speaker: Vằn.
+END POSE: Stable composition suitable for the following cut.
+RESTRICTIONS: No additional characters, no teleportation, no identity drift. Never add white paws or white chest. Keep amber eyes and lean body.",Đầu vào được thì ra được.
+S035,SC04,Bằng chứng sống,102.0,105.0,3.0,Mập liếc vòng sắt đang ôm chặt hai má.,Two Shot,kling-2.5-turbo,"REFERENCES: No approved reference images assigned.
+CHARACTER IDENTITY: Mập: Large stocky brown and white tabby cat, green eyes, pink nose, white chest, four white paws, round face, natural realistic anatomy
+ENVIRONMENT: Vietnamese countryside garden, black iron gate with central circular opening and radial spokes, stone pillars, gravel path, warm afternoon sunlight
+SPATIAL CONTINUITY: Map stays inside the garden; Van begins outside. Hinge is left from outside, right in reverse. Open pedestrian passage beside the right pillar.
+PROPS: Cổng sắt đen: Black iron gate, central circular opening, radial metal spokes, left hinge when viewed from outside.
+STARTING POSE: Map rolls his eyes toward the circle around his cheeks
+FRAMING: Two Shot; 50mm lens; Cat eye level; Rule of thirds; focus on Character eyes.
+LIGHTING: Warm afternoon sunlight from screen left.
+STYLE: Photorealistic cinematic animal comedy, natural fur, realistic anatomy.
+LOCKS: Preserve anatomy, fur markings and screen direction (left-to-right). Never change green eyes, white chest or four white paws. No clothing.
+OUTPUT: Single cinematic frame, 16:9, 1080p. No captions, no watermark.","Preserve the supplied first frame's character identities, fur markings, setting and lighting.
+0.0–0.8s: Hold the established pose and eyeline.
+0.8–2.4s: Map rolls his eyes toward the circle around his cheeks.
+2.4–3.0s: Settle naturally; preserve screen direction.
+EXPRESSION: Playful tension; restrained comic timing.
+CAMERA: Static; Two Shot; maintain 50mm perspective.
+PHYSICS: Realistic weight, grounded paws, no body morphing; subtle background leaf movement.
+DIALOGUE (Vietnamese): Lý thuyết rất hay.. Speaker: Mập.
+END POSE: Stable composition suitable for the following cut.
+RESTRICTIONS: No additional characters, no teleportation, no identity drift. Never change green eyes, white chest or four white paws. No clothing.",Lý thuyết rất hay.
+S036,SC04,Tái hiện hiện trường,105.0,108.0,3.0,"Vằn làm mẫu nghiêng đầu, hạ một tai xuống.",Wide Shot,kling-2.5-turbo,"REFERENCES: No approved reference images assigned.
+CHARACTER IDENTITY: Vằn: Smaller lean dark striped tabby cat, amber eyes, dark brown nose, no white paws, curious expression
+ENVIRONMENT: Vietnamese countryside garden, black iron gate with central circular opening and radial spokes, stone pillars, gravel path, warm afternoon sunlight
+SPATIAL CONTINUITY: Map stays inside the garden; Van begins outside. Hinge is left from outside, right in reverse. Open pedestrian passage beside the right pillar.
+PROPS: Cổng sắt đen: Black iron gate, central circular opening, radial metal spokes, left hinge when viewed from outside.
+STARTING POSE: Van demonstrates turning his head sideways, one ear lowered
+FRAMING: Wide Shot; 24mm lens; Cat eye level; Rule of thirds; focus on Character eyes.
+LIGHTING: Warm afternoon sunlight from screen left.
+STYLE: Photorealistic cinematic animal comedy, natural fur, realistic anatomy.
+LOCKS: Preserve anatomy, fur markings and screen direction (left-to-right). Never add white paws or white chest. Keep amber eyes and lean body.
+OUTPUT: Single cinematic frame, 16:9, 1080p. No captions, no watermark.","Preserve the supplied first frame's character identities, fur markings, setting and lighting.
+0.0–0.8s: Hold the established pose and eyeline.
+0.8–2.4s: Van demonstrates turning his head sideways, one ear lowered.
+2.4–3.0s: Settle naturally; preserve screen direction.
+EXPRESSION: Playful tension; restrained comic timing.
+CAMERA: Static; Wide Shot; maintain 24mm perspective.
+PHYSICS: Realistic weight, grounded paws, no body morphing; subtle background leaf movement.
+DIALOGUE (Vietnamese): Lúc vào, ngươi nghiêng thế nào?. Speaker: Vằn.
+END POSE: Stable composition suitable for the following cut.
+RESTRICTIONS: No additional characters, no teleportation, no identity drift. Never add white paws or white chest. Keep amber eyes and lean body.","Lúc vào, ngươi nghiêng thế nào?"
+S037,SC04,Nhớ lại,108.0,111.0,3.0,Mập nhớ lại lúc đuổi con bướm qua vòng cổng.,Close-Up,kling-2.5-turbo,"REFERENCES: No approved reference images assigned.
+CHARACTER IDENTITY: Mập: Large stocky brown and white tabby cat, green eyes, pink nose, white chest, four white paws, round face, natural realistic anatomy
+ENVIRONMENT: Vietnamese countryside garden, black iron gate with central circular opening and radial spokes, stone pillars, gravel path, warm afternoon sunlight
+SPATIAL CONTINUITY: Map stays inside the garden; Van begins outside. Hinge is left from outside, right in reverse. Open pedestrian passage beside the right pillar.
+PROPS: Cổng sắt đen: Black iron gate, central circular opening, radial metal spokes, left hinge when viewed from outside.
+STARTING POSE: Map looks down thoughtfully while his ears rotate slowly
+FRAMING: Close-Up; 85mm lens; Cat eye level; Rule of thirds; focus on Character eyes.
+LIGHTING: Warm afternoon sunlight from screen left.
+STYLE: Photorealistic cinematic animal comedy, natural fur, realistic anatomy.
+LOCKS: Preserve anatomy, fur markings and screen direction (left-to-right). Never change green eyes, white chest or four white paws. No clothing.
+OUTPUT: Single cinematic frame, 16:9, 1080p. No captions, no watermark.","Preserve the supplied first frame's character identities, fur markings, setting and lighting.
+0.0–0.8s: Hold the established pose and eyeline.
+0.8–2.4s: Map looks down thoughtfully while his ears rotate slowly.
+2.4–3.0s: Settle naturally; preserve screen direction.
+EXPRESSION: Playful tension; restrained comic timing.
+CAMERA: Slow Push In; Close-Up; maintain 85mm perspective.
+PHYSICS: Realistic weight, grounded paws, no body morphing; subtle background leaf movement.
+DIALOGUE (Vietnamese): Có con bướm…. Speaker: Mập.
+END POSE: Stable composition suitable for the following cut.
+RESTRICTIONS: No additional characters, no teleportation, no identity drift. Never change green eyes, white chest or four white paws. No clothing.",Có con bướm…
+S038,SC04,Bướm trở lại,111.0,114.0,3.0,"Đúng lúc ấy, bướm vàng đậu lên nan sắt.",Insert Shot,kling-2.5-turbo,"REFERENCES: No approved reference images assigned.
+CHARACTER IDENTITY: No characters specified.
+ENVIRONMENT: Vietnamese countryside garden, black iron gate with central circular opening and radial spokes, stone pillars, gravel path, warm afternoon sunlight
+SPATIAL CONTINUITY: Map stays inside the garden; Van begins outside. Hinge is left from outside, right in reverse. Open pedestrian passage beside the right pillar.
+PROPS: Cổng sắt đen: Black iron gate, central circular opening, radial metal spokes, left hinge when viewed from outside.
+STARTING POSE: A small yellow butterfly lands on a radial spoke well away from the cats
+FRAMING: Insert Shot; 50mm lens; Cat eye level; Rule of thirds; focus on Character eyes.
+LIGHTING: Warm afternoon sunlight from screen left.
+STYLE: Photorealistic cinematic animal comedy, natural fur, realistic anatomy.
+LOCKS: Preserve anatomy, fur markings and screen direction (left-to-right). 
+OUTPUT: Single cinematic frame, 16:9, 1080p. No captions, no watermark.","Preserve the supplied first frame's character identities, fur markings, setting and lighting.
+0.0–0.8s: Hold the established pose and eyeline.
+0.8–2.4s: A small yellow butterfly lands on a radial spoke well away from the cats.
+2.4–3.0s: Settle naturally; preserve screen direction.
+EXPRESSION: Playful tension; restrained comic timing.
+CAMERA: Static; Insert Shot; maintain 50mm perspective.
+PHYSICS: Realistic weight, grounded paws, no body morphing; subtle background leaf movement.
+DIALOGUE (Vietnamese): None. Speaker: None.
+END POSE: Stable composition suitable for the following cut.
+RESTRICTIONS: No additional characters, no teleportation, no identity drift.",
+S039,SC04,Đừng đuổi nữa,114.0,117.0,3.0,"Mập nhìn theo bướm, Vằn vội giơ chân ngăn.",Medium Shot,kling-2.5-turbo,"REFERENCES: No approved reference images assigned.
+CHARACTER IDENTITY: Mập: Large stocky brown and white tabby cat, green eyes, pink nose, white chest, four white paws, round face, natural realistic anatomy; Vằn: Smaller lean dark striped tabby cat, amber eyes, dark brown nose, no white paws, curious expression
+ENVIRONMENT: Vietnamese countryside garden, black iron gate with central circular opening and radial spokes, stone pillars, gravel path, warm afternoon sunlight
+SPATIAL CONTINUITY: Map stays inside the garden; Van begins outside. Hinge is left from outside, right in reverse. Open pedestrian passage beside the right pillar.
+PROPS: Cổng sắt đen: Black iron gate, central circular opening, radial metal spokes, left hinge when viewed from outside.
+STARTING POSE: Map tracks the butterfly instinctively; Van raises a cautioning paw
+FRAMING: Medium Shot; 50mm lens; Cat eye level; Rule of thirds; focus on Character eyes.
+LIGHTING: Warm afternoon sunlight from screen left.
+STYLE: Photorealistic cinematic animal comedy, natural fur, realistic anatomy.
+LOCKS: Preserve anatomy, fur markings and screen direction (left-to-right). Never change green eyes, white chest or four white paws. No clothing.; Never add white paws or white chest. Keep amber eyes and lean body.
+OUTPUT: Single cinematic frame, 16:9, 1080p. No captions, no watermark.","Preserve the supplied first frame's character identities, fur markings, setting and lighting.
+0.0–0.8s: Hold the established pose and eyeline.
+0.8–2.4s: Map tracks the butterfly instinctively; Van raises a cautioning paw.
+2.4–3.0s: Settle naturally; preserve screen direction.
+EXPRESSION: Playful tension; restrained comic timing.
+CAMERA: Static; Medium Shot; maintain 50mm perspective.
+PHYSICS: Realistic weight, grounded paws, no body morphing; subtle background leaf movement.
+DIALOGUE (Vietnamese): Tập trung cứu đầu!. Speaker: Vằn.
+END POSE: Stable composition suitable for the following cut.
+RESTRICTIONS: No additional characters, no teleportation, no identity drift. Never change green eyes, white chest or four white paws. No clothing.; Never add white paws or white chest. Keep amber eyes and lean body.",Tập trung cứu đầu!
+S040,SC04,Thỏa thuận,117.0,120.0,3.0,"Mập thở ra, chịu nhìn thẳng vào bạn.",Two Shot,kling-2.5-turbo,"REFERENCES: No approved reference images assigned.
+CHARACTER IDENTITY: Mập: Large stocky brown and white tabby cat, green eyes, pink nose, white chest, four white paws, round face, natural realistic anatomy
+ENVIRONMENT: Vietnamese countryside garden, black iron gate with central circular opening and radial spokes, stone pillars, gravel path, warm afternoon sunlight
+SPATIAL CONTINUITY: Map stays inside the garden; Van begins outside. Hinge is left from outside, right in reverse. Open pedestrian passage beside the right pillar.
+PROPS: Cổng sắt đen: Black iron gate, central circular opening, radial metal spokes, left hinge when viewed from outside.
+STARTING POSE: Map finally relaxes his proud posture and looks directly at Van
+FRAMING: Two Shot; 50mm lens; Cat eye level; Rule of thirds; focus on Character eyes.
+LIGHTING: Warm afternoon sunlight from screen left.
+STYLE: Photorealistic cinematic animal comedy, natural fur, realistic anatomy.
+LOCKS: Preserve anatomy, fur markings and screen direction (left-to-right). Never change green eyes, white chest or four white paws. No clothing.
+OUTPUT: Single cinematic frame, 16:9, 1080p. No captions, no watermark.","Preserve the supplied first frame's character identities, fur markings, setting and lighting.
+0.0–0.8s: Hold the established pose and eyeline.
+0.8–2.4s: Map finally relaxes his proud posture and looks directly at Van.
+2.4–3.0s: Settle naturally; preserve screen direction.
+EXPRESSION: Playful tension; restrained comic timing.
+CAMERA: Static; Two Shot; maintain 50mm perspective.
+PHYSICS: Realistic weight, grounded paws, no body morphing; subtle background leaf movement.
+DIALOGUE (Vietnamese): Được. Ta nghe ngươi.. Speaker: Mập.
+END POSE: Stable composition suitable for the following cut.
+RESTRICTIONS: No additional characters, no teleportation, no identity drift. Never change green eyes, white chest or four white paws. No clothing.",Được. Ta nghe ngươi.
+S041,SC05,Hạ tai trái,120.0,123.0,3.0,"Mập hạ tai trái, xoay mũi về vai.",Wide Shot,kling-2.5-turbo,"REFERENCES: No approved reference images assigned.
+CHARACTER IDENTITY: Mập: Large stocky brown and white tabby cat, green eyes, pink nose, white chest, four white paws, round face, natural realistic anatomy
+ENVIRONMENT: Vietnamese countryside garden, black iron gate with central circular opening and radial spokes, stone pillars, gravel path, warm afternoon sunlight
+SPATIAL CONTINUITY: Map stays inside the garden; Van begins outside. Hinge is left from outside, right in reverse. Open pedestrian passage beside the right pillar.
+PROPS: Cổng sắt đen: Black iron gate, central circular opening, radial metal spokes, left hinge when viewed from outside.
+STARTING POSE: Map gently folds his left ear and turns his nose toward his shoulder
+FRAMING: Wide Shot; 24mm lens; Cat eye level; Rule of thirds; focus on Character eyes.
+LIGHTING: Warm afternoon sunlight from screen left.
+STYLE: Photorealistic cinematic animal comedy, natural fur, realistic anatomy.
+LOCKS: Preserve anatomy, fur markings and screen direction (left-to-right). Never change green eyes, white chest or four white paws. No clothing.
+OUTPUT: Single cinematic frame, 16:9, 1080p. No captions, no watermark.","Preserve the supplied first frame's character identities, fur markings, setting and lighting.
+0.0–0.8s: Hold the established pose and eyeline.
+0.8–2.4s: Map gently folds his left ear and turns his nose toward his shoulder.
+2.4–3.0s: Settle naturally; preserve screen direction.
+EXPRESSION: Playful tension; restrained comic timing.
+CAMERA: Static; Wide Shot; maintain 24mm perspective.
+PHYSICS: Realistic weight, grounded paws, no body morphing; subtle background leaf movement.
+DIALOGUE (Vietnamese): Chậm thôi…. Speaker: Mập.
+END POSE: Stable composition suitable for the following cut.
+RESTRICTIONS: No additional characters, no teleportation, no identity drift. Never change green eyes, white chest or four white paws. No clothing.",Chậm thôi…
+S042,SC05,Chân lùi một bước,123.0,126.0,3.0,Bốn chân trắng lùi một bước nhỏ trên sỏi.,Close-Up,kling-2.5-turbo,"REFERENCES: No approved reference images assigned.
+CHARACTER IDENTITY: Mập: Large stocky brown and white tabby cat, green eyes, pink nose, white chest, four white paws, round face, natural realistic anatomy
+ENVIRONMENT: Vietnamese countryside garden, black iron gate with central circular opening and radial spokes, stone pillars, gravel path, warm afternoon sunlight
+SPATIAL CONTINUITY: Map stays inside the garden; Van begins outside. Hinge is left from outside, right in reverse. Open pedestrian passage beside the right pillar.
+PROPS: Cổng sắt đen: Black iron gate, central circular opening, radial metal spokes, left hinge when viewed from outside.
+STARTING POSE: Low view of Map's four white paws taking one measured step backward
+FRAMING: Close-Up; 85mm lens; Cat eye level; Rule of thirds; focus on Character eyes.
+LIGHTING: Warm afternoon sunlight from screen left.
+STYLE: Photorealistic cinematic animal comedy, natural fur, realistic anatomy.
+LOCKS: Preserve anatomy, fur markings and screen direction (left-to-right). Never change green eyes, white chest or four white paws. No clothing.
+OUTPUT: Single cinematic frame, 16:9, 1080p. No captions, no watermark.","Preserve the supplied first frame's character identities, fur markings, setting and lighting.
+0.0–0.8s: Hold the established pose and eyeline.
+0.8–2.4s: Low view of Map's four white paws taking one measured step backward.
+2.4–3.0s: Settle naturally; preserve screen direction.
+EXPRESSION: Playful tension; restrained comic timing.
+CAMERA: Static; Close-Up; maintain 85mm perspective.
+PHYSICS: Realistic weight, grounded paws, no body morphing; subtle background leaf movement.
+DIALOGUE (Vietnamese): None. Speaker: None.
+END POSE: Stable composition suitable for the following cut.
+RESTRICTIONS: No additional characters, no teleportation, no identity drift. Never change green eyes, white chest or four white paws. No clothing.",
+S043,SC05,Má qua vòng,126.0,129.0,3.0,Một bên má mềm lướt qua vòng sắt.,Insert Shot,kling-2.5-turbo,"REFERENCES: No approved reference images assigned.
+CHARACTER IDENTITY: Mập: Large stocky brown and white tabby cat, green eyes, pink nose, white chest, four white paws, round face, natural realistic anatomy
+ENVIRONMENT: Vietnamese countryside garden, black iron gate with central circular opening and radial spokes, stone pillars, gravel path, warm afternoon sunlight
+SPATIAL CONTINUITY: Map stays inside the garden; Van begins outside. Hinge is left from outside, right in reverse. Open pedestrian passage beside the right pillar.
+PROPS: Cổng sắt đen: Black iron gate, central circular opening, radial metal spokes, left hinge when viewed from outside.
+STARTING POSE: Map's relaxed cheek slips through the circle without force or injury
+FRAMING: Insert Shot; 50mm lens; Cat eye level; Rule of thirds; focus on Character eyes.
+LIGHTING: Warm afternoon sunlight from screen left.
+STYLE: Photorealistic cinematic animal comedy, natural fur, realistic anatomy.
+LOCKS: Preserve anatomy, fur markings and screen direction (left-to-right). Never change green eyes, white chest or four white paws. No clothing.
+OUTPUT: Single cinematic frame, 16:9, 1080p. No captions, no watermark.","Preserve the supplied first frame's character identities, fur markings, setting and lighting.
+0.0–0.8s: Hold the established pose and eyeline.
+0.8–2.4s: Map's relaxed cheek slips through the circle without force or injury.
+2.4–3.0s: Settle naturally; preserve screen direction.
+EXPRESSION: Playful tension; restrained comic timing.
+CAMERA: Static; Insert Shot; maintain 50mm perspective.
+PHYSICS: Realistic weight, grounded paws, no body morphing; subtle background leaf movement.
+DIALOGUE (Vietnamese): Đúng rồi!. Speaker: Vằn.
+END POSE: Stable composition suitable for the following cut.
+RESTRICTIONS: No additional characters, no teleportation, no identity drift. Never change green eyes, white chest or four white paws. No clothing.",Đúng rồi!
+S044,SC05,Khoảnh khắc tự do,129.0,132.0,3.0,"Cái đầu cuối cùng thoát ra, lông rung lên trong nắng.",Medium Shot,kling-2.5-turbo,"REFERENCES: No approved reference images assigned.
+CHARACTER IDENTITY: Mập: Large stocky brown and white tabby cat, green eyes, pink nose, white chest, four white paws, round face, natural realistic anatomy
+ENVIRONMENT: Vietnamese countryside garden, black iron gate with central circular opening and radial spokes, stone pillars, gravel path, warm afternoon sunlight
+SPATIAL CONTINUITY: Map stays inside the garden; Van begins outside. Hinge is left from outside, right in reverse. Open pedestrian passage beside the right pillar.
+PROPS: Cổng sắt đen: Black iron gate, central circular opening, radial metal spokes, left hinge when viewed from outside.
+STARTING POSE: Map withdraws his head fully inside the garden and shakes his fur
+FRAMING: Medium Shot; 50mm lens; Cat eye level; Rule of thirds; focus on Character eyes.
+LIGHTING: Warm afternoon sunlight from screen left.
+STYLE: Photorealistic cinematic animal comedy, natural fur, realistic anatomy.
+LOCKS: Preserve anatomy, fur markings and screen direction (left-to-right). Never change green eyes, white chest or four white paws. No clothing.
+OUTPUT: Single cinematic frame, 16:9, 1080p. No captions, no watermark.","Preserve the supplied first frame's character identities, fur markings, setting and lighting.
+0.0–0.8s: Hold the established pose and eyeline.
+0.8–2.4s: Map withdraws his head fully inside the garden and shakes his fur.
+2.4–3.0s: Settle naturally; preserve screen direction.
+EXPRESSION: Playful tension; restrained comic timing.
+CAMERA: Slow Push In; Medium Shot; maintain 50mm perspective.
+PHYSICS: Realistic weight, grounded paws, no body morphing; subtle background leaf movement.
+DIALOGUE (Vietnamese): Ra rồi!. Speaker: Mập.
+END POSE: Stable composition suitable for the following cut.
+RESTRICTIONS: No additional characters, no teleportation, no identity drift. Never change green eyes, white chest or four white paws. No clothing.",Ra rồi!
+S045,SC05,Mất thăng bằng,132.0,135.0,3.0,"Mập ngồi phịch xuống cỏ, vẻ oai phong rơi mất.",Two Shot,kling-2.5-turbo,"REFERENCES: No approved reference images assigned.
+CHARACTER IDENTITY: Mập: Large stocky brown and white tabby cat, green eyes, pink nose, white chest, four white paws, round face, natural realistic anatomy
+ENVIRONMENT: Vietnamese countryside garden, black iron gate with central circular opening and radial spokes, stone pillars, gravel path, warm afternoon sunlight
+SPATIAL CONTINUITY: Map stays inside the garden; Van begins outside. Hinge is left from outside, right in reverse. Open pedestrian passage beside the right pillar.
+PROPS: Cổng sắt đen: Black iron gate, central circular opening, radial metal spokes, left hinge when viewed from outside.
+STARTING POSE: Map sits down abruptly on soft garden grass with a surprised expression
+FRAMING: Two Shot; 50mm lens; Cat eye level; Rule of thirds; focus on Character eyes.
+LIGHTING: Warm afternoon sunlight from screen left.
+STYLE: Photorealistic cinematic animal comedy, natural fur, realistic anatomy.
+LOCKS: Preserve anatomy, fur markings and screen direction (left-to-right). Never change green eyes, white chest or four white paws. No clothing.
+OUTPUT: Single cinematic frame, 16:9, 1080p. No captions, no watermark.","Preserve the supplied first frame's character identities, fur markings, setting and lighting.
+0.0–0.8s: Hold the established pose and eyeline.
+0.8–2.4s: Map sits down abruptly on soft garden grass with a surprised expression.
+2.4–3.0s: Settle naturally; preserve screen direction.
+EXPRESSION: Playful tension; restrained comic timing.
+CAMERA: Static; Two Shot; maintain 50mm perspective.
+PHYSICS: Realistic weight, grounded paws, no body morphing; subtle background leaf movement.
+DIALOGUE (Vietnamese): Ta chủ động ngồi.. Speaker: Mập.
+END POSE: Stable composition suitable for the following cut.
+RESTRICTIONS: No additional characters, no teleportation, no identity drift. Never change green eyes, white chest or four white paws. No clothing.",Ta chủ động ngồi.
+S046,SC05,Ăn mừng bên ngoài,135.0,138.0,3.0,Vằn nhảy lên ăn mừng từ phía ngoài cổng.,Wide Shot,kling-2.5-turbo,"REFERENCES: No approved reference images assigned.
+CHARACTER IDENTITY: Vằn: Smaller lean dark striped tabby cat, amber eyes, dark brown nose, no white paws, curious expression
+ENVIRONMENT: Vietnamese countryside garden, black iron gate with central circular opening and radial spokes, stone pillars, gravel path, warm afternoon sunlight
+SPATIAL CONTINUITY: Map stays inside the garden; Van begins outside. Hinge is left from outside, right in reverse. Open pedestrian passage beside the right pillar.
+PROPS: Cổng sắt đen: Black iron gate, central circular opening, radial metal spokes, left hinge when viewed from outside.
+STARTING POSE: Van hops once outside the gate with both front paws raised
+FRAMING: Wide Shot; 24mm lens; Cat eye level; Rule of thirds; focus on Character eyes.
+LIGHTING: Warm afternoon sunlight from screen left.
+STYLE: Photorealistic cinematic animal comedy, natural fur, realistic anatomy.
+LOCKS: Preserve anatomy, fur markings and screen direction (left-to-right). Never add white paws or white chest. Keep amber eyes and lean body.
+OUTPUT: Single cinematic frame, 16:9, 1080p. No captions, no watermark.","Preserve the supplied first frame's character identities, fur markings, setting and lighting.
+0.0–0.8s: Hold the established pose and eyeline.
+0.8–2.4s: Van hops once outside the gate with both front paws raised.
+2.4–3.0s: Settle naturally; preserve screen direction.
+EXPRESSION: Playful tension; restrained comic timing.
+CAMERA: Static; Wide Shot; maintain 24mm perspective.
+PHYSICS: Realistic weight, grounded paws, no body morphing; subtle background leaf movement.
+DIALOGUE (Vietnamese): Chuyên gia thành công!. Speaker: Vằn.
+END POSE: Stable composition suitable for the following cut.
+RESTRICTIONS: No additional characters, no teleportation, no identity drift. Never add white paws or white chest. Keep amber eyes and lean body.",Chuyên gia thành công!
+S047,SC05,Cổng vẫn đóng,138.0,141.0,3.0,Hai bạn nhìn nhau qua cổng vẫn đang đóng.,Close-Up,kling-2.5-turbo,"REFERENCES: No approved reference images assigned.
+CHARACTER IDENTITY: Mập: Large stocky brown and white tabby cat, green eyes, pink nose, white chest, four white paws, round face, natural realistic anatomy; Vằn: Smaller lean dark striped tabby cat, amber eyes, dark brown nose, no white paws, curious expression
+ENVIRONMENT: Vietnamese countryside garden, black iron gate with central circular opening and radial spokes, stone pillars, gravel path, warm afternoon sunlight
+SPATIAL CONTINUITY: Map stays inside the garden; Van begins outside. Hinge is left from outside, right in reverse. Open pedestrian passage beside the right pillar.
+PROPS: Cổng sắt đen: Black iron gate, central circular opening, radial metal spokes, left hinge when viewed from outside.
+STARTING POSE: Wide two-sided composition shows the cats separated by the closed gate
+FRAMING: Close-Up; 85mm lens; Cat eye level; Rule of thirds; focus on Character eyes.
+LIGHTING: Warm afternoon sunlight from screen left.
+STYLE: Photorealistic cinematic animal comedy, natural fur, realistic anatomy.
+LOCKS: Preserve anatomy, fur markings and screen direction (left-to-right). Never change green eyes, white chest or four white paws. No clothing.; Never add white paws or white chest. Keep amber eyes and lean body.
+OUTPUT: Single cinematic frame, 16:9, 1080p. No captions, no watermark.","Preserve the supplied first frame's character identities, fur markings, setting and lighting.
+0.0–0.8s: Hold the established pose and eyeline.
+0.8–2.4s: Wide two-sided composition shows the cats separated by the closed gate.
+2.4–3.0s: Settle naturally; preserve screen direction.
+EXPRESSION: Playful tension; restrained comic timing.
+CAMERA: Static; Close-Up; maintain 85mm perspective.
+PHYSICS: Realistic weight, grounded paws, no body morphing; subtle background leaf movement.
+DIALOGUE (Vietnamese): Giờ ngươi vào kiểu gì?. Speaker: Mập.
+END POSE: Stable composition suitable for the following cut.
+RESTRICTIONS: No additional characters, no teleportation, no identity drift. Never change green eyes, white chest or four white paws. No clothing.; Never add white paws or white chest. Keep amber eyes and lean body.",Giờ ngươi vào kiểu gì?
+S048,SC05,Lối nhỏ bên cạnh,141.0,144.0,3.0,Vằn chỉ lối đi nhỏ mở sẵn bên trụ phải.,Insert Shot,kling-2.5-turbo,"REFERENCES: No approved reference images assigned.
+CHARACTER IDENTITY: Vằn: Smaller lean dark striped tabby cat, amber eyes, dark brown nose, no white paws, curious expression
+ENVIRONMENT: Vietnamese countryside garden, black iron gate with central circular opening and radial spokes, stone pillars, gravel path, warm afternoon sunlight
+SPATIAL CONTINUITY: Map stays inside the garden; Van begins outside. Hinge is left from outside, right in reverse. Open pedestrian passage beside the right pillar.
+PROPS: Cổng sắt đen: Black iron gate, central circular opening, radial metal spokes, left hinge when viewed from outside.
+STARTING POSE: Van looks toward a small open pedestrian passage beside the right pillar
+FRAMING: Insert Shot; 50mm lens; Cat eye level; Rule of thirds; focus on Character eyes.
+LIGHTING: Warm afternoon sunlight from screen left.
+STYLE: Photorealistic cinematic animal comedy, natural fur, realistic anatomy.
+LOCKS: Preserve anatomy, fur markings and screen direction (left-to-right). Never add white paws or white chest. Keep amber eyes and lean body.
+OUTPUT: Single cinematic frame, 16:9, 1080p. No captions, no watermark.","Preserve the supplied first frame's character identities, fur markings, setting and lighting.
+0.0–0.8s: Hold the established pose and eyeline.
+0.8–2.4s: Van looks toward a small open pedestrian passage beside the right pillar.
+2.4–3.0s: Settle naturally; preserve screen direction.
+EXPRESSION: Playful tension; restrained comic timing.
+CAMERA: Static; Insert Shot; maintain 50mm perspective.
+PHYSICS: Realistic weight, grounded paws, no body morphing; subtle background leaf movement.
+DIALOGUE (Vietnamese): Đi cửa bên.. Speaker: Vằn.
+END POSE: Stable composition suitable for the following cut.
+RESTRICTIONS: No additional characters, no teleportation, no identity drift. Never add white paws or white chest. Keep amber eyes and lean body.",Đi cửa bên.
+S049,SC05,Sự im lặng,144.0,147.0,3.0,"Mập nhìn lối đi rồi nhìn chiếc vòng, không nói nổi.",Medium Shot,kling-2.5-turbo,"REFERENCES: No approved reference images assigned.
+CHARACTER IDENTITY: Mập: Large stocky brown and white tabby cat, green eyes, pink nose, white chest, four white paws, round face, natural realistic anatomy
+ENVIRONMENT: Vietnamese countryside garden, black iron gate with central circular opening and radial spokes, stone pillars, gravel path, warm afternoon sunlight
+SPATIAL CONTINUITY: Map stays inside the garden; Van begins outside. Hinge is left from outside, right in reverse. Open pedestrian passage beside the right pillar.
+PROPS: Cổng sắt đen: Black iron gate, central circular opening, radial metal spokes, left hinge when viewed from outside.
+STARTING POSE: Map stares at the open side passage with a frozen embarrassed expression
+FRAMING: Medium Shot; 50mm lens; Cat eye level; Rule of thirds; focus on Character eyes.
+LIGHTING: Warm afternoon sunlight from screen left.
+STYLE: Photorealistic cinematic animal comedy, natural fur, realistic anatomy.
+LOCKS: Preserve anatomy, fur markings and screen direction (left-to-right). Never change green eyes, white chest or four white paws. No clothing.
+OUTPUT: Single cinematic frame, 16:9, 1080p. No captions, no watermark.","Preserve the supplied first frame's character identities, fur markings, setting and lighting.
+0.0–0.8s: Hold the established pose and eyeline.
+0.8–2.4s: Map stares at the open side passage with a frozen embarrassed expression.
+2.4–3.0s: Settle naturally; preserve screen direction.
+EXPRESSION: Playful tension; restrained comic timing.
+CAMERA: Static; Medium Shot; maintain 50mm perspective.
+PHYSICS: Realistic weight, grounded paws, no body morphing; subtle background leaf movement.
+DIALOGUE (Vietnamese): …. Speaker: Mập.
+END POSE: Stable composition suitable for the following cut.
+RESTRICTIONS: No additional characters, no teleportation, no identity drift. Never change green eyes, white chest or four white paws. No clothing.",…
+S050,SC05,Đã mở từ đầu,147.0,150.0,3.0,Vằn thong thả bước vào từ lối bên.,Two Shot,kling-2.5-turbo,"REFERENCES: No approved reference images assigned.
+CHARACTER IDENTITY: Vằn: Smaller lean dark striped tabby cat, amber eyes, dark brown nose, no white paws, curious expression
+ENVIRONMENT: Vietnamese countryside garden, black iron gate with central circular opening and radial spokes, stone pillars, gravel path, warm afternoon sunlight
+SPATIAL CONTINUITY: Map stays inside the garden; Van begins outside. Hinge is left from outside, right in reverse. Open pedestrian passage beside the right pillar.
+PROPS: Cổng sắt đen: Black iron gate, central circular opening, radial metal spokes, left hinge when viewed from outside.
+STARTING POSE: Van enters through the side passage without touching the main gate
+FRAMING: Two Shot; 50mm lens; Cat eye level; Rule of thirds; focus on Character eyes.
+LIGHTING: Warm afternoon sunlight from screen left.
+STYLE: Photorealistic cinematic animal comedy, natural fur, realistic anatomy.
+LOCKS: Preserve anatomy, fur markings and screen direction (left-to-right). Never add white paws or white chest. Keep amber eyes and lean body.
+OUTPUT: Single cinematic frame, 16:9, 1080p. No captions, no watermark.","Preserve the supplied first frame's character identities, fur markings, setting and lighting.
+0.0–0.8s: Hold the established pose and eyeline.
+0.8–2.4s: Van enters through the side passage without touching the main gate.
+2.4–3.0s: Settle naturally; preserve screen direction.
+EXPRESSION: Playful tension; restrained comic timing.
+CAMERA: Static; Two Shot; maintain 50mm perspective.
+PHYSICS: Realistic weight, grounded paws, no body morphing; subtle background leaf movement.
+DIALOGUE (Vietnamese): Nó mở từ đầu mà.. Speaker: Vằn.
+END POSE: Stable composition suitable for the following cut.
+RESTRICTIONS: No additional characters, no teleportation, no identity drift. Never add white paws or white chest. Keep amber eyes and lean body.",Nó mở từ đầu mà.
+S051,SC06,Lời cảm ơn khó nói,150.0,153.0,3.0,"Mập cúi nhìn chân mình, giọng nhỏ đi.",Wide Shot,kling-2.5-turbo,"REFERENCES: No approved reference images assigned.
+CHARACTER IDENTITY: Mập: Large stocky brown and white tabby cat, green eyes, pink nose, white chest, four white paws, round face, natural realistic anatomy; Vằn: Smaller lean dark striped tabby cat, amber eyes, dark brown nose, no white paws, curious expression
+ENVIRONMENT: Vietnamese countryside garden, black iron gate with central circular opening and radial spokes, stone pillars, gravel path, warm afternoon sunlight
+SPATIAL CONTINUITY: Map stays inside the garden; Van begins outside. Hinge is left from outside, right in reverse. Open pedestrian passage beside the right pillar.
+PROPS: Cổng sắt đen: Black iron gate, central circular opening, radial metal spokes, left hinge when viewed from outside.
+STARTING POSE: Map sits beside Van and looks down at his white paws
+FRAMING: Wide Shot; 24mm lens; Cat eye level; Rule of thirds; focus on Character eyes.
+LIGHTING: Warm afternoon sunlight from screen left.
+STYLE: Photorealistic cinematic animal comedy, natural fur, realistic anatomy.
+LOCKS: Preserve anatomy, fur markings and screen direction (left-to-right). Never change green eyes, white chest or four white paws. No clothing.; Never add white paws or white chest. Keep amber eyes and lean body.
+OUTPUT: Single cinematic frame, 16:9, 1080p. No captions, no watermark.","Preserve the supplied first frame's character identities, fur markings, setting and lighting.
+0.0–0.8s: Hold the established pose and eyeline.
+0.8–2.4s: Map sits beside Van and looks down at his white paws.
+2.4–3.0s: Settle naturally; preserve screen direction.
+EXPRESSION: Playful tension; restrained comic timing.
+CAMERA: Slow Push In; Wide Shot; maintain 24mm perspective.
+PHYSICS: Realistic weight, grounded paws, no body morphing; subtle background leaf movement.
+DIALOGUE (Vietnamese): Dù sao thì… cảm ơn.. Speaker: Mập.
+END POSE: Stable composition suitable for the following cut.
+RESTRICTIONS: No additional characters, no teleportation, no identity drift. Never change green eyes, white chest or four white paws. No clothing.; Never add white paws or white chest. Keep amber eyes and lean body.",Dù sao thì… cảm ơn.
+S052,SC06,Một cái chạm vai,153.0,156.0,3.0,"Vằn chạm vai Mập, không trêu thêm.",Close-Up,kling-2.5-turbo,"REFERENCES: No approved reference images assigned.
+CHARACTER IDENTITY: Mập: Large stocky brown and white tabby cat, green eyes, pink nose, white chest, four white paws, round face, natural realistic anatomy; Vằn: Smaller lean dark striped tabby cat, amber eyes, dark brown nose, no white paws, curious expression
+ENVIRONMENT: Vietnamese countryside garden, black iron gate with central circular opening and radial spokes, stone pillars, gravel path, warm afternoon sunlight
+SPATIAL CONTINUITY: Map stays inside the garden; Van begins outside. Hinge is left from outside, right in reverse. Open pedestrian passage beside the right pillar.
+PROPS: Cổng sắt đen: Black iron gate, central circular opening, radial metal spokes, left hinge when viewed from outside.
+STARTING POSE: Van gently bumps shoulders with Map, both facing the garden
+FRAMING: Close-Up; 85mm lens; Cat eye level; Rule of thirds; focus on Character eyes.
+LIGHTING: Warm afternoon sunlight from screen left.
+STYLE: Photorealistic cinematic animal comedy, natural fur, realistic anatomy.
+LOCKS: Preserve anatomy, fur markings and screen direction (left-to-right). Never change green eyes, white chest or four white paws. No clothing.; Never add white paws or white chest. Keep amber eyes and lean body.
+OUTPUT: Single cinematic frame, 16:9, 1080p. No captions, no watermark.","Preserve the supplied first frame's character identities, fur markings, setting and lighting.
+0.0–0.8s: Hold the established pose and eyeline.
+0.8–2.4s: Van gently bumps shoulders with Map, both facing the garden.
+2.4–3.0s: Settle naturally; preserve screen direction.
+EXPRESSION: Playful tension; restrained comic timing.
+CAMERA: Static; Close-Up; maintain 85mm perspective.
+PHYSICS: Realistic weight, grounded paws, no body morphing; subtle background leaf movement.
+DIALOGUE (Vietnamese): Bạn bè mà.. Speaker: Vằn.
+END POSE: Stable composition suitable for the following cut.
+RESTRICTIONS: No additional characters, no teleportation, no identity drift. Never change green eyes, white chest or four white paws. No clothing.; Never add white paws or white chest. Keep amber eyes and lean body.",Bạn bè mà.
+S053,SC06,Nắng cuối chiều,156.0,159.0,3.0,Nắng rải vàng trên hai bóng mèo đi cạnh nhau.,Insert Shot,kling-2.5-turbo,"REFERENCES: No approved reference images assigned.
+CHARACTER IDENTITY: Mập: Large stocky brown and white tabby cat, green eyes, pink nose, white chest, four white paws, round face, natural realistic anatomy; Vằn: Smaller lean dark striped tabby cat, amber eyes, dark brown nose, no white paws, curious expression
+ENVIRONMENT: Vietnamese countryside garden, black iron gate with central circular opening and radial spokes, stone pillars, gravel path, warm afternoon sunlight
+SPATIAL CONTINUITY: Map stays inside the garden; Van begins outside. Hinge is left from outside, right in reverse. Open pedestrian passage beside the right pillar.
+PROPS: Cổng sắt đen: Black iron gate, central circular opening, radial metal spokes, left hinge when viewed from outside.
+STARTING POSE: Wide garden view with both cats walking toward the stone pillar
+FRAMING: Insert Shot; 50mm lens; Cat eye level; Rule of thirds; focus on Character eyes.
+LIGHTING: Warm afternoon sunlight from screen left.
+STYLE: Photorealistic cinematic animal comedy, natural fur, realistic anatomy.
+LOCKS: Preserve anatomy, fur markings and screen direction (left-to-right). Never change green eyes, white chest or four white paws. No clothing.; Never add white paws or white chest. Keep amber eyes and lean body.
+OUTPUT: Single cinematic frame, 16:9, 1080p. No captions, no watermark.","Preserve the supplied first frame's character identities, fur markings, setting and lighting.
+0.0–0.8s: Hold the established pose and eyeline.
+0.8–2.4s: Wide garden view with both cats walking toward the stone pillar.
+2.4–3.0s: Settle naturally; preserve screen direction.
+EXPRESSION: Playful tension; restrained comic timing.
+CAMERA: Static; Insert Shot; maintain 50mm perspective.
+PHYSICS: Realistic weight, grounded paws, no body morphing; subtle background leaf movement.
+DIALOGUE (Vietnamese): None. Speaker: None.
+END POSE: Stable composition suitable for the following cut.
+RESTRICTIONS: No additional characters, no teleportation, no identity drift. Never change green eyes, white chest or four white paws. No clothing.; Never add white paws or white chest. Keep amber eyes and lean body.",
+S054,SC06,Chiếc bát thật,159.0,162.0,3.0,Trong bát bên trụ có một miếng bánh thưởng.,Medium Shot,kling-2.5-turbo,"REFERENCES: No approved reference images assigned.
+CHARACTER IDENTITY: No characters specified.
+ENVIRONMENT: Vietnamese countryside garden, black iron gate with central circular opening and radial spokes, stone pillars, gravel path, warm afternoon sunlight
+SPATIAL CONTINUITY: Map stays inside the garden; Van begins outside. Hinge is left from outside, right in reverse. Open pedestrian passage beside the right pillar.
+PROPS: Cổng sắt đen: Black iron gate, central circular opening, radial metal spokes, left hinge when viewed from outside.
+STARTING POSE: Insert of the blue bowl beside the pillar containing a small cat treat
+FRAMING: Medium Shot; 50mm lens; Cat eye level; Rule of thirds; focus on Character eyes.
+LIGHTING: Warm afternoon sunlight from screen left.
+STYLE: Photorealistic cinematic animal comedy, natural fur, realistic anatomy.
+LOCKS: Preserve anatomy, fur markings and screen direction (left-to-right). 
+OUTPUT: Single cinematic frame, 16:9, 1080p. No captions, no watermark.","Preserve the supplied first frame's character identities, fur markings, setting and lighting.
+0.0–0.8s: Hold the established pose and eyeline.
+0.8–2.4s: Insert of the blue bowl beside the pillar containing a small cat treat.
+2.4–3.0s: Settle naturally; preserve screen direction.
+EXPRESSION: Playful tension; restrained comic timing.
+CAMERA: Static; Medium Shot; maintain 50mm perspective.
+PHYSICS: Realistic weight, grounded paws, no body morphing; subtle background leaf movement.
+DIALOGUE (Vietnamese): None. Speaker: None.
+END POSE: Stable composition suitable for the following cut.
+RESTRICTIONS: No additional characters, no teleportation, no identity drift.",
+S055,SC06,Nhường bạn,162.0,165.0,3.0,Mập đẩy bát về phía Vằn như trả công.,Two Shot,kling-2.5-turbo,"REFERENCES: No approved reference images assigned.
+CHARACTER IDENTITY: Mập: Large stocky brown and white tabby cat, green eyes, pink nose, white chest, four white paws, round face, natural realistic anatomy; Vằn: Smaller lean dark striped tabby cat, amber eyes, dark brown nose, no white paws, curious expression
+ENVIRONMENT: Vietnamese countryside garden, black iron gate with central circular opening and radial spokes, stone pillars, gravel path, warm afternoon sunlight
+SPATIAL CONTINUITY: Map stays inside the garden; Van begins outside. Hinge is left from outside, right in reverse. Open pedestrian passage beside the right pillar.
+PROPS: Cổng sắt đen: Black iron gate, central circular opening, radial metal spokes, left hinge when viewed from outside.
+STARTING POSE: Map nudges the bowl toward Van with one white paw
+FRAMING: Two Shot; 50mm lens; Cat eye level; Rule of thirds; focus on Character eyes.
+LIGHTING: Warm afternoon sunlight from screen left.
+STYLE: Photorealistic cinematic animal comedy, natural fur, realistic anatomy.
+LOCKS: Preserve anatomy, fur markings and screen direction (left-to-right). Never change green eyes, white chest or four white paws. No clothing.; Never add white paws or white chest. Keep amber eyes and lean body.
+OUTPUT: Single cinematic frame, 16:9, 1080p. No captions, no watermark.","Preserve the supplied first frame's character identities, fur markings, setting and lighting.
+0.0–0.8s: Hold the established pose and eyeline.
+0.8–2.4s: Map nudges the bowl toward Van with one white paw.
+2.4–3.0s: Settle naturally; preserve screen direction.
+EXPRESSION: Playful tension; restrained comic timing.
+CAMERA: Static; Two Shot; maintain 50mm perspective.
+PHYSICS: Realistic weight, grounded paws, no body morphing; subtle background leaf movement.
+DIALOGUE (Vietnamese): Phí chuyên gia.. Speaker: Mập.
+END POSE: Stable composition suitable for the following cut.
+RESTRICTIONS: No additional characters, no teleportation, no identity drift. Never change green eyes, white chest or four white paws. No clothing.; Never add white paws or white chest. Keep amber eyes and lean body.",Phí chuyên gia.
+S056,SC06,Bướm ở phía kia,165.0,168.0,3.0,Con bướm vàng lại bay qua vòng tròn.,Wide Shot,kling-2.5-turbo,"REFERENCES: No approved reference images assigned.
+CHARACTER IDENTITY: No characters specified.
+ENVIRONMENT: Vietnamese countryside garden, black iron gate with central circular opening and radial spokes, stone pillars, gravel path, warm afternoon sunlight
+SPATIAL CONTINUITY: Map stays inside the garden; Van begins outside. Hinge is left from outside, right in reverse. Open pedestrian passage beside the right pillar.
+PROPS: Cổng sắt đen: Black iron gate, central circular opening, radial metal spokes, left hinge when viewed from outside.
+STARTING POSE: The yellow butterfly flutters through the gate's central opening again
+FRAMING: Wide Shot; 24mm lens; Cat eye level; Rule of thirds; focus on Character eyes.
+LIGHTING: Warm afternoon sunlight from screen left.
+STYLE: Photorealistic cinematic animal comedy, natural fur, realistic anatomy.
+LOCKS: Preserve anatomy, fur markings and screen direction (left-to-right). 
+OUTPUT: Single cinematic frame, 16:9, 1080p. No captions, no watermark.","Preserve the supplied first frame's character identities, fur markings, setting and lighting.
+0.0–0.8s: Hold the established pose and eyeline.
+0.8–2.4s: The yellow butterfly flutters through the gate's central opening again.
+2.4–3.0s: Settle naturally; preserve screen direction.
+EXPRESSION: Playful tension; restrained comic timing.
+CAMERA: Static; Wide Shot; maintain 24mm perspective.
+PHYSICS: Realistic weight, grounded paws, no body morphing; subtle background leaf movement.
+DIALOGUE (Vietnamese): None. Speaker: None.
+END POSE: Stable composition suitable for the following cut.
+RESTRICTIONS: No additional characters, no teleportation, no identity drift.",
+S057,SC06,Bản năng thắng thế,168.0,171.0,3.0,"Tai Mập xoay theo bướm, chân bắt đầu nhấc.",Close-Up,kling-2.5-turbo,"REFERENCES: No approved reference images assigned.
+CHARACTER IDENTITY: Mập: Large stocky brown and white tabby cat, green eyes, pink nose, white chest, four white paws, round face, natural realistic anatomy
+ENVIRONMENT: Vietnamese countryside garden, black iron gate with central circular opening and radial spokes, stone pillars, gravel path, warm afternoon sunlight
+SPATIAL CONTINUITY: Map stays inside the garden; Van begins outside. Hinge is left from outside, right in reverse. Open pedestrian passage beside the right pillar.
+PROPS: Cổng sắt đen: Black iron gate, central circular opening, radial metal spokes, left hinge when viewed from outside.
+STARTING POSE: Map swivels both ears and turns toward the moving butterfly
+FRAMING: Close-Up; 85mm lens; Cat eye level; Rule of thirds; focus on Character eyes.
+LIGHTING: Warm afternoon sunlight from screen left.
+STYLE: Photorealistic cinematic animal comedy, natural fur, realistic anatomy.
+LOCKS: Preserve anatomy, fur markings and screen direction (left-to-right). Never change green eyes, white chest or four white paws. No clothing.
+OUTPUT: Single cinematic frame, 16:9, 1080p. No captions, no watermark.","Preserve the supplied first frame's character identities, fur markings, setting and lighting.
+0.0–0.8s: Hold the established pose and eyeline.
+0.8–2.4s: Map swivels both ears and turns toward the moving butterfly.
+2.4–3.0s: Settle naturally; preserve screen direction.
+EXPRESSION: Playful tension; restrained comic timing.
+CAMERA: Static; Close-Up; maintain 85mm perspective.
+PHYSICS: Realistic weight, grounded paws, no body morphing; subtle background leaf movement.
+DIALOGUE (Vietnamese): Chỉ nhìn một chút…. Speaker: Mập.
+END POSE: Stable composition suitable for the following cut.
+RESTRICTIONS: No additional characters, no teleportation, no identity drift. Never change green eyes, white chest or four white paws. No clothing.",Chỉ nhìn một chút…
+S058,SC06,Lời cảnh báo muộn,171.0,174.0,3.0,"Vằn ngẩng đầu khỏi bát, nhận ra quá muộn.",Insert Shot,kling-2.5-turbo,"REFERENCES: No approved reference images assigned.
+CHARACTER IDENTITY: Vằn: Smaller lean dark striped tabby cat, amber eyes, dark brown nose, no white paws, curious expression
+ENVIRONMENT: Vietnamese countryside garden, black iron gate with central circular opening and radial spokes, stone pillars, gravel path, warm afternoon sunlight
+SPATIAL CONTINUITY: Map stays inside the garden; Van begins outside. Hinge is left from outside, right in reverse. Open pedestrian passage beside the right pillar.
+PROPS: Cổng sắt đen: Black iron gate, central circular opening, radial metal spokes, left hinge when viewed from outside.
+STARTING POSE: Van lifts his head from the bowl, eyes widening in recognition
+FRAMING: Insert Shot; 50mm lens; Cat eye level; Rule of thirds; focus on Character eyes.
+LIGHTING: Warm afternoon sunlight from screen left.
+STYLE: Photorealistic cinematic animal comedy, natural fur, realistic anatomy.
+LOCKS: Preserve anatomy, fur markings and screen direction (left-to-right). Never add white paws or white chest. Keep amber eyes and lean body.
+OUTPUT: Single cinematic frame, 16:9, 1080p. No captions, no watermark.","Preserve the supplied first frame's character identities, fur markings, setting and lighting.
+0.0–0.8s: Hold the established pose and eyeline.
+0.8–2.4s: Van lifts his head from the bowl, eyes widening in recognition.
+2.4–3.0s: Settle naturally; preserve screen direction.
+EXPRESSION: Playful tension; restrained comic timing.
+CAMERA: Slow Push In; Insert Shot; maintain 50mm perspective.
+PHYSICS: Realistic weight, grounded paws, no body morphing; subtle background leaf movement.
+DIALOGUE (Vietnamese): Mập, đừng—. Speaker: Vằn.
+END POSE: Stable composition suitable for the following cut.
+RESTRICTIONS: No additional characters, no teleportation, no identity drift. Never add white paws or white chest. Keep amber eyes and lean body.","Mập, đừng—"
+S059,SC06,Lại là cái đầu,174.0,177.0,3.0,"Mập lại thò đầu qua vòng, bốn chân trắng đứng khựng.",Medium Shot,kling-2.5-turbo,"REFERENCES: No approved reference images assigned.
+CHARACTER IDENTITY: Mập: Large stocky brown and white tabby cat, green eyes, pink nose, white chest, four white paws, round face, natural realistic anatomy
+ENVIRONMENT: Vietnamese countryside garden, black iron gate with central circular opening and radial spokes, stone pillars, gravel path, warm afternoon sunlight
+SPATIAL CONTINUITY: Map stays inside the garden; Van begins outside. Hinge is left from outside, right in reverse. Open pedestrian passage beside the right pillar.
+PROPS: Cổng sắt đen: Black iron gate, central circular opening, radial metal spokes, left hinge when viewed from outside.
+STARTING POSE: Map inserts his head gently into the same circle and stops, unharmed
+FRAMING: Medium Shot; 50mm lens; Cat eye level; Rule of thirds; focus on Character eyes.
+LIGHTING: Warm afternoon sunlight from screen left.
+STYLE: Photorealistic cinematic animal comedy, natural fur, realistic anatomy.
+LOCKS: Preserve anatomy, fur markings and screen direction (left-to-right). Never change green eyes, white chest or four white paws. No clothing.
+OUTPUT: Single cinematic frame, 16:9, 1080p. No captions, no watermark.","Preserve the supplied first frame's character identities, fur markings, setting and lighting.
+0.0–0.8s: Hold the established pose and eyeline.
+0.8–2.4s: Map inserts his head gently into the same circle and stops, unharmed.
+2.4–3.0s: Settle naturally; preserve screen direction.
+EXPRESSION: Playful tension; restrained comic timing.
+CAMERA: Static; Medium Shot; maintain 50mm perspective.
+PHYSICS: Realistic weight, grounded paws, no body morphing; subtle background leaf movement.
+DIALOGUE (Vietnamese): Ta đang kiểm tra lần cuối.. Speaker: Mập.
+END POSE: Stable composition suitable for the following cut.
+RESTRICTIONS: No additional characters, no teleportation, no identity drift. Never change green eyes, white chest or four white paws. No clothing.",Ta đang kiểm tra lần cuối.
+S060,SC06,Vòng lặp,177.0,180.0,3.0,Khung hình trở về như đầu phim. Vằn ngồi xuống thở dài.,Two Shot,kling-2.5-turbo,"REFERENCES: No approved reference images assigned.
+CHARACTER IDENTITY: Mập: Large stocky brown and white tabby cat, green eyes, pink nose, white chest, four white paws, round face, natural realistic anatomy; Vằn: Smaller lean dark striped tabby cat, amber eyes, dark brown nose, no white paws, curious expression
+ENVIRONMENT: Vietnamese countryside garden, black iron gate with central circular opening and radial spokes, stone pillars, gravel path, warm afternoon sunlight
+SPATIAL CONTINUITY: Map stays inside the garden; Van begins outside. Hinge is left from outside, right in reverse. Open pedestrian passage beside the right pillar.
+PROPS: Cổng sắt đen: Black iron gate, central circular opening, radial metal spokes, left hinge when viewed from outside.
+STARTING POSE: Return to the opening wide composition; Van sits beside the gate and sighs fondly
+FRAMING: Two Shot; 50mm lens; Cat eye level; Rule of thirds; focus on Character eyes.
+LIGHTING: Warm afternoon sunlight from screen left.
+STYLE: Photorealistic cinematic animal comedy, natural fur, realistic anatomy.
+LOCKS: Preserve anatomy, fur markings and screen direction (left-to-right). Never change green eyes, white chest or four white paws. No clothing.; Never add white paws or white chest. Keep amber eyes and lean body.
+OUTPUT: Single cinematic frame, 16:9, 1080p. No captions, no watermark.","Preserve the supplied first frame's character identities, fur markings, setting and lighting.
+0.0–0.8s: Hold the established pose and eyeline.
+0.8–2.4s: Return to the opening wide composition; Van sits beside the gate and sighs fondly.
+2.4–3.0s: Settle naturally; preserve screen direction.
+EXPRESSION: Playful tension; restrained comic timing.
+CAMERA: Static; Two Shot; maintain 50mm perspective.
+PHYSICS: Realistic weight, grounded paws, no body morphing; subtle background leaf movement.
+DIALOGUE (Vietnamese): Chuyên gia tăng phí nhé.. Speaker: Vằn.
+END POSE: Stable composition suitable for the following cut.
+RESTRICTIONS: No additional characters, no teleportation, no identity drift. Never change green eyes, white chest or four white paws. No clothing.; Never add white paws or white chest. Keep amber eyes and lean body.",Chuyên gia tăng phí nhé.

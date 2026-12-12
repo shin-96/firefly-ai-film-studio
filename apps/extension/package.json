@@ -1,0 +1,1 @@
+{"name":"@firefly/extension","version":"0.1.0","private":true,"type":"module","scripts":{"build":"tsc && node build.mjs","typecheck":"tsc --noEmit","test":"node --test tests/*.test.mjs"},"devDependencies":{"typescript":"^5.9.0","@types/chrome":"^0.1.30"}}

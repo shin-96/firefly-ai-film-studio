@@ -1,0 +1,248 @@
+{
+  "$defs": {
+    "ShotStatus": {
+      "enum": [
+        "draft",
+        "prompt_ready",
+        "waiting_for_image",
+        "generating_image",
+        "image_review",
+        "image_approved",
+        "waiting_for_video",
+        "generating_video",
+        "video_review",
+        "approved",
+        "rejected",
+        "failed",
+        "completed"
+      ],
+      "title": "ShotStatus",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "maxLength": 100,
+      "title": "Id",
+      "type": "string"
+    },
+    "scene_id": {
+      "default": "SC01",
+      "title": "Scene Id",
+      "type": "string"
+    },
+    "order": {
+      "default": 0,
+      "minimum": 0,
+      "title": "Order",
+      "type": "integer"
+    },
+    "title": {
+      "maxLength": 300,
+      "minLength": 1,
+      "title": "Title",
+      "type": "string"
+    },
+    "description": {
+      "default": "",
+      "maxLength": 20000,
+      "title": "Description",
+      "type": "string"
+    },
+    "duration": {
+      "default": 3,
+      "exclusiveMinimum": 0,
+      "maximum": 600,
+      "title": "Duration",
+      "type": "number"
+    },
+    "character_ids": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Character Ids",
+      "type": "array"
+    },
+    "environment_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Environment Id"
+    },
+    "prop_ids": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Prop Ids",
+      "type": "array"
+    },
+    "action": {
+      "default": "",
+      "title": "Action",
+      "type": "string"
+    },
+    "starting_pose": {
+      "default": "",
+      "title": "Starting Pose",
+      "type": "string"
+    },
+    "ending_pose": {
+      "default": "",
+      "title": "Ending Pose",
+      "type": "string"
+    },
+    "emotion": {
+      "default": "",
+      "title": "Emotion",
+      "type": "string"
+    },
+    "dialogue": {
+      "default": "",
+      "title": "Dialogue",
+      "type": "string"
+    },
+    "speaker": {
+      "default": "",
+      "title": "Speaker",
+      "type": "string"
+    },
+    "camera": {
+      "default": "Medium Shot",
+      "title": "Camera",
+      "type": "string"
+    },
+    "movement": {
+      "default": "Static",
+      "title": "Movement",
+      "type": "string"
+    },
+    "lens": {
+      "default": 50,
+      "maximum": 1200,
+      "minimum": 8,
+      "title": "Lens",
+      "type": "integer"
+    },
+    "camera_height": {
+      "default": "Cat eye level",
+      "title": "Camera Height",
+      "type": "string"
+    },
+    "focus": {
+      "default": "Character eyes",
+      "title": "Focus",
+      "type": "string"
+    },
+    "lighting": {
+      "default": "Warm afternoon sunlight from screen left",
+      "title": "Lighting",
+      "type": "string"
+    },
+    "composition": {
+      "default": "Rule of thirds",
+      "title": "Composition",
+      "type": "string"
+    },
+    "screen_direction": {
+      "default": "left-to-right",
+      "title": "Screen Direction",
+      "type": "string"
+    },
+    "image_prompt": {
+      "default": "",
+      "title": "Image Prompt",
+      "type": "string"
+    },
+    "video_prompt": {
+      "default": "",
+      "title": "Video Prompt",
+      "type": "string"
+    },
+    "model_id": {
+      "default": "kling-2.5-turbo",
+      "title": "Model Id",
+      "type": "string"
+    },
+    "resolution": {
+      "default": "1080p",
+      "title": "Resolution",
+      "type": "string"
+    },
+    "seed": {
+      "anyOf": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Seed"
+    },
+    "reference_ids": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Reference Ids",
+      "type": "array"
+    },
+    "first_frame_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "First Frame Id"
+    },
+    "last_frame_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Last Frame Id"
+    },
+    "asset_ids": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Asset Ids",
+      "type": "array"
+    },
+    "status": {
+      "$ref": "#/$defs/ShotStatus",
+      "default": "draft"
+    },
+    "notes": {
+      "default": "",
+      "title": "Notes",
+      "type": "string"
+    },
+    "needs_review": {
+      "default": false,
+      "title": "Needs Review",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "title"
+  ],
+  "title": "Shot",
+  "type": "object"
+}
