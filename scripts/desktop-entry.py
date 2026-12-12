@@ -1,4 +1,5 @@
 import multiprocessing
+import os
 import sys
 from pathlib import Path
 
@@ -14,4 +15,4 @@ if __name__ == "__main__":
     multiprocessing.freeze_support()
     from apps.api.main import app
 
-    uvicorn.run(app, host="127.0.0.1", port=8765, log_level="warning")
+    uvicorn.run(app, host="127.0.0.1", port=int(os.environ.get("FIREFLY_PORT", "8765")), log_level="warning")

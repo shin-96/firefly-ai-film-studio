@@ -84,7 +84,7 @@ test("manual generation stays pending and supports local image approval, rough c
   await page.goto("/");
   await expect(page.locator(".shot-card")).toHaveCount(60);
   await page
-    .getByRole("button", { name: "Chuẩn bị Firefly", exact: true })
+    .getByRole("button", { name: "Gửi sang Firefly", exact: true })
     .click();
   await page
     .getByRole("button", { name: "Hàng đợi", exact: false })

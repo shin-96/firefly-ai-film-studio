@@ -1,4 +1,5 @@
 import csv
+import hashlib
 import io
 import json
 import tempfile
@@ -116,7 +117,15 @@ def portable(project: Project):
             if not path.is_file():
                 raise ValueError(f"Missing asset: {asset.name}")
             name = f"media/{i + 1:04}_{asset.id}{path.suffix}"
-            archive.write(path, name)
+            digest = hashlib.sha256()
+            size = 0
+            with path.open("rb") as source, archive.open(name, "w") as target:
+                while chunk := source.read(1024 * 1024):
+                    digest.update(chunk)
+                    size += len(chunk)
+                    target.write(chunk)
+            if size != asset.size or digest.hexdigest() != asset.sha256:
+                raise ValueError(f"Tệp đã thay đổi. Kiểm tra lại trước khi sao lưu: {asset.name}")
             document["assets"][i]["path"] = name
             manifest.append({"asset_id": asset.id, "shot_id": asset.shot_id, "file": name})
         archive.writestr("project.json", json.dumps(document, ensure_ascii=False, indent=2))
@@ -158,6 +167,9 @@ def render(project: Project, output: Path, allow_upscale=False):
     audio_clips = [c for c in project.timeline if c.track != 0]
     if any(assets[c.asset_id].media_type != "audio" for c in audio_clips):
         raise ValueError("Các track bổ sung hiện chỉ hỗ trợ âm thanh. Xuất ZIP để giữ lớp video.")
+    visual_end = max(c.start + c.duration for c in clips)
+    if any(c.start + c.duration > visual_end + 1 / project.fps for c in audio_clips):
+        raise ValueError("Âm thanh vượt quá điểm kết thúc của track V1.")
     cursor = 0
     width, height = {"720p": (1280, 720), "1080p": (1920, 1080), "1440p": (2560, 1440), "4K": (3840, 2160)}[
         project.resolution
@@ -177,7 +189,7 @@ def render(project: Project, output: Path, allow_upscale=False):
             if asset.media_type not in {"video", "image"}:
                 raise ValueError("V1 chỉ hỗ trợ ảnh hoặc video")
             if not allow_upscale and (
-                asset.metadata.get("width", 0) < width or asset.metadata.get("height", 0) < height
+                asset.metadata.get("width", 0) < width and asset.metadata.get("height", 0) < height
             ):
                 raise ValueError(
                     "Độ phân giải nguồn thấp hơn đầu ra. Chọn đầu ra nhỏ hơn hoặc cho phép phóng to."

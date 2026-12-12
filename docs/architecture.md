@@ -15,8 +15,8 @@ The current flat domain-module layout deliberately avoids empty abstraction pack
 `packages/contracts` contains generated canonical Pydantic JSON schemas. Frontend
 transport types contain no provider, billing, import or prompt business logic.
 
-`apps/extension` is an MV3 side panel with no Adobe host permission, content scripts,
-cookie access or page manipulation. `apps/desktop` is an Electron host with isolated,
+`apps/extension` pairs a Manifest V3 side panel with the loopback API. With optional
+Firefly host access, the service worker runs a bundled form assistant in an isolated world on the selected generation page. `apps/desktop` is an Electron host with isolated,
 sandboxed web content. It starts a loopback Python sidecar and limits external URLs.
 
 ## Persistence and transactions

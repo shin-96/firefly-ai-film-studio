@@ -34,7 +34,7 @@ Docker, GPU or paid API key is required. See [installation](docs/installation.md
   compiler; Vietnamese script, dialogue and subtitles. Manual schema-validated AI Director.
 - Configurable model entitlements/pricing; unknown prices remain unknown. Persistent,
   idempotent manual queue with actual-credit bookkeeping and restart reconciliation.
-- Manifest V3 prompt assistant with expiring one-time pairing and read-only credentials.
+- Manifest V3 Firefly form assistant with one-time pairing, optional site access and confirmed local import. [Installation, capabilities and test results](docs/FIREFLY_INTEGRATION_STATUS.md).
 - Video playback, presentation-timestamp frame stepping, native-size PNG extraction,
   contact sheets and clearly labeled sampled quality heuristics. No cloud upload.
 - Non-destructive clip manifest, approved-media rough cut, clip trims/splits, SRT/VTT

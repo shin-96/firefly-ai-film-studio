@@ -4,8 +4,8 @@ Reviewed 2026-12-12. See linked primary sources in [research](research.md).
 
 | Surface | Implemented behavior | Limitation |
 |---|---|---|
-| Firefly consumer website | Prepare/copy prompts, open website, show model, import real results | No consumer API, DOM autofill or unattended generation is claimed |
-| Chrome MV3 | User pairs side panel; project/shot selection; copy image/video prompts | Read-only local metadata; no Adobe session access |
+| Firefly consumer website | Review a shot, fill supported visible controls, import a downloaded result | Creator verifies settings and generates on Adobe |
+| Chrome MV3 | Paired panel receives sends, inspects an authorized Firefly tab and acknowledges preparation | Panel must be open. See [tested coverage](FIREFLY_INTEGRATION_STATUS.md) |
 | Adobe image Services API | Explicit unavailable capability descriptor | Adapter and customer credentials not implemented/verified |
 | Adobe audio/video API | Separate explicit unavailable descriptor | No partner model or consumer-credit entitlement inferred |
 | ChatGPT/other chat subscription | Generate schema instruction, manually paste JSON | Subscription is not an API key |

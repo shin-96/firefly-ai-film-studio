@@ -1,12 +1,15 @@
 const { app, BrowserWindow, shell, dialog } = require("electron");
 const { spawn } = require("node:child_process");
 const path = require("node:path");
+const { randomUUID } = require("node:crypto");
+const instance = randomUUID();
 let backend = null;
 async function ready(url) {
   for (let i = 0; i < 100; i++) {
+    if (backend.exitCode !== null) throw new Error("Backend đã dừng. Kiểm tra cổng 8765 hoặc nhật ký khởi động.");
     try {
       const r = await fetch(`${url}/api/health`);
-      if (r.ok) return;
+      if (r.ok && (await r.json()).instance === instance) return;
     } catch {}
     await new Promise((r) => setTimeout(r, 200));
   }
@@ -35,6 +38,8 @@ app.whenReady().then(async () => {
     cwd: app.isPackaged ? process.resourcesPath : root,
     env: {
       ...process.env,
+      FIREFLY_INSTANCE: instance,
+      FIREFLY_PORT: "8765",
       FIREFLY_DATA_DIR: path.join(app.getPath("userData"), "data"),
     },
     windowsHide: true,

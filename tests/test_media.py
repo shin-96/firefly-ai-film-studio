@@ -53,7 +53,11 @@ def test_quality_is_bounded_and_labeled(video):
     assert all(s["brightness"] >= 0 for s in result["samples"])
 
 
-def test_real_render_and_upscale_guard(video, tmp_path):
+def test_real_render_and_upscale_guard(video, tmp_path, monkeypatch):
+    import tempfile
+    scratch = tmp_path / "Cảnh của O'Brien"
+    scratch.mkdir()
+    monkeypatch.setattr(tempfile, "tempdir", str(scratch))
     p = Project(name="Render test", resolution="720p", fps=24)
     asset = media.ingest(video.read_bytes(), "source.mp4", p.id)
     p.assets = [asset]

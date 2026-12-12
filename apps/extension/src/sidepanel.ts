@@ -1,3 +1,4 @@
+import { mountAssistant } from "./assistant.js";
 import { validateProjects } from "./validation.js";
 const root = document.getElementById("app")!;
 const apiRoot = "http://127.0.0.1:8765/api";
@@ -32,6 +33,7 @@ function message(text: string) {
 async function request(path: string, body?: object) {
   const r = await fetch(`${apiRoot}${path}`, {
     method: body ? "POST" : "GET",
+    signal: AbortSignal.timeout(8000),
     headers: {
       Authorization: `Bearer ${token}`,
       "Content-Type": "application/json",
@@ -65,6 +67,9 @@ function render() {
   element("p", "Trợ lý prompt · Không tự tạo nội dung");
   const status = element("p");
   status.id = "status";
+  const diagnostic = element("a", "Chẩn đoán kết nối Firefly");
+  diagnostic.href = chrome.runtime.getURL("diagnostics.html");
+  diagnostic.target = "_blank";
   if (!token) {
     element("label", "Mã ghép đôi (Cài đặt studio → Tạo mã)");
     const input = element("input");
@@ -86,6 +91,7 @@ function render() {
     };
     return;
   }
+  mountAssistant(root, request);
   const select = element("select");
   projects.forEach((p, i) => {
     const o = document.createElement("option");
@@ -191,9 +197,19 @@ function render() {
   refresh.onclick = () => load().catch((e) => message(String(e)));
   const clear = element("button", "Ngắt ghép đôi trên trình duyệt");
   clear.onclick = async () => {
+    let error = "";
+    try {
+      await request("/extension/unpair", {});
+    } catch (e) {
+      error =
+        "Nếu Studio đang tắt, dùng Thu hồi kết nối khi mở lại. " + String(e);
+    }
     token = "";
-    await chrome.storage.session.remove("token");
+    projects = [];
+    selection = 0;
+    await chrome.storage.session.remove(["token", "lastOpened"]);
     render();
+    if (error) message(error);
   };
   element(
     "small",

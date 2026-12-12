@@ -1,7 +1,12 @@
 {
- "manifest_version":3,"name":"Firefly Studio · Prompt Assistant","version":"0.1.0",
- "description":"Ghép đôi studio cục bộ, chọn phân cảnh và sao chép prompt. Không truy cập tài khoản Adobe.",
- "permissions":["sidePanel","storage"],"host_permissions":["http://127.0.0.1:8765/*"],
- "action":{"default_title":"Mở Firefly Studio Assistant"},
- "side_panel":{"default_path":"sidepanel.html"},"background":{"service_worker":"background.js","type":"module"}
+  "manifest_version": 3,
+  "name": "Firefly Studio · Prompt Assistant",
+  "version": "0.1.0",
+  "description": "Chuẩn bị phân cảnh trên biểu mẫu Firefly khi bạn cho phép. Xem lại trên Firefly trước khi tạo.",
+  "permissions": ["sidePanel", "storage", "scripting"],
+  "optional_host_permissions": ["https://firefly.adobe.com/*"],
+  "host_permissions": ["http://127.0.0.1:8765/*"],
+  "action": { "default_title": "Mở Firefly Studio Assistant" },
+  "side_panel": { "default_path": "sidepanel.html" },
+  "background": { "service_worker": "background.js", "type": "module" }
 }

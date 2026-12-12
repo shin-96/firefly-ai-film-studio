@@ -3,7 +3,6 @@ import {
   Copy,
   Lock,
   ImagePlus,
-  ExternalLink,
   Check,
   ChevronDown,
   Clapperboard,
@@ -11,7 +10,7 @@ import {
   ScanLine,
 } from "lucide-react";
 import { PromptHistory } from "./PromptHistory";
-import { api } from "../api";
+import { FireflySend } from "./FireflySend";
 import { useStudio, useT } from "../store";
 import { useCameraLabel } from "../cameraLabels";
 import type { Model, ProjectState } from "../types";
@@ -23,12 +22,14 @@ export function Inspector({
   run,
   importMedia,
   generationKind,
+  showTransfer = true,
 }: {
   models: Model[];
   cameras: { shots: string[]; movements: string[]; lenses: number[] };
   run: (work: () => Promise<any>) => Promise<void>;
   importMedia: () => void;
   generationKind: "image" | "video";
+  showTransfer?: boolean;
 }) {
   const p = useStudio((s) => s.project)!,
     selected = useStudio((s) => s.selected),
@@ -52,7 +53,13 @@ export function Inspector({
     );
   const patch = (value: Parameters<typeof editShot>[1]) =>
     editShot(shot.id, value);
-  const latestVisual = p.assets.filter(a=>shot.asset_ids.includes(a.id) && ["image","video"].includes(a.media_type)).at(-1);
+  const latestVisual = p.assets
+    .filter(
+      (a) =>
+        shot.asset_ids.includes(a.id) &&
+        ["image", "video"].includes(a.media_type),
+    )
+    .at(-1);
   const approve = () => {
     if (!latestVisual) {
       window.alert(
@@ -67,8 +74,7 @@ export function Inspector({
       const s = p.shots.find((s) => s.id === shot.id)!;
       s.status = "approved";
       s.needs_review = false;
-      for (const a of p.assets)
-        if (a.id===latestVisual.id) a.approved = true;
+      for (const a of p.assets) if (a.id === latestVisual.id) a.approved = true;
     });
   };
   return (
@@ -144,7 +150,23 @@ export function Inspector({
                   onChange={(e) => patch({ status: e.target.value })}
                 >
                   {Object.entries(statusLabels).map(([key, label]) => (
-                    <option key={key} value={key} disabled={["approved","completed","image_approved"].includes(key) && !p.assets.some(a=>shot.asset_ids.includes(a.id)&&a.approved&&(key==="image_approved"?a.media_type==="image":["image","video"].includes(a.media_type)))}>
+                    <option
+                      key={key}
+                      value={key}
+                      disabled={
+                        ["approved", "completed", "image_approved"].includes(
+                          key,
+                        ) &&
+                        !p.assets.some(
+                          (a) =>
+                            shot.asset_ids.includes(a.id) &&
+                            a.approved &&
+                            (key === "image_approved"
+                              ? a.media_type === "image"
+                              : ["image", "video"].includes(a.media_type)),
+                        )
+                      }
+                    >
                       {t(...label)}
                     </option>
                   ))}
@@ -448,27 +470,28 @@ export function Inspector({
         )}
       </div>
       <div className="inspector-footer">
-        <Button onClick={approve} disabled={!latestVisual} title={latestVisual?.name || t("Nhập ảnh hoặc video trước khi duyệt","Import an image or video before approval")}>
+        <Button
+          onClick={approve}
+          disabled={!latestVisual}
+          title={
+            latestVisual?.name ||
+            t(
+              "Nhập ảnh hoặc video trước khi duyệt",
+              "Import an image or video before approval",
+            )
+          }
+        >
           <Check size={14} />
           {t("Duyệt kết quả", "Approve result")}
         </Button>
-        <Button
-          variant="default"
-          onClick={() =>
-            run(async () => {
-              await api(`/projects/${p.id}/queue`, {
-                method: "POST",
-                body: JSON.stringify({
-                  shot_ids: [shot.id],
-                  kind: generationKind,
-                }),
-              });
-            })
-          }
-        >
-          <ExternalLink size={13} />
-          {t("Chuẩn bị Firefly", "Prepare Firefly")}
-        </Button>
+        {showTransfer && (
+          <FireflySend
+            projectId={p.id}
+            shot={shot}
+            kind={generationKind}
+            run={run}
+          />
+        )}
       </div>
     </aside>
   );

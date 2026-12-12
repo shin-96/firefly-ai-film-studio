@@ -26,10 +26,10 @@ Tài sản đã duyệt không bị ghi đè; nhập tệp mới để tạo phi
 
 1. Cài đặt → chọn mô hình, xác nhận có trong tài khoản, nhập giá hoặc ưu đãi có ngày hết hạn.
 2. Tổng quan → Biên dịch prompt toàn bộ sau khi chỉnh bible và camera.
-3. Tạo ảnh/Tạo video → chọn shot, kiểm tra prompt, sao chép và mở Firefly.
-4. Tự chọn mô hình/cài đặt/ảnh tham chiếu trên Firefly rồi thực hiện tạo.
-5. Tải kết quả về máy, chọn đúng shot trong studio rồi nhập media.
-6. Trong Hàng đợi, gắn tài sản đúng loại và nhập credit thực tế. Sau đó kiểm tra và duyệt.
+3. Chọn phân cảnh và bấm **Gửi sang Firefly**. Mở bảng tiện ích Chrome đã ghép đôi.
+4. Kiểm tra mô hình, prompt và credit dự kiến. Cho phép điền, kiểm tra lại trên Firefly, tải ảnh tham chiếu nếu cần rồi tự bấm Tạo.
+5. Tải kết quả về máy. Trong **Hàng đợi**, chọn **Nhập kết quả Firefly** trên đúng lượt, kiểm tra ảnh thu nhỏ và mã phân cảnh.
+6. Nhập credit thực tế nếu biết, xác nhận rồi duyệt. Có thể chọn tệp từ thư mục nhận trong Thư viện. [Hướng dẫn kết nối](FIREFLY_INTEGRATION_STATUS.md).
 
 Giá chưa biết hiển thị dấu hỏi, không được hiểu là miễn phí. Studio không tự gửi
 yêu cầu tạo đến Adobe. Hủy tác vụ trong studio không hủy công việc trên Firefly.

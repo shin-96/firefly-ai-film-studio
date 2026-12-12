@@ -1,6 +1,7 @@
 from datetime import date
 
 from backend.database import get_setting
+from backend.prompt_engine import reference_ids_for
 from backend.schemas import Model, Project, Shot
 
 MODEL_NAMES = {
@@ -77,16 +78,25 @@ def project_cost(project: Project):
         stages = {}
         for kind, model_id in (("image", shot.image_model_id), ("video", shot.model_id)):
             model = models.get(model_id)
-            credits = generation_estimate(model, shot.duration)["credits"] if model and model.kind == kind else None
+            credits = (
+                generation_estimate(model, shot.duration)["credits"] if model and model.kind == kind else None
+            )
             stages[kind] = {"model_id": model_id, "credits": credits}
             if credits is not None:
                 known += credits
         complete = all(stage["credits"] is not None for stage in stages.values())
-        items.append({"shot_id":shot.id,"scene_id":shot.scene_id,"model_id":shot.model_id,**stages,
-                      "credits":round(sum(v["credits"] for v in stages.values()),3) if complete else None})
+        items.append(
+            {
+                "shot_id": shot.id,
+                "scene_id": shot.scene_id,
+                "model_id": shot.model_id,
+                **stages,
+                "credits": round(sum(v["credits"] for v in stages.values()), 3) if complete else None,
+            }
+        )
     return {
         "items": items,
-        "known_estimate": round(known,3),
+        "known_estimate": round(known, 3),
         "unknown_shots": sum(i["credits"] is None for i in items),
         "actual": project.actual_credits,
         "remaining": project.budget - project.actual_credits,
@@ -105,6 +115,7 @@ class ManualProvider:
         "validateGenerationRequest": True,
         "prepareImageGeneration": True,
         "prepareVideoGeneration": True,
+        "sendToPairedExtension": True,
         "submitGeneration": False,
         "getGenerationStatus": False,
         "cancelGeneration": False,
@@ -127,6 +138,14 @@ class ManualProvider:
             errors.append("Độ phân giải chưa được xác nhận cho mô hình này.")
         if project.aspect_ratio not in model.aspect_ratios:
             errors.append("Tỉ lệ khung hình chưa được xác nhận.")
+        if len(reference_ids_for(project, shot)) > model.max_references:
+            errors.append("Số ảnh tham chiếu vượt cấu hình của mô hình.")
+        if shot.seed is not None and not model.seed:
+            errors.append("Mô hình chưa xác nhận hỗ trợ seed.")
+        if kind == "video" and (
+            (shot.first_frame_id and not model.first_frame) or (shot.last_frame_id and not model.last_frame)
+        ):
+            errors.append("Mô hình chưa xác nhận hỗ trợ khung đầu/cuối đã chọn.")
         return errors
 
     def unsupported(self, operation):

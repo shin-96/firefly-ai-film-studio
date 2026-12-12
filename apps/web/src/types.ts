@@ -141,6 +141,15 @@ export interface Model {
   documentation_url: string;
 }
 export interface Task {
+  browser_prepared_at?: number;
+  candidate_asset_id?: string;
+  settings?: {
+    resolution: string;
+    aspect_ratio: string;
+    duration?: number;
+    seed: number | null;
+    references: string[];
+  };
   priority?: number;
   dependencies?: string[];
   version?: number;

@@ -1,7 +1,7 @@
 from copy import deepcopy
 
 from fastapi import HTTPException
-from sqlalchemy import select, update
+from sqlalchemy import func, select, update
 
 from backend.database import ProjectRecord, Session, TaskRecord, Version, now
 from backend.schemas import Project, uid
@@ -75,7 +75,6 @@ def save_project(project: Project, revision: int):
             .limit(1)
         ):
             raise HTTPException(409, "Kết thúc tác vụ đang chờ trước khi bỏ phân cảnh liên quan.")
-        validate_media_links(project)
         changed = {
             c.id
             for c in project.characters
@@ -103,6 +102,7 @@ def save_project(project: Project, revision: int):
                 raise HTTPException(
                     409, "Không được ghi đè hoặc xóa tài sản đã duyệt. Hãy tạo phiên bản mới."
                 )
+        validate_media_links(project)
         db.add(Version(id=uid(), project_id=project.id, revision=revision, document=deepcopy(row.document)))
         result = db.execute(
             update(ProjectRecord)
@@ -121,17 +121,23 @@ def save_project(project: Project, revision: int):
 
 def list_projects():
     with Session() as db:
+        summaries = select(
+            ProjectRecord.id, ProjectRecord.name, ProjectRecord.revision, ProjectRecord.updated_at,
+            func.json_extract(ProjectRecord.document, "$.description").label("description"),
+            func.json_extract(ProjectRecord.document, "$.archived").label("archived"),
+            func.json_array_length(ProjectRecord.document, "$.shots").label("shots"),
+        ).order_by(ProjectRecord.updated_at.desc())
         return [
             {
                 "id": p.id,
                 "name": p.name,
                 "revision": p.revision,
                 "updated_at": p.updated_at.isoformat(),
-                "description": p.document.get("description", ""),
-                "archived": p.document.get("archived", False),
-                "shots": len(p.document.get("shots", [])),
+                "description": p.description or "",
+                "archived": bool(p.archived),
+                "shots": p.shots or 0,
             }
-            for p in db.scalars(select(ProjectRecord).order_by(ProjectRecord.updated_at.desc()))
+            for p in db.execute(summaries)
         ]
 
 

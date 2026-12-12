@@ -38,6 +38,7 @@ import { ReferenceBoard } from "./ReferenceBoard";
 import { DownloadInbox } from "./DownloadInbox";
 import { Handoffs } from "./Handoffs";
 import { CreditReport } from "./ModelPlanner";
+import { FireflyThumbnail } from "./FireflyThumbnail";
 import { AssetPreview } from "./MediaPreview";
 import { newShot, ShotTimeline } from "./Storyboard";
 
@@ -828,7 +829,7 @@ export function Queue({
     [filter, setFilter] = useState(""),
     [result, setResult] = useState<Task | null>(null),
     [asset, setAsset] = useState(""),
-    [credits, setCredits] = useState(0);
+    [credits, setCredits] = useState("");
   const labels: Record<string, string> = {
     waiting_for_approval: t("Chờ xác nhận", "Waiting for approval"),
     waiting_for_provider: t(
@@ -907,6 +908,22 @@ export function Queue({
                       ` · v${task.version || 1}`}
                   </small>
                   <span>{labels[task.status] || task.status}</span>
+                  {task.browser_prepared_at && (
+                    <small>
+                      {t(
+                        "Đã điền prompt trên Firefly · chờ kết quả",
+                        "Prompt filled in Firefly · awaiting result",
+                      )}
+                    </small>
+                  )}
+                  {task.settings && (
+                    <small>
+                      {task.settings.aspect_ratio} · {task.settings.resolution}
+                      {task.settings.duration
+                        ? ` · ${task.settings.duration}s`
+                        : ""}
+                    </small>
+                  )}
                   {task.error && <p className="error">{task.error}</p>}
                   {task.warnings?.map((w, i) => (
                     <small key={i} className="warning-text">
@@ -1034,11 +1051,12 @@ export function Queue({
                           variant="default"
                           onClick={() => {
                             setResult(task);
-                            setAsset("");
+                            setCredits("");
+                            setAsset(p.assets.some(a=>a.id===task.candidate_asset_id) ? task.candidate_asset_id! : "");
                           }}
                         >
                           <Check size={14} />
-                          {t("Gắn kết quả", "Attach result")}
+                          {t("Nhập kết quả Firefly", "Import Firefly result")}
                         </Button>
                       </>
                     )}
@@ -1050,8 +1068,47 @@ export function Queue({
       <Modal
         open={!!result}
         onOpenChange={(v) => !v && setResult(null)}
-        title={t("Xác nhận kết quả thực tế", "Confirm an actual result")}
+        title={
+          t("Xác nhận kết quả thực tế", "Confirm an actual result") +
+          " · " +
+          (result?.shot_id || "") +
+          " · " +
+          (result?.title || "")
+        }
       >
+        {result && (
+          <Field
+            label={t(
+              "Chọn tệp Firefly đã tải cho phân cảnh này",
+              "Choose a Firefly download for this shot",
+            )}
+          >
+            <input
+              type="file"
+              accept={
+                result.kind === "image"
+                  ? ".png,.jpg,.jpeg,.webp"
+                  : ".mp4,.mov,.mkv,.webm"
+              }
+              onChange={(e) => {
+                const file = e.target.files?.[0];
+                if (!file) return;
+                const task = result;
+                void run(async () => {
+                  const form = new FormData();
+                  form.append("file", file);
+                  const state = await api<ProjectState & { asset: Asset }>(
+                    `/tasks/${task.id}/import-file`,
+                    { method: "POST", body: form },
+                  );
+                  hydrate(state);
+                  setAsset(state.asset.id);
+                });
+              }}
+            />
+          </Field>
+        )}
+        {asset && <FireflyThumbnail projectId={p.id} assetId={asset} />}
         <Field
           label={t(
             "Tài sản đã nhập cho phân cảnh",
@@ -1079,7 +1136,9 @@ export function Queue({
             type="number"
             min="0"
             value={credits}
-            onChange={(e) => setCredits(+e.target.value)}
+            placeholder={t("Chưa biết", "Unknown")}
+            step="any"
+            onChange={(e) => setCredits(e.target.value)}
           />
         </Field>
         <Button
@@ -1090,7 +1149,10 @@ export function Queue({
               hydrate(
                 await api(
                   `/tasks/${result!.id}/result`,
-                  jsonBody({ asset_id: asset, actual_credits: credits }),
+                  jsonBody({
+                    asset_id: asset,
+                    actual_credits: credits === "" ? null : Number(credits),
+                  }),
                 ),
               );
               setResult(null);
@@ -2087,6 +2149,11 @@ export function Settings({
     [selected, setSelected] = useState(""),
     [draft, setDraft] = useState<Model | null>(null),
     [code, setCode] = useState("");
+  const extensionStatus = useQuery<{ paired: boolean; online: boolean }>({
+    queryKey: ["extension-connection"],
+    queryFn: () => api("/extension/connection"),
+    refetchInterval: 4000,
+  });
   const active = models.find((m) => m.id === selected) || models[0];
   useEffect(() => {
     setDraft(active ? structuredClone(active) : null);
@@ -2418,10 +2485,22 @@ export function Settings({
       </section>
       <section className="surface">
         <h2>{t("Ghép đôi Chrome Extension", "Chrome extension pairing")}</h2>
+        <p role="status">
+          {extensionStatus.isError
+            ? t("Studio mất kết nối", "Studio offline")
+            : extensionStatus.data?.online
+              ? t("Tiện ích đã kết nối", "Extension connected")
+              : extensionStatus.data?.paired
+                ? t(
+                    "Đã ghép đôi · mở bảng tiện ích",
+                    "Paired · open extension panel",
+                  )
+                : t("Chưa ghép đôi tiện ích", "Extension unpaired")}
+        </p>
         <p className="muted">
           {t(
-            "Mã dùng một lần, hết hạn sau 120 giây. Tiện ích chỉ đọc prompt; không điều khiển tài khoản Adobe.",
-            "One-time code, expires in 120 seconds. The extension only reads prompts; it does not control your Adobe account.",
+            "Mã dùng một lần, hết hạn sau 120 giây. Mở bảng tiện ích để nhận lượt gửi và cấp quyền điền biểu mẫu Firefly.",
+            "One-time code, expires in 120 seconds. Open the extension panel to receive handoffs and grant Firefly form access.",
           )}
         </p>
         <div className="actions">

@@ -3,6 +3,8 @@ import io
 import json
 import re
 import zipfile
+from itertools import islice
+from xml.etree.ElementTree import ParseError
 
 from openpyxl import load_workbook
 
@@ -64,15 +66,32 @@ def safe_archive(data: bytes):
 
 def spreadsheet(data: bytes, filename: str, mapping: dict | None = None):
     if filename.lower().endswith(".xlsx"):
-        safe_archive(data)
-        workbook = load_workbook(io.BytesIO(data), read_only=True, data_only=True)
-        rows = list(workbook.active.iter_rows(values_only=True))
-        workbook.close()
+        with safe_archive(data) as archive:
+            if "[Content_Types].xml" not in archive.namelist():
+                raise ValueError("Tệp không có cấu trúc XLSX.")
+        try:
+            workbook = load_workbook(io.BytesIO(data), read_only=True, data_only=True)
+            try:
+                sheet = workbook.active
+                if sheet is None or (sheet.max_column or 0)>512:
+                    raise ValueError("Trang tính trống hoặc vượt quá 512 cột.")
+                rows = list(islice(sheet.iter_rows(values_only=True),5002))
+            finally:
+                workbook.close()
+        except (KeyError, OSError, ParseError, zipfile.BadZipFile) as error:
+            raise ValueError("Không đọc được cấu trúc XLSX.") from error
     else:
-        rows = list(csv.reader(io.StringIO(data.decode("utf-8-sig"))))
+        try:
+            rows = list(islice(csv.reader(io.StringIO(data.decode("utf-8-sig"))),5002))
+        except csv.Error as error:
+            raise ValueError("CSV không hợp lệ.") from error
+    if len(rows)>5001:
+        raise ValueError("Giới hạn 5.000 phân cảnh cho mỗi dự án.")
     if not rows:
         raise ValueError("Empty spreadsheet")
     headers = [str(c or "").strip() for c in rows[0]]
+    if mapping is not None and not isinstance(mapping,dict):
+        raise ValueError("Ánh xạ cột phải là đối tượng JSON.")
     mapping = mapping or {h: ALIASES[h] for h in headers if h in ALIASES}
     shots, errors = [], []
     for index, row in enumerate(rows[1:]):
@@ -85,11 +104,19 @@ def spreadsheet(data: bytes, filename: str, mapping: dict | None = None):
                 if h in mapping
                 and i < len(row)
                 and row[i] is not None
-                and mapping[h] not in {"start", "end", "ignore"}
+                and mapping[h] != "ignore"
             }
             values.setdefault("title", f"Shot {index + 1:03}")
             values["title"] = str(values["title"])
-            values.setdefault("duration", 3)
+            start,end=values.pop("start",None),values.pop("end",None)
+            if "duration" not in values and start is not None and end is not None:
+                def cell_seconds(cell):
+                    if hasattr(cell,"hour"):
+                        return cell.hour*3600+cell.minute*60+cell.second+cell.microsecond/1_000_000
+                    fields = str(cell).strip().replace(",",".").split(":")
+                    return sum(float(v)*60**i for i,v in enumerate(reversed(fields)))
+                values["duration"]=cell_seconds(end)-cell_seconds(start)
+            values.setdefault("duration",3)
             for key in [
                 "description",
                 "dialogue",

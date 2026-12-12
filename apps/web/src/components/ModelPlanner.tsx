@@ -221,7 +221,7 @@ export function CreditReport() {
                       {r.title} · {r.model} · {r.month}
                     </span>
                     <b>
-                      {r.estimated ?? "?"} → {r.actual}
+                      {r.estimated ?? "?"} → {r.actual ?? "?"}
                     </b>
                   </div>
                 ))}

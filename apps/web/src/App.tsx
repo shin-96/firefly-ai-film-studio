@@ -59,6 +59,7 @@ import {
   newShot,
   statusLabels,
 } from "./components/Storyboard";
+import { FireflySend } from "./components/FireflySend";
 import { Inspector } from "./components/Inspector";
 import {
   BibleManager,
@@ -946,6 +947,7 @@ export default function App() {
                         <Plus size={14} />
                         {t("Thêm vào hàng đợi", "Add to queue")}
                       </Button>
+                      <FireflySend projectId={p.id} shot={shot} kind={workspace==="images"?"image":"video"} run={run}/>
                       <Button onClick={importMedia}>
                         <Upload size={14} />
                         {t("Nhập kết quả", "Import result")}
@@ -1094,6 +1096,7 @@ export default function App() {
           {detailsDialog && <Modal open={detailsDialog} onOpenChange={setDetailsDialog} title={t("Chỉnh sửa phân cảnh","Edit shot")}><div className="inspector-dialog"><Inspector generationKind="video" models={models} cameras={cameras} run={run} importMedia={importMedia}/></div></Modal>}
           {hasInspector && (
             <Inspector
+              showTransfer={workspace !== "images" && workspace !== "videos"}
               generationKind={workspace === "images" ? "image" : "video"}
               models={models}
               cameras={cameras}
@@ -1204,6 +1207,9 @@ export default function App() {
                       "description",
                       "duration",
                       "camera",
+                      "scene_id",
+                      "model_id",
+                      "image_model_id",
                       "image_prompt",
                       "video_prompt",
                       "speaker",

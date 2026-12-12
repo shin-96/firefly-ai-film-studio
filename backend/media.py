@@ -98,15 +98,22 @@ def ingest(data: bytes, filename: str, project_id: str, shot_id=None, category="
     )
 
 
-def attach(state, data: bytes, filename: str, shot_id: str | None, category: str):
+def attach(
+    state, data: bytes, filename: str, shot_id: str | None, category: str, expected_kind: str | None = None
+):
     p = Project.model_validate(state["project"])
     if shot_id and not any(s.id == shot_id for s in p.shots):
         raise ValueError("Unknown shot")
     digest = hashlib.sha256(data).hexdigest()
     duplicate = next((a for a in p.assets if a.sha256 == digest and a.shot_id == shot_id), None)
+    if duplicate and expected_kind and duplicate.media_type != expected_kind:
+        raise ValueError("Tệp không đúng loại của lượt tạo.")
     if duplicate:
         return {"asset": duplicate, "duplicate": True, **state}
     asset = ingest(data, filename, p.id, shot_id, category)
+    if expected_kind and asset.media_type != expected_kind:
+        asset_path(asset.path).unlink(missing_ok=True)
+        raise ValueError("Tệp không đúng loại của lượt tạo.")
     p.assets.append(asset)
     if shot_id:
         shot = next(s for s in p.shots if s.id == shot_id)
@@ -190,7 +197,7 @@ def timestamps(path: Path, start: float, interval: float = 10, metadata=None):
     )
     return sorted(
         set(
-            round(float(f["best_effort_timestamp_time"])-origin, 6)
+            round(float(f["best_effort_timestamp_time"]) - origin, 6)
             for f in raw.get("frames", [])
             if "best_effort_timestamp_time" in f
             and absolute - 0.000001 <= float(f["best_effort_timestamp_time"]) <= absolute + interval

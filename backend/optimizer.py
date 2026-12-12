@@ -6,6 +6,7 @@ from sqlalchemy import select
 
 from backend.database import Session, TaskRecord
 from backend.projects import read_project
+from backend.prompt_engine import reference_ids_for
 from backend.providers import generation_estimate, registry
 from backend.schemas import Project
 
@@ -42,8 +43,7 @@ def recommend(
         - sum(c for c in pending if c is not None),
     )
     candidates = []
-    refs = set(shot.reference_ids)
-    refs.update(c.master_asset_id for c in p.characters if c.id in shot.character_ids and c.master_asset_id)
+    refs = reference_ids_for(p, shot)
     for model in registry():
         if (
             model.kind != kind
@@ -117,7 +117,8 @@ def credit_report(project_id: str):
                 ("month", month),
                 ("version", f"v{data.get('version', 1)}"),
             ]:
-                groups[key][label] += cost
+                if cost is not None:
+                    groups[key][label] += cost
             rows.append(
                 {
                     "id": task.id,
@@ -134,7 +135,7 @@ def credit_report(project_id: str):
     return {
         "groups": groups,
         "rows": rows,
-        "repeat_credits": sum(r["actual"] for r in rows if r["version"] > 1),
+        "repeat_credits": sum(r["actual"] for r in rows if r["version"] > 1 and r["actual"] is not None),
         "total": total,
-        "unattributed": round(total - sum(r["actual"] for r in rows), 3),
+        "unattributed": round(total - sum(r["actual"] for r in rows if r["actual"] is not None), 3),
     }

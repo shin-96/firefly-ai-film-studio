@@ -51,7 +51,7 @@ Dừng server đã mở bằng `stop.ps1`. Script chỉ dừng PID có đúng ex
 Chạy `pnpm build`. Mở `chrome://extensions`, bật chế độ nhà phát triển, chọn Load
 unpacked và trỏ tới `apps/extension/dist`. Mở Cài đặt studio → Tạo mã ghép đôi,
 rồi nhập mã trong side panel. Mã hết hạn sau 120 giây. Có thể thu hồi trong studio.
-Kết nối được lưu theo phiên Chrome, không giữ sau khi đóng hoàn toàn trình duyệt.
+Kết nối được lưu theo phiên Chrome. Xem [hướng dẫn cấp quyền Firefly, kiểm tra kết nối và nhận kết quả](FIREFLY_INTEGRATION_STATUS.md).
 
 ## Desktop
 

@@ -46,15 +46,20 @@ MOVEMENTS = [
 LENSES = [14, 18, 24, 28, 35, 50, 70, 85, 100, 135, 200]
 
 
+def reference_ids_for(project: Project, shot: Shot):
+    records = [c for c in project.characters if c.id in shot.character_ids]
+    records.extend(e for e in project.environments if e.id == shot.environment_id)
+    records.extend(p for p in project.props if p.id in shot.prop_ids)
+    return list(dict.fromkeys([*shot.reference_ids, *(r.master_asset_id for r in records if r.master_asset_id)]))
+
+
 def compile_prompt(project: Project, shot: Shot) -> dict:
     characters = [c for c in project.characters if c.id in shot.character_ids]
     environment = next((e for e in project.environments if e.id == shot.environment_id), None)
     props = [p for p in project.props if p.id in shot.prop_ids]
     identities = "; ".join(f"{c.name}: {c.identity_prompt or c.description}" for c in characters)
     constraints = "; ".join(c.negative_constraints for c in characters if c.negative_constraints)
-    reference_ids = list(
-        dict.fromkeys(shot.reference_ids + [c.master_asset_id for c in characters if c.master_asset_id])
-    )
+    reference_ids = reference_ids_for(project, shot)
     mapping = (
         "; ".join(f"Reference {i + 1}: asset {a}" for i, a in enumerate(reference_ids))
         or "No approved reference images assigned."
@@ -86,8 +91,8 @@ def compile_prompt(project: Project, shot: Shot) -> dict:
             f"{shot.duration * 0.8:.1f}–{shot.duration:.1f}s: {shot.ending_pose or 'Settle naturally; preserve screen direction'}.",
             f"EXPRESSION: {shot.emotion or 'Natural, restrained expression'}.",
             f"CAMERA: {shot.movement}; {shot.camera}; maintain {shot.lens}mm perspective.",
-            "PHYSICS: Realistic weight, grounded paws, no body morphing; subtle background leaf movement.",
-            f"DIALOGUE (Vietnamese): {shot.dialogue or 'None'}. Speaker: {shot.speaker or 'None'}.",
+            "PHYSICS: Preserve weight, contact points and the established anatomy and setting.",
+            f"DIALOGUE ({project.language}): {shot.dialogue or 'None'}. Speaker: {shot.speaker or 'None'}.",
             f"END POSE: {shot.ending_pose or 'Stable composition suitable for the following cut'}.",
             f"RESTRICTIONS: No additional characters, no teleportation, no identity drift. {constraints}",
         ]

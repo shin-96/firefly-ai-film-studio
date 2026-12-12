@@ -1,3 +1,4 @@
+from typing import Literal
 import asyncio
 import hashlib
 import hmac
@@ -88,7 +89,15 @@ async def invalid_value(_, error):
 
 @app.get("/api/health")
 def health():
-    return {"status": "ok", "version": "0.1.0", "ffmpeg": bool(shutil.which("ffmpeg")), "local_only": True}
+    import os
+
+    return {
+        "instance": os.environ.get("FIREFLY_INSTANCE"),
+        "status": "ok",
+        "version": "0.1.0",
+        "ffmpeg": bool(shutil.which("ffmpeg")),
+        "local_only": True,
+    }
 
 
 @app.get("/api/bootstrap")
@@ -158,7 +167,8 @@ def update_project(project_id: str, payload: SaveRequest):
     old_assets = {a["id"]: a for a in old["assets"]}
     for asset in payload.project.assets:
         if asset.id not in old_assets or any(
-            getattr(asset, k) != old_assets[asset.id][k] for k in ["path", "sha256", "size", "media_type", "metadata"]
+            getattr(asset, k) != old_assets[asset.id][k]
+            for k in ["path", "sha256", "size", "media_type", "metadata"]
         ):
             raise ValueError("Chỉ nhập tài sản qua thư viện")
     payload.project.actual_credits = old["actual_credits"]
@@ -208,7 +218,13 @@ def restore_version(project_id: str, version_id: str):
         old = Project.model_validate(current["project"])
         approved = {a.id: a for a in old.assets if a.approved}
         p.assets = [approved.get(a.id, a) for a in p.assets]
-        p.assets += [a for a in old.assets if a.id not in {b.id for b in p.assets}]
+        restored_ids = {a.id for a in p.assets}
+        restored_shots = {s.id for s in p.shots}
+        p.assets += [a for a in old.assets if a.id not in restored_ids]
+        historical_owner = {a["id"]: a.get("shot_id") for a in version.document["assets"]}
+        for asset in p.assets:
+            owner = historical_owner.get(asset.id, asset.shot_id)
+            asset.shot_id = owner if owner in restored_shots else None
         p.actual_credits = old.actual_credits
         return save_project(p, current["revision"])
 
@@ -305,7 +321,7 @@ def enqueue(project_id: str, request: QueueRequest):
         for task in db.scalars(select(TaskRecord).where(TaskRecord.project_id == project_id)):
             if task.status not in {"completed", "cancelled", "failed"}:
                 known_pending += task.payload.get("estimated_credits") or 0
-        spendable = max(0,p.budget*(1-p.reserve_percent/100)-p.actual_credits) - known_pending
+        spendable = max(0, p.budget * (1 - p.reserve_percent / 100) - p.actual_credits) - known_pending
         previous = None
         if request.previous_task_id:
             previous = db.get(TaskRecord, request.previous_task_id)
@@ -330,9 +346,26 @@ def enqueue(project_id: str, request: QueueRequest):
             key = hashlib.sha256(
                 f"{project_id}:{shot_id}:{request.kind}:{model_id}:{prompt}".encode()
             ).hexdigest()
+            legacy_key = key
+            settings = {
+                "resolution": shot.resolution,
+                "aspect_ratio": p.aspect_ratio,
+                "seed": shot.seed,
+                "references": prompts["references"],
+            }
+            if request.kind == "video":
+                settings.update(
+                    duration=shot.duration,
+                    first_frame_id=shot.first_frame_id,
+                    last_frame_id=shot.last_frame_id,
+                )
+            key = hashlib.sha256((legacy_key + json.dumps(settings, sort_keys=True)).encode()).hexdigest()
             if previous:
                 key = hashlib.sha256(f"next-take:{previous.id}".encode()).hexdigest()
             existing = db.scalar(select(TaskRecord).where(TaskRecord.key == key))
+            if not existing and not previous:
+                # Old tasks lack a configuration snapshot. Retain their original idempotency guarantee.
+                existing = db.scalar(select(TaskRecord).where(TaskRecord.key == legacy_key))
             if existing:
                 result.append(existing.id)
                 continue
@@ -355,6 +388,13 @@ def enqueue(project_id: str, request: QueueRequest):
                         "kind": request.kind,
                         "model_id": model_id,
                         "prompt": prompt,
+                        "settings": settings,
+                        "model_name": model.name if model else model_id,
+                        "generation_duration": min(
+                            (d for d in model.durations if d >= shot.duration), default=None
+                        )
+                        if model and request.kind == "video"
+                        else None,
                         "title": shot.title,
                         "scene_id": shot.scene_id,
                         "estimated_credits": cost,
@@ -445,7 +485,7 @@ def task_action(task_id: str, action: str):
 
 class CompleteRequest(BaseModel):
     asset_id: str
-    actual_credits: float = Field(default=0, ge=0)
+    actual_credits: float | None = Field(default=None, ge=0, allow_inf_nan=False)
 
 
 @app.post("/api/tasks/{task_id}/result", dependencies=auth)
@@ -455,7 +495,10 @@ def complete_task(task_id: str, request: CompleteRequest):
         task = db.get(TaskRecord, task_id)
         if not task:
             raise HTTPException(404, "Tác vụ không tồn tại")
-        if task.status in {"completed", "cancelled", "failed"} or task.payload.get("provider") != "firefly-manual":
+        if (
+            task.status in {"completed", "cancelled", "failed"}
+            or task.payload.get("provider") != "firefly-manual"
+        ):
             raise HTTPException(409, "Tác vụ đã kết thúc")
         state = read_project(task.project_id)
         p = Project.model_validate(state["project"])
@@ -476,8 +519,10 @@ def complete_task(task_id: str, request: CompleteRequest):
         row = db.get(ProjectRecord, p.id)
         if row.revision != state["revision"]:
             raise HTTPException(409, "Dự án vừa thay đổi")
-        p.actual_credits += request.actual_credits
-        shot = next(s for s in p.shots if s.id == task.shot_id)
+        p.actual_credits += request.actual_credits or 0
+        shot = next((s for s in p.shots if s.id == task.shot_id), None)
+        if not shot:
+            raise HTTPException(409, "Không còn phân cảnh cho tác vụ này.")
         if asset.shot_id is None:
             asset.shot_id = task.shot_id
             if asset.id not in shot.asset_ids:
@@ -518,10 +563,16 @@ async def import_spreadsheet(file: UploadFile, mapping: str = Form("{}")):
 async def import_script(file: UploadFile):
     data = await upload_bytes(file, 20 * 1024 * 1024)
     if (file.filename or "").lower().endswith(".docx"):
-        imports.safe_archive(data)
+        with imports.safe_archive(data) as archive:
+            if "word/document.xml" not in archive.namelist():
+                raise ValueError("Tệp không có tài liệu Word.")
         from docx import Document
 
-        text = "\n".join(p.text for p in Document(io.BytesIO(data)).paragraphs)
+        try:
+            document = Document(io.BytesIO(data))
+        except (ValueError, KeyError, OSError, SyntaxError) as exc:
+            raise ValueError("Không đọc được cấu trúc DOCX.") from exc
+        text = "\n".join(p.text for p in document.paragraphs)
     else:
         text = data.decode("utf-8-sig")
     return {"text": text}
@@ -568,7 +619,13 @@ async def import_project(file: UploadFile):
                         raise ValueError("Asset checksum or size mismatch")
                     saved = media.ingest(content, asset.name, p.id, asset.shot_id, asset.category)
                     created_paths.append(storage.asset_path(saved.path))
-                    p.assets[i] = asset.model_copy(update={"path":saved.path,"metadata":saved.metadata,"media_type":saved.media_type})
+                    p.assets[i] = asset.model_copy(
+                        update={
+                            "path": saved.path,
+                            "metadata": saved.metadata,
+                            "media_type": saved.media_type,
+                        }
+                    )
         else:
             p = Project.model_validate(upgrade_model_choices(json.loads(data)))
             p.id = uid()
@@ -587,6 +644,51 @@ async def import_asset(
 ):
     state = read_project(project_id)
     return media.attach(state, await upload_bytes(file), file.filename or "asset", shot_id, category)
+
+
+@app.post("/api/tasks/{task_id}/import-file", dependencies=auth)
+async def import_firefly_download(task_id: str, file: UploadFile):
+    with Session() as db:
+        task = db.get(TaskRecord, task_id)
+        if (
+            not task
+            or task.payload.get("provider") != "firefly-manual"
+            or task.status in {"failed", "cancelled", "completed"}
+        ):
+            raise HTTPException(409, "Chọn lượt Firefly đang chờ kết quả.")
+        project_id, shot_id, kind = task.project_id, task.shot_id, task.payload["kind"]
+    imported = media.attach(
+        read_project(project_id),
+        await upload_bytes(file),
+        file.filename or "download",
+        shot_id,
+        "firefly-download",
+        expected_kind=kind,
+    )
+    with Session.begin() as db:
+        db.connection().exec_driver_sql("BEGIN IMMEDIATE")
+        task=db.get(TaskRecord,task_id)
+        if not task or task.status in {"failed","cancelled","completed"}:
+            raise HTTPException(409,"Lượt đã kết thúc trong khi nhập. Tệp đã được giữ trong Thư viện.")
+        task.payload = {**task.payload, "candidate_asset_id": imported["asset"].id}
+    return imported
+
+
+@app.get("/api/projects/{project_id}/assets/{asset_id}/thumbnail", dependencies=auth)
+def firefly_thumbnail(project_id: str, asset_id: str):
+    import base64
+    from PIL import Image
+
+    asset = find_asset(project_id, asset_id)
+    path = storage.asset_path(asset.path)
+    if not path.is_file() or asset.media_type not in {"image", "video"}:
+        raise ValueError("Thiếu tệp ảnh hoặc video để xem trước.")
+    source = io.BytesIO(media.frame(path, 0)) if asset.media_type == "video" else path
+    with Image.open(source) as image:
+        image.thumbnail((320, 180))
+        output = io.BytesIO()
+        image.convert("RGB").save(output, format="JPEG")
+    return {"src": "data:image/jpeg;base64," + base64.b64encode(output.getvalue()).decode("ascii")}
 
 
 def find_asset(project_id, asset_id):
@@ -923,6 +1025,150 @@ def extension_references(project_id: str, shot_id: str):
         "duration": shot.duration,
         "seed": shot.seed,
     }
+
+
+# The heartbeat describes an open panel in this local server process.
+_panel_activity = {"origin": "", "last_seen": 0.0}
+
+
+class FireflyTransfer(BaseModel):
+    shot_id: str = Field(min_length=1, max_length=100)
+    kind: Literal["image", "video"]
+
+
+@app.get("/api/extension/connection", dependencies=auth)
+def extension_connection():
+    paired = get_setting("extension", {})
+    return {
+        "paired": bool(paired),
+        "online": bool(
+            paired
+            and paired.get("token_hash") == _panel_activity["origin"]
+            and time.monotonic() - _panel_activity["last_seen"] < 20
+        ),
+    }
+
+
+@app.post("/api/projects/{project_id}/firefly-transfer", dependencies=auth)
+def transfer_to_firefly(project_id: str, request: FireflyTransfer):
+    if read_project(project_id)["project"].get("archived"):
+        raise HTTPException(409, "Mở lại dự án đã lưu trữ trước khi gửi.")
+    params = QueueRequest(shot_ids=[request.shot_id], kind=request.kind)
+    task_id = enqueue(project_id, params)["task_ids"][0]
+    # Repeated clicks reuse the open take. A subsequent send after completion starts a new version.
+    while True:
+        with Session.begin() as db:
+            db.connection().exec_driver_sql("BEGIN IMMEDIATE")
+            task = db.get(TaskRecord, task_id)
+            if task.status not in {"completed", "cancelled", "failed"}:
+                if task.status in {"paused", "unknown"}:
+                    raise HTTPException(409, "Đối chiếu hoặc tiếp tục tác vụ trong Hàng đợi trước khi gửi.")
+                task.payload = {**task.payload, "panel_requested": True, "panel_requested_at": time.time()}
+                return {"id": task.id, "status": task.status, **extension_connection()}
+        params.previous_task_id = task_id
+        task_id = enqueue(project_id, params)["task_ids"][0]
+
+
+@app.post("/api/extension/unpair", dependencies=[Depends(paired_extension)])
+def unpair_panel(authorization: str = Header()):
+    digest = hashlib.sha256(authorization.removeprefix("Bearer ").encode()).hexdigest()
+    with Session.begin() as db:
+        db.connection().exec_driver_sql("BEGIN IMMEDIATE")
+        current = db.get(Setting, "extension")
+        if current and hmac.compare_digest(json.loads(current.value)["token_hash"], digest):
+            db.delete(current)
+    return {"revoked": True}
+
+
+@app.post("/api/extension/check", dependencies=[Depends(paired_extension)])
+def check_panel_connection():
+    return {"paired": True}
+
+
+@app.post("/api/extension/transfers", dependencies=[Depends(paired_extension)])
+def panel_transfers(authorization: str = Header()):
+    _panel_activity.update(
+        origin=hashlib.sha256(authorization.removeprefix("Bearer ").encode()).hexdigest(),
+        last_seen=time.monotonic(),
+    )
+    with Session() as db:
+        rows = db.scalars(
+            select(TaskRecord)
+            .where(
+                TaskRecord.status.in_(["waiting_for_approval", "waiting_for_provider", "running"]),
+                TaskRecord.payload["panel_requested"].as_boolean().is_(True),
+            )
+            .order_by(
+                TaskRecord.payload["panel_requested_at"].as_float(), TaskRecord.created_at, TaskRecord.id
+            )
+        )
+        return [
+            {
+                "id": r.id,
+                "dispatch": str(r.payload.get("panel_requested_at", r.id)),
+                "result_ready": bool(r.payload.get("candidate_asset_id")),
+                "project_id": r.project_id,
+                "shot_id": r.shot_id,
+                "title": r.payload["title"],
+                "kind": r.payload["kind"],
+                "version": r.payload.get("version", 1),
+            }
+            for r in rows
+        ]
+
+
+@app.post("/api/extension/transfers/{task_id}", dependencies=[Depends(paired_extension)])
+def panel_transfer(task_id: str):
+    with Session() as db:
+        task = db.get(TaskRecord, task_id)
+        if (
+            not task
+            or not task.payload.get("panel_requested")
+            or task.status not in {"waiting_for_approval", "waiting_for_provider", "running"}
+        ):
+            raise HTTPException(409, "Lượt này không còn chờ chuẩn bị.")
+        payload = task.payload
+        project = Project.model_validate(read_project(task.project_id)["project"])
+        if project.archived:
+            raise HTTPException(409, "Dự án đã lưu trữ.")
+        settings = payload.get("settings", {})
+        refs = dict.fromkeys(
+            [*settings.get("references", []), settings.get("first_frame_id"), settings.get("last_frame_id")]
+        )
+        approved = {a.id: a for a in project.assets if a.approved and a.media_type == "image"}
+        expiry = int(time.time()) + 600
+        return {
+            "id": task.id,
+            "title": payload["title"],
+            "shot_id": task.shot_id,
+            "kind": payload["kind"],
+            "prompt": payload["prompt"],
+            "model": payload.get("model_name", payload["model_id"]),
+            "settings": settings,
+            "generation_duration": payload.get("generation_duration"),
+            "estimate": payload.get("estimated_credits"),
+            "warnings": payload.get("warnings", []),
+            "references": [
+                {"name": approved[i].name, "url": signed_media_url(task.project_id, i, expiry)}
+                for i in refs
+                if i in approved
+            ],
+        }
+
+
+@app.post("/api/extension/transfers/{task_id}/prepared", dependencies=[Depends(paired_extension)])
+def confirm_form_preparation(task_id: str):
+    with Session.begin() as db:
+        db.connection().exec_driver_sql("BEGIN IMMEDIATE")
+        task = db.get(TaskRecord, task_id)
+        if (
+            not task
+            or not task.payload.get("panel_requested")
+            or task.status not in {"waiting_for_approval", "waiting_for_provider", "running"}
+        ):
+            raise HTTPException(409, "Lượt này không còn chờ chuẩn bị.")
+        task.payload = {**task.payload, "browser_prepared_at": time.time()}
+    return {"prepared": True}
 
 
 @app.exception_handler(IntegrityError)

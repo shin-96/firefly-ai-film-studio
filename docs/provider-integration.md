@@ -18,7 +18,7 @@ bounded backoff and a separate unknown-outcome state. Require reconciliation bef
 retrying a potentially charged request. Respect the configured reserve and queued-cost
 reservations. Unknown pricing must block automatic paid submission.
 
-The extension uses a separate scoped credential to read project prompts and the selected shot's reference previews and settings. The side panel requests read-only data using POST so Chromium sends its extension Origin. Pairing codes expire after 120 seconds and are consumed once. Revocation clears the pairing and any outstanding code. Previously signed reference image URLs expire after ten minutes.
+The extension uses a separate scoped credential for prompt and reference previews, explicit handoffs, and form-preparation receipts. [Capabilities and verification](FIREFLY_INTEGRATION_STATUS.md). The side panel requests read-only data using POST so Chromium sends its extension Origin. Pairing codes expire after 120 seconds and are consumed once. Revocation clears the pairing and any outstanding code. Previously signed reference image URLs expire after ten minutes.
 
 ## Manual handoffs
 
