@@ -11,6 +11,7 @@ import {
 } from "lucide-react";
 import { PromptHistory } from "./PromptHistory";
 import { FireflySend } from "./FireflySend";
+import { api } from "../api";
 import { useStudio, useT } from "../store";
 import { useCameraLabel } from "../cameraLabels";
 import type { Model, ProjectState } from "../types";

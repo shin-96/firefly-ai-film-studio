@@ -5,6 +5,8 @@ import { execFileSync } from "node:child_process";
 test("unpacked MV3 side panel pairs, selects models and loses access after revocation", async ({
   page,
 }, testInfo) => {
+  // This workflow launches a second browser and encodes and imports a real video.
+  test.setTimeout(90_000);
   await page.goto("/");
   await page.getByRole("button", { name: "Cài đặt", exact: true }).click();
   await page.getByRole("button", { name: "Tạo mã ghép đôi" }).click();

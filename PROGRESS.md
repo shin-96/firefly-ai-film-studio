@@ -131,3 +131,7 @@ The stop script now handles parsed DateTime values and validates the Python venv
 child that owns the listening port. Managed stop and start succeeded. The production
 tab reopened with 60 shots and the batch-edit control visible in expanded mode.
 The browser and media tests used isolated data. No paid requests or external publishing.
+
+## Firefly browser assistant · 2026-12-12
+
+The paired Chrome panel receives shot handoffs, prepares visible Firefly form controls after confirmation, and returns a preparation receipt. A real signed-out Chromium check filled both generation prompts and verified model, aspect ratio, resolution, duration and seed on video. The Studio queue stages local files for thumbnail and shot review, preserves unknown actual credits and numbers follow-up takes. See [integration status and installation](docs/FIREFLY_INTEGRATION_STATUS.md).

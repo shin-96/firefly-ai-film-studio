@@ -56,3 +56,9 @@ Checkboxes describe specific verified deliverables, not entire production phases
 - [x] Actual local UI opened, rendered screenshot visually reviewed, Windows startup/shutdown exercised
 - [ ] Frozen sidecar/installer execution on clean Windows, signing and release qualification
 - [ ] Full brief completion, performance/accessibility/security release review
+
+## Firefly browser integration
+
+- [x] Paired shot dispatch, optional Firefly site permission, form diagnostics and explicit preparation receipts.
+- [x] Local result import, thumbnail review, confirmed shot association and follow-up take history.
+- [ ] Qualify signed-in account variants and the live Vietnamese interface. Document observations by model and locale.

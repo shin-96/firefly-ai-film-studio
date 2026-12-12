@@ -61,3 +61,9 @@ Run `pnpm test:e2e` for isolated local browser coverage. For a separate network-
 | Account and generation | The public English pages were reachable. No sign-in, Generate click, generation history read, provider download or Adobe credit transaction took place. The imported media in the local integration tests was a real, locally generated fixture. |
 
 The live run used the pre-granted test profile described above. In the shipping manifest the Adobe host remains optional. Adobe can change a page or gate controls by plan, locale or model. Re-run diagnostics on the user's actual page when a selection is unavailable.
+
+### Final local regression run
+
+55 backend tests, 7 frontend unit tests, 1 extension unit test and 10 Playwright workflows passed. Ruff, ESLint, TypeScript checks and the production build passed. The browser suite exercised pairing, reconnection, permission fallback, explicit form approval, the preparation receipt, saving an approved reference, importing a real video, thumbnail review, shot association and revocation. One earlier run reached the 45-second test deadline during concurrent rendering. After allowing 90 seconds for the two-browser media workflow, the entire suite passed in 1.5 minutes.
+
+The 11 files in `dist/firefly-assistant.zip` were compared byte-for-byte with the production extension build. The restarted loopback Studio served HTTP 200 and exposed the Firefly transfer endpoint.
